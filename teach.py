@@ -16,7 +16,7 @@ def take(n):
                 q0=Q[len(w):len(w)+m];g=np.cumsum([0]+[align.need(q) for q in q0]);g=A+(B-A)*g/g[-1];w+=[[g[j],g[j+1],q] for j,q in enumerate(q0)]
             a,b=w[0][0],w[-1][1]
         o.append((s,a,b,w))
-    p=1.07 if n=='pawn' else 1;pp=f'aresample={SR},asetrate={int(SR*p)},aresample={SR},atempo={1/p},' if p!=1 else ''
+    p=1.07 if n=='pawn' or L.get(n,{}).get('char')=='pawn' else 1;pp=f'aresample={SR},asetrate={int(SR*p)},aresample={SR},atempo={1/p},' if p!=1 else ''
     subprocess.run(['ffmpeg','-y','-v','error','-i',f'voices/raw/teach_{n}.wav','-af',pp+FX,'-ar',str(SR),'-ac','1',f'/tmp/t_{n}.wav'],check=True);w=wave.open(f'/tmp/t_{n}.wav');return o,np.frombuffer(w.readframes(-1),'<i2')/32768
 G,C,R='gold','calm','rage'
 L={}

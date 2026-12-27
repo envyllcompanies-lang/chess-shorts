@@ -1,0 +1,140 @@
+{
+ "name": "fo0LG",
+ "char": "rook",
+ "lines": [
+  "Straight lines win a whole rook.",
+  "He just moved his rook.",
+  "You have three seconds and I have bad knees.",
+  "Rook to G8.",
+  "CHECK.",
+  "The king runs.",
+  "Then rook takes the rook.",
+  "He takes it.",
+  "Then rook takes the rook.",
+  "LISTEN CLOSE.",
+  "In the endgame one good move decides it.",
+  "That is a whole rook up.",
+  "Now let me sleep."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   8,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  9,
+  10
+ ],
+ "end": 12,
+ "close": 9,
+ "F": {
+  "fen": "5R2/8/p1p4p/1p1p2k1/6r1/1P2P1r1/P1PKR3/8 b - - 3 33",
+  "moves": "33...Rg2 34.Rg8+ Kf6 35.Rxg2 Rxg2+ 36.Rxg2",
+  "us": "w",
+  "S": [
+   {
+    "p": 4,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "g3",
+    "to": "g2",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": null,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "f8",
+    "to": "g8",
+    "promo": null
+   },
+   {
+    "p": 6,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "g5",
+    "to": "f6",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": 4,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "e2",
+    "to": "g2",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": 4,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "g4",
+    "to": "g2",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": 4,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "g8",
+    "to": "g2",
+    "promo": null
+   }
+  ],
+  "mate": false,
+  "won": 5,
+  "e": [
+   -146,
+   692,
+   733
+  ],
+  "sac": false,
+  "themes": [
+   "piece_endgame"
+  ],
+  "end": "8/8/p1p2k1p/1p1p4/8/1P2P3/P1PK2R1/8 b - - 0 36",
+  "king": "f6",
+  "me": "d2",
+  "k": 3
+ }
+}

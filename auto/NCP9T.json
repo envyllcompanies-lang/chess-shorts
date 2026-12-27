@@ -1,0 +1,139 @@
+{
+ "name": "NCP9T",
+ "char": "rook",
+ "lines": [
+  "There is a whole piece sitting right there.",
+  "He just moved his king.",
+  "Go on and find it.",
+  "Pawn to H5.",
+  "He takes it.",
+  "Then rook to H8.",
+  "He moves his rook.",
+  "Then rook takes the rook.",
+  "LISTEN CLOSE.",
+  "In the endgame one good move decides it.",
+  "That is a whole piece up.",
+  "Do not make me show you twice."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   7,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  8,
+  9
+ ],
+ "end": 11,
+ "close": 8,
+ "F": {
+  "fen": "1kr5/p3R3/7p/5Pp1/6P1/6K1/PP1R1P1P/6r1 w - - 1 32",
+  "moves": "32.Kh3 h5 33.gxh5 Rh8 34.Re8+ Rxe8",
+  "us": "b",
+  "S": [
+   {
+    "p": 6,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "g3",
+    "to": "h3",
+    "promo": null
+   },
+   {
+    "p": 1,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "h6",
+    "to": "h5",
+    "promo": null
+   },
+   {
+    "p": 1,
+    "cap": 1,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "g4",
+    "to": "h5",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "c8",
+    "to": "h8",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": null,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "e7",
+    "to": "e8",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": 4,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "h8",
+    "to": "e8",
+    "promo": null
+   }
+  ],
+  "mate": false,
+  "won": 4,
+  "e": [
+   -720,
+   338,
+   469
+  ],
+  "sac": false,
+  "themes": [
+   "piece_endgame"
+  ],
+  "end": "1k2r3/p7/8/5PpP/8/7K/PP1R1P1P/6r1 w - - 0 35",
+  "king": "h3",
+  "me": "b8",
+  "k": 3
+ }
+}

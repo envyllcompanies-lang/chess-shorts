@@ -1,0 +1,109 @@
+{
+ "name": "AB2ON",
+ "char": "rook",
+ "lines": [
+  "He got lazy and it cost him a whole piece.",
+  "He just moved his king.",
+  "Take your time because I do.",
+  "Rook to G8.",
+  "CHECK.",
+  "The king runs.",
+  "Then pawn becomes a rook.",
+  "LISTEN CLOSE.",
+  "The pawn made it all the way.",
+  "That is a whole piece up.",
+  "Straight lines never lie."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  7,
+  8
+ ],
+ "end": 10,
+ "close": 7,
+ "F": {
+  "fen": "R7/P7/8/8/6k1/7p/r7/5K2 b - - 0 51",
+  "moves": "51...Kg3 52.Rg8+ Kh2 53.a8=R",
+  "us": "w",
+  "S": [
+   {
+    "p": 6,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "g4",
+    "to": "g3",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": null,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "a8",
+    "to": "g8",
+    "promo": null
+   },
+   {
+    "p": 6,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "g3",
+    "to": "h2",
+    "promo": null
+   },
+   {
+    "p": 1,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "a7",
+    "to": "a8",
+    "promo": 4
+   }
+  ],
+  "mate": false,
+  "won": 4,
+  "e": [
+   0,
+   407,
+   402
+  ],
+  "sac": false,
+  "themes": [
+   "piece_endgame",
+   "promotion"
+  ],
+  "end": "R5R1/8/8/8/8/7p/r6k/5K2 b - - 0 53",
+  "king": "h2",
+  "me": "f1",
+  "k": 2
+ }
+}

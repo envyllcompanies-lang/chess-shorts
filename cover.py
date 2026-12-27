@@ -22,7 +22,12 @@ def spec(n):
         for q in S[:len(S) if p is None else p]:b.push_san(q)
     else:# automatic lesson: the puzzle itself, right after his mistake
         a=json.load(open(f'auto/{n}.json'));F=a['F'];b=chess.Board(F['fen']);b.push_san(re.sub(r'^\d+\.+','',F['moves'].split()[0]));m='rage' if a['char'] in('pawn','king') else 'calm';hi=F['king'] if F['mate'] else F['S'][1]['to']
-        won={9:'QUEEN',5:'ROOK'}.get(9 if F['won']>=9 else 5 if F['won']>=5 else 3,'PIECE');t,k=(f"MATE IN|*{F['k']} MOVE{'S'*(F['k']>1)}*",'GOLD') if F['mate'] else (f'WIN HIS|*{won}*','RED')
+        won={9:'QUEEN',5:'ROOK'}.get(9 if F['won']>=9 else 5 if F['won']>=5 else 3,'PIECE');k='GOLD' if F['mate'] else 'RED' if a['char']=='pawn' else 'MINT'
+        O=[f"MATE IN|*{F['k']} MOVE{'S'*(F['k']>1)}*",'FINISH|*HIM*','CAN YOU|*END IT?*']+(['1 MOVE|*ENDS IT*'] if F['k']==1 else []) if F['mate'] else [f'WIN HIS|*{won}*','WHAT DO|*YOU PLAY?*','1 MOVE|*WINS*','SPOT|*THE TRICK*']
+        # the idea itself makes the best title when there is one
+        I=dict(fork='1 MOVE|*2 TARGETS*',skewer="WHAT'S|*BEHIND HIM?*",hanging_piece="IT'S|*FREE*",trapped_piece='NOWHERE|*TO GO*',promotion='PAWN TO|*QUEEN*',deflection='DRAG HIM|*AWAY*',attraction='LURE HIM|*IN*',capturing_defender='TAKE THE|*GUARD*',smothered_mate='BOXED|*IN*',back_rank_mate='NO|*ESCAPE*',discovered_attack='THE ONE|*BEHIND IT*',double_check='CHECK|*TWICE*',exposed_king='NO|*COVER*')
+        O+=[I[x] for x in F['themes'] if x in I and not(x=='promotion' and not any(q['promo']==5 for q in F['S']))]*2
+        import zlib;t=O[zlib.crc32(('b'+n).encode())%len(O)]
     return d,t,k,m,b,hi.split()
 def draw(names):
     with sync_playwright() as p:

@@ -9,7 +9,7 @@ from umbrella import CAST
 from auto_lines import B,WHY,MATE_WHY,WIN_WHY
 NM={1:'pawn',2:'knight',3:'bishop',4:'rook',5:'queen',6:'king'};V={1:1,2:3,3:3,4:5,5:9,6:0};NUM={1:'one move',2:'two moves',3:'three moves',4:'four moves'}
 snake=lambda s:re.sub(r'([A-Z])',lambda m:'_'+m[1].lower(),s)
-ALIAS={'boden_mate':'boden_or_double_bishop_mate','double_bishop_mate':'boden_or_double_bishop_mate'}
+ALIAS={**{k+'_endgame':'piece_endgame' for k in 'rook pawn bishop knight queen'.split()},'boden_mate':'boden_or_double_bishop_mate','double_bishop_mate':'boden_or_double_bishop_mate'}
 val=lambda b,c:sum(V[p.piece_type]*(1 if p.color==c else -1) for p in b.piece_map().values())
 def num(b,mvs):
     o=[];b=b.copy()
@@ -87,13 +87,43 @@ def config(d):
     mus=[(0,(a,0),'calm'),((a,0),(P[1][0],0),'build'),((P[1][0],0),(P[lastm][0],P[lastm][1]) if lastm>1 else (w0,0),'bright')]
     if lastm>1:mus.append(((P[lastm][0],P[lastm][1]),(w0,0),'drop'))
     mus+=[((w0,0),(d['end'],0),'soft'),((d['end'],0),99,'drop')]
-    return dict(char=d['char'],side=F['us'],gap=gap,tag={d['close']:'close',d['end']:'close'},sig=[(w0,0)],rage=[d['close']],mood={},segs=[dict(at=0,fen=F['fen'],moves=F['moves'],pin=[tuple(p)+((.05,) if i else ()) for i,p in enumerate(P)],key=[2]+([lastm+1] if lastm>1 else []),notes=notes)],props=pr,bar=bar,mus=mus)
+    return dict(char=d['char'],side=F['us'],gap=gap,tag={d['close']:'close',d['end']:'close'},sig=[(w0,0)],rage=[d['close']]+([d['ask'],w0] if d['char']=='pawn' else []),mood={d['ask']:.4,w0:.75} if d['char']=='pawn' else {},segs=[dict(at=0,fen=F['fen'],moves=F['moves'],pin=[tuple(p)+((.05,) if i else ()) for i,p in enumerate(P)],key=[2]+([lastm+1] if lastm>1 else []),notes=notes)],props=pr,bar=bar,mus=mus)
+def stretches(x,sr,gap=.07):
+    """every spoken stretch, split at any pause of 70 ms or more"""
+    h=int(.01*sr);e=np.sqrt(np.convolve(np.asarray(x)**2,np.ones(2*h)/(2*h),'same')[::h]);t=max(np.percentile(e,95)*.035,np.percentile(e,8)*2.2);on=e>t;o=[];k=0
+    while k<len(on):
+        if on[k]:
+            m=k
+            while m<len(on) and on[m]:m+=1
+            o.append([k*.01,m*.01]);k=m
+        else:k+=1
+    r=[]
+    for a,b in o:
+        if r and a-r[-1][1]<gap:r[-1][1]=b
+        else:r.append([a,b])
+    return [q for q in r if q[1]-q[0]>=.05]
 def cut(x,sr,L):
-    """N lines, N-1 longest pauses. Returns [(start,end)] and how well the lengths fit; raises when they do not"""
+    """Best split of the recording into lines: each line should last about as long as its words need, and breaks should fall on the long pauses.
+    Returns [(start,end)], the lines whose length is suspicious, and the overall fit."""
     import align
-    S,_=align.speech(x,sr);N=len(L);assert len(S)>=N,f'{len(S)} spoken stretches for {N} lines';G=sorted(range(len(S)-1),key=lambda i:S[i][1]-S[i+1][0])[:N-1];o=[];k=0
-    for g in sorted(G)+[len(S)-1]:o.append((S[k][0],S[g][1]));k=g+1
-    need=np.array([sum(align.need(w) for w in l.split()) for l in L]);D=np.array([b-a for a,b in o]);r=D/need/np.median(D/need);bad=[(i,L[i],round(float(q),2)) for i,q in enumerate(r) if not .45<q<2.1];return o,bad,float(np.corrcoef(D,need)[0,1])
+    S=stretches(x,sr);N=len(L);K=len(S);assert K>=N,f'{K} spoken stretches for {N} lines';need=np.array([sum(align.need(w) for w in l.split()) for l in L]);rate=1.;o=None
+    G=[S[i+1][0]-S[i][1] for i in range(K-1)];big=np.median(sorted(G)[-(N-1):]) if N>1 else 1
+    for it in range(4):
+        C=np.full((N+1,K+1),1e9);B=np.zeros((N+1,K+1),int);C[0,0]=0
+        for n in range(1,N+1):
+            for k in range(n,K-(N-n)+1):
+                for m in range(max(n-1,k-9),k):
+                    if C[n-1,m]>1e8:continue
+                    d=S[k-1][1]-S[m][0];c=C[n-1,m]+5*math.log(d/(need[n-1]*rate))**2+sum(2.2*min(1.5,(g/big))**1.6 for g in G[m:k-1])
+                    if k<K:c+=1.6*max(0,1-G[k-1]/big)**2
+                    if c<C[n,k]:C[n,k]=c;B[n,k]=m
+        p=[];k=K
+        for n in range(N,0,-1):m=B[n,k];p.append((S[m][0],S[k-1][1]));k=m
+        o=p[::-1];r=float(np.median([(b-a)/q for (a,b),q in zip(o,need)]))
+        if abs(r-rate)<.01:break
+        rate=r
+    D=np.array([b-a for a,b in o]);r=D/need/rate;bad=[(i,L[i],round(float(q),2)) for i,q in enumerate(r) if not .42<q<(3.2 if len(L[i].split())==1 else 2.1)]
+    return o,bad,float(np.corrcoef(D,need)[0,1])
 def rows(f):
     for r in csv.DictReader(open(f)):yield r['PuzzleId'],r['FEN'],r['Moves'],{ALIAS.get(snake(t),snake(t)) for t in r['Themes'].split()},int(r['Rating'] or 0),int(r['Popularity'] or 0)
 if __name__=='__main__':
@@ -103,7 +133,7 @@ if __name__=='__main__':
         for i,fen,mv,th,rt,pop in rows(sys.argv[3]):
             if sum(map(len,got.values()))>=N:break
             if i in done or rt>1700 or pop and pop<85:continue
-            c=sorted({*owner(th)},key=lambda c:len(got[c]))[:1]
+            c=sorted({*owner(th)}&set(os.environ.get('ONLY',' '.join(B)).split()),key=lambda c:len(got[c]))[:1]
             if not c or len(got[c[0]])>=math.ceil(N/6)+1:continue
             F,e=facts(fen,mv,th)
             if e:no[e]=no.get(e,0)+1;continue
