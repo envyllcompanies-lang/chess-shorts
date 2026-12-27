@@ -286,7 +286,7 @@
    "Bring me a harder one.",
    0,
    "calm",
-   null,
+   "close",
    [
     [
      17.74,
@@ -429,6 +429,9 @@
   ]
  },
  "memes": [],
+ "sig": [
+  14.14
+ ],
  "mute": [],
  "T": [],
  "fen": "1R1r2k1/5ppp/p7/3q1P2/2pr1B2/3n2PP/4Q3/5RK1 b - - 4 30",

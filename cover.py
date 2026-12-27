@@ -45,11 +45,27 @@ u{{position:absolute;left:-30px;bottom:14px;width:calc(100% + 60px);text-align:c
 <div class=r></div><div class=v></div><div class=t>{T}</div><div class=k><img class=c src="{art(d.get('char','pawn'),m,k)}"></div><div class=w><div class=g>{sq}</div></div>""")
             g.evaluate('document.fonts.ready');g.wait_for_timeout(350);g.screenshot(path=f'out/cover_{n}.jpg',type='jpeg',quality=95)
         br.close()
+def still(n,s):
+    """creator videos: our own best frame, darkened, with the hook on top"""
+    import make,beat
+    q=s['cover'];s=dict(s,caps=[],credit='',hud='',env=beat.envelope(s['audio']) if s.get('audio') else None)
+    with sync_playwright() as p:
+        b,g,i=make.page(p,s);im=g.evaluate(f"frame({q['t']})");b.close()
+        b=p.chromium.launch();g=b.new_page(viewport=dict(width=1080,height=1920));T=''.join('<div class=l>'+re.sub(r'[*]([^*]+)[*]',r'<b>\1</b>',w)+'</div>' for w in q['text'].split('|'));fs=min(250,int(1000/(max(len(w.replace('*','')) for w in q['text'].split('|'))*.69)))
+        g.set_content(f'''<!doctype html><meta charset=utf8><style>@font-face{{font-family:D;src:url(data:font/ttf;base64,{F64['disp.ttf']});font-weight:100 900}}*{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:D;background:#000}}
+img{{position:absolute;inset:0;width:1080px;height:1920px;transform:scale(1.12);transform-origin:62% 48%;filter:contrast(1.12) saturate(1.25)}}.v{{position:absolute;inset:0;background:linear-gradient(#000e 0,#000a 26%,#0000 46%,#0000 70%,#000d)}}.t{{position:absolute;top:210px;width:1080px;text-align:center}}
+.l{{font-weight:900;font-size:{fs}px;line-height:.98;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:{fs*.16:.0f}px #050505;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #000)}}.l b{{color:#6ff0e6}}.s{{display:inline-block;margin-top:26px;background:#fff;color:#070707;font-weight:900;font-size:50px;padding:10px 30px;border-radius:14px}}</style>
+<img src="data:image/jpeg;base64,{im}"><div class=v></div><div class=t>{T}<div class=s>{q['small']}</div></div>''')
+        g.evaluate('document.fonts.ready');g.wait_for_timeout(300);g.screenshot(path=f'out/cover_{n}.jpg',type='jpeg',quality=95);b.close()
 def finish(n):
+    src=f'out/teach_{n}.mp4' if os.path.exists(f'out/teach_{n}.mp4') else f'out/{n}.mp4'
     if not os.path.exists(f'out/cover_{n}.jpg'):draw([n])
-    subprocess.run(['ffmpeg','-v','error','-y','-i',f'out/teach_{n}.mp4','-i',f'out/cover_{n}.jpg','-filter_complex',"[1]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[c];[0][c]overlay=enable='lt(n,3)',format=yuv420p[v]",'-map','[v]','-map','0:a','-c:v','libx264','-crf','23','-preset','veryfast','-maxrate','14M','-bufsize','28M','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart',f'out/tmp_{n}.mp4'],check=True);os.replace(f'out/tmp_{n}.mp4',f'lesson_{n}.mp4')
+    subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-i',f'out/cover_{n}.jpg','-filter_complex',"[1]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[c];[0][c]overlay=enable='lt(n,3)',format=yuv420p[v]",'-map','[v]','-map','0:a','-c:v','libx264','-crf','23','-preset','veryfast','-maxrate','14M','-bufsize','28M','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart',f'out/tmp_{n}.mp4'],check=True);os.replace(f'out/tmp_{n}.mp4',f'lesson_{n}.mp4')
 H=dict(king=.55,queen=.43,bishop=.63,knight=.60,rook=.64,pawn=.66)
 F64={f:base64.b64encode(open(f,'rb').read()).decode() for f in('disp.ttf','pieces.ttf')}
 if __name__=='__main__':
     if sys.argv[1]=='finish':finish(sys.argv[2])
-    else:draw(sys.argv[1:])
+    else:
+        for n in sys.argv[1:]:
+            if os.path.exists(f'games/{n}.json') and 'cover' in (s:=json.load(open(f'games/{n}.json'))):still(n,s)
+            else:draw([n])

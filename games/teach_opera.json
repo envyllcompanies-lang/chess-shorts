@@ -644,7 +644,7 @@
    "Now let me sleep.",
    0,
    "calm",
-   null,
+   "close",
    [
     [
      39.44,
@@ -914,6 +914,9 @@
   ]
  },
  "memes": [],
+ "sig": [
+  10.41
+ ],
  "mute": [],
  "T": [],
  "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",

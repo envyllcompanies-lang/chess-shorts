@@ -354,7 +354,7 @@
    "Adorable that he tried.",
    0,
    "calm",
-   null,
+   "close",
    [
     [
      21.17,
@@ -493,6 +493,9 @@
   ]
  },
  "memes": [],
+ "sig": [
+  17.55
+ ],
  "mute": [],
  "T": [],
  "fen": "5r1k/4q1p1/p2pP2p/1p6/1P2Q3/PB6/1BP3PP/6K1 w - - 1 27",

@@ -480,7 +480,7 @@
    "I was never worried.",
    0,
    "calm",
-   null,
+   "close",
    [
     [
      27.06,
@@ -733,6 +733,9 @@
    12.67,
    "boom"
   ]
+ ],
+ "sig": [
+  6.91
  ],
  "mute": [],
  "T": [],

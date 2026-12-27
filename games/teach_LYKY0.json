@@ -379,7 +379,7 @@
    "I barely moved.",
    0,
    "calm",
-   null,
+   "close",
    [
     [
      22.14,
@@ -514,6 +514,9 @@
   ]
  },
  "memes": [],
+ "sig": [
+  18.93
+ ],
  "mute": [],
  "T": [],
  "fen": "r5k1/pQ3ppp/8/8/B1pp4/4q3/PP5P/5R1K b - - 0 26",

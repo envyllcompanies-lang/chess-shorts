@@ -68,7 +68,7 @@
   [
    2.41,
    "Never mess this up again.",
-   0,
+   0.75,
    "calm",
    "close",
    [
@@ -497,7 +497,7 @@
    "My knees hurt.",
    0,
    "calm",
-   null,
+   "close",
    [
     [
      28.41,
@@ -708,6 +708,9 @@
   ]
  },
  "memes": [],
+ "sig": [
+  11.11
+ ],
  "mute": [],
  "T": [],
  "fen": "8/8/8/4k3/8/8/8/RR5K w - - 0 1",

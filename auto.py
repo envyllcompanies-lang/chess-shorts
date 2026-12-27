@@ -87,7 +87,7 @@ def config(d):
     mus=[(0,(a,0),'calm'),((a,0),(P[1][0],0),'build'),((P[1][0],0),(P[lastm][0],P[lastm][1]) if lastm>1 else (w0,0),'bright')]
     if lastm>1:mus.append(((P[lastm][0],P[lastm][1]),(w0,0),'drop'))
     mus+=[((w0,0),(d['end'],0),'soft'),((d['end'],0),99,'drop')]
-    return dict(char=d['char'],side=F['us'],gap=gap,tag={d['close']:'close'},rage=[d['close']],mood={},segs=[dict(at=0,fen=F['fen'],moves=F['moves'],pin=[tuple(p)+((.05,) if i else ()) for i,p in enumerate(P)],key=[2]+([lastm+1] if lastm>1 else []),notes=notes)],props=pr,bar=bar,mus=mus)
+    return dict(char=d['char'],side=F['us'],gap=gap,tag={d['close']:'close',d['end']:'close'},sig=[(w0,0)],rage=[d['close']],mood={},segs=[dict(at=0,fen=F['fen'],moves=F['moves'],pin=[tuple(p)+((.05,) if i else ()) for i,p in enumerate(P)],key=[2]+([lastm+1] if lastm>1 else []),notes=notes)],props=pr,bar=bar,mus=mus)
 def cut(x,sr,L):
     """N lines, N-1 longest pauses. Returns [(start,end)] and how well the lengths fit; raises when they do not"""
     import align
