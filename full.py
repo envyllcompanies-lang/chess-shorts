@@ -1,0 +1,151 @@
+"""python3 full.py PLAN -> the WHOLE game as he shows it: every position, line he tests and jump back, at his own moments, up to 3 minutes.
+gsrc/PLAN.full.json: src, name, side, span [a,b] of his video, cuts [[a,b]..] (only talk while the board stands still), duo, world, kicker, title, caption, cover,
+ notes [[san, second in his video, {rate,big,call}]..], extra [[san, second]..] (a line he says but does not show), calls, face (optional; else chosen where the board rests), flip_from."""
+import sys,os,json,re,subprocess,numpy as np,cv2,pickle
+sys.path.insert(0,'/home/claude/refs/python-chess');import chess,readboard as rb,gotham,beat
+CAP=178.0
+def positions(v,a,b,flip_from,fps=30):
+    c=f'gsrc/{os.path.basename(v)[:-4]}_{a:.1f}_{b:.1f}.pos.json'
+    if os.path.exists(c):return json.load(open(c))
+    T,G=pickle.load(open('gsrc/pieces.pkl','rb'));O=[];p=None;run=0;L=None;E=[]
+    pf=None;s=None
+    for t,f in rb.frames(v,a,b,fps):
+        q=f[4::8,4::8].astype(np.int16)
+        if pf is None or np.abs(q-pf).max()>26:s=rb.read(f,G,T);pf=q
+        run=run+1 if s==p else 1;p=s
+        if run==2 and s!=L and 'k' in s and 'K' in s:O.append([round(t-1/fps,2),rb.fen(s,flip_from is not None and t>=flip_from)]);L=s
+    json.dump(O,open(c,'w'));return O
+def bars(v,a,b,fps=4):
+    p=subprocess.Popen(['ffmpeg','-v','error','-c:v','libdav1d','-ss',str(a),'-to',str(b),'-i',v,'-vf',f'fps={fps},crop=16:700:22:8,format=gray','-f','rawvideo','-'],stdout=subprocess.PIPE);k=0;o=[]
+    while len(r:=p.stdout.read(16*700))==16*700:
+        g=np.frombuffer(r,np.uint8).reshape(700,16).mean(1);w=float((g>170).mean());d=float(((g>45)&(g<90)).mean());o.append((a+k/fps,w if w+d>.85 else None));k+=1
+    return o
+def pieces(f):return sum(c.isalpha() for c in f)
+def clean(O):
+    """a highlighted square can hide one piece for a moment: such a position is not real"""
+    i=1
+    while i<len(O)-1:
+        a,b,c=O[i-1][1],O[i][1],O[i+1][1]
+        if (a==c or rb.link(a,c,1)) and pieces(b)==pieces(a)-1 and not rb.link(a,b,1):
+            del O[i]
+            if O[i][1]==O[i-1][1]:del O[i]
+        else:i+=1
+    return O
+def link(a,b,turn):
+    for n in(1,2,3):
+        for tn in([turn] if turn else ['w','b']):
+            B=chess.Board(f'{a} {tn} KQkq - 0 1');Q=[(B,[])]
+            for d in range(n):
+                Z=[]
+                for x,p in Q:
+                    for m in list(x.legal_moves):
+                        y=x.copy(stack=False);s=x.san(m);y.push(m)
+                        if d==n-1 and y.board_fen()==b:return tn,p+[s]
+                        if d<n-1:
+                            # only paths whose changed squares still make sense
+                            Z.append((y,p+[s]))
+                Q=Z
+                if len(Q)>1400:
+                    k=chess.Board(f'{b} w - - 0 1').piece_map();Q=sorted(Q,key=lambda q:sum(q[0].piece_map().get(s)!=k.get(s) for s in chess.SQUARES))[:260]
+    return None
+def build(name):
+    p=json.load(open(f'gsrc/{name}.full.json'));v=f"gsrc/{p['src']}.mp4";a,b=p['span'];n='gotham_'+p['name'];cuts=sorted(p.get('cuts',[]))
+    keep=[];x=a
+    for c,d in cuts:keep.append([x,c]);x=d
+    keep.append([x,b]);tot=sum(d-c for c,d in keep);tail=p.get('tail',1.6);stop=round(tot+tail,2);assert stop<=CAP,(stop,'over 3 minutes')
+    def m(t,edge=None):
+        o=0
+        for c,d in keep:
+            if t<c:return round(o,2) if edge else None
+            if t<=d:return round(o+t-c,2)
+            o+=d-c
+        return round(tot,2)+(t-b if edge=='tail' else 0) if edge else None
+    O=clean([q for q in positions(v,p.get('read_from',a),b,p.get('flip_from')) if q[1].count('k')==1 and q[1].count('K')==1 and max(q[1].count('P'),q[1].count('p'))<9]);seq=[]
+    # every position he shows, on our clock; what changed inside a cut is there when we come back
+    for t,f in O:
+        u=m(t,1)
+        if seq and u-seq[-1][0]<.02:seq[-1]=[u,f]
+        elif not seq or f!=seq[-1][1]:seq.append([u,f])
+    segs=[];turn=None;cur=None
+    def new(t,f,tn):return dict(t0=t,fen0=f,turn=tn,moves=[],T=[])
+    i=0;flip=lambda c:'b' if c=='w' else 'w';lk={}
+    def l1(x,y,tn):
+        k=(x,y,tn)
+        if k not in lk:lk[k]=rb.link(x,y,1) if tn is None else next((z for z in [rb.link(x,y,1)] if z and z[0]==tn),None)
+        return lk[k]
+    while i<len(seq):
+        t,f=seq[i]
+        if cur is None:cur=new(0,f,None);segs.append(cur);last=f;i+=1;continue
+        if f==last:i+=1;continue
+        L=None;j=i
+        for q in range(i,min(i+10,len(seq))): # pieces caught mid slide come before the real position
+            if seq[q][0]-t>1.2:break
+            L=l1(last,seq[q][1],turn)
+            if L:j=q;break
+        if not L:
+            for q in range(i,min(i+3,len(seq))):
+                if seq[q][0]-t>.5:break
+                z=link(last,seq[q][1],turn)
+                if z and not(len(z[1])==3 and z[1][0][-2:]==z[1][2][-2:]):L=z;j=q;break
+        t,f=seq[j]
+        if L:
+            if cur['turn'] is None:cur['turn']=L[0]
+            k=len(L[1]);lo=(cur['T'][-1] if cur['T'] else cur['t0'])+.05;g=min(.2,max(.05,(t-lo)/k));base=max(t,lo+.01)
+            for z,w in enumerate(L[1]):cur['moves'].append(w);cur['T'].append(round(base-(k-1-z)*g,2))
+            turn=L[0] if k%2==0 else flip(L[0]);last=f;i=j+1
+        else:
+            j=i # where the board comes to rest
+            while j+1<len(seq) and seq[j+1][0]-seq[j][0]<.12:j+=1
+            f=seq[j][1];turn=None;cur=new(t,f,None);segs.append(cur);last=f;i=j+1
+    for s,t in p.get('extra',[]):cur['moves'].append(s);cur['T'].append(m(t,'tail'))
+    N=p.get('notes',[]);used=0;S=[]
+    for q in segs:
+        tn=q['turn'] or 'w';B=chess.Board(f"{q['fen0']} {tn} KQkq - 0 1");o=[];nt={}
+        for i,(s,t) in enumerate(zip(q['moves'],q['T'])):
+            mv=B.parse_san(s);z=B.san(mv);B.push(mv);o.append(('' if o else '')+z)
+            for ns,nt_,d in N:
+                if ns.rstrip('+#')==z.rstrip('+#') and abs(m(nt_,'tail')-t)<.45:nt[str(i+1)]=d;used+=1
+        for i in range(1,len(q['T'])):
+            if q['T'][i]<=q['T'][i-1]:q['T'][i]=round(q['T'][i-1]+.06,2)
+        S.append(dict(t0=q['t0'],fen=f"{q['fen0']} {tn} KQkq - 0 1",moves=' '.join(o),T=q['T'],notes=nt,hero=chess.square_name(chess.Board(f"{q['fen0']} w - - 0 1").king(True))))
+    if used<len(N):print('NOTE WITHOUT A MOVE',used,len(N))
+    E=[];lv=None
+    for t,w in bars(v,a,b):
+        u=m(t)
+        if u is None or w is None:continue
+        w=w if p.get('side','w')=='w' else 1-w
+        if lv is None or abs(w-lv)>.035:E.append([u,round(min(1,max(.02,w)),3),'']);lv=w
+    # where the board rests, his face
+    F=p.get('face')
+    if not F:
+        ch=sorted({t for q in S for t in q['T']}|{q['t0'] for q in S}|{stop});F=[];le=-9;edges=[sum(d-c for c,d in keep[:i]) for i in range(len(keep)+1)]
+        for x,y in zip(ch,ch[1:]):
+            s=max(x+1.1,le+8.0)
+            while y-s>2.6 and s<tot-3:
+                e=min(s+3.0,y-.7);k=[z for z in edges if s<z<e]
+                if k:
+                    if k[0]-s>1.8:e=k[0]-.03
+                    else:s=k[0]+.05;e=min(s+3.0,y-.7)
+                    k=[z for z in edges if s<z<e]
+                    if k:e=k[0]-.03
+                if e-s>1.6:F.append([round(s,2),round(e,2)]);le=e;s=e+8.0
+                else:break
+    W=[]
+    for t,w in gotham.words(p['src'],p.get('fix',{})):
+        u=m(t)
+        if u is not None and w and a<=t<b-.12 and not any(c-.06<=t<d for c,d in cuts):W.append((u,w))
+    C=gotham.caps(W,tot);C.append([round(tot,2),''])
+    for x,z in p.get('say',{}).items():
+        k=m(float(x));C=[[c,z] if abs(c-k)<.12 else [c,q] for c,q in C]
+    fl=';'.join(f'[0:a]atrim={c}:{d},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={d-c-.02:.3f}:d=0.02[a{i}]' for i,(c,d) in enumerate(keep))
+    hd=gotham.HD+p['src']+'.mp4';src=hd if os.path.exists(hd) else v
+    subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-filter_complex',fl+';'+''.join(f'[a{i}]' for i in range(len(keep)))+f'concat=n={len(keep)}:v=0:a=1,apad=whole_dur={stop+.2}[o]','-map','[o]','-ac','1','-ar','48000',f'voices/{n}.wav'],check=True)
+    inv=lambda u:next(c+u-o for (c,d),o in zip(keep,np.cumsum([0]+[d-c for c,d in keep])) if u<=o+d-c+1e-6)
+    FS=[[round(float(inv(x)),3),round(float(inv(y-.001)),3)] for x,y in F]
+    if not os.environ.get('NO_FACES'):gotham.faces(n,p['src'],0,FS,p.get('facecam'))
+    d=dict(name=n,side=p.get('side','w'),hud='',kicker=p['kicker'],title=p['title'],hook=[],segs=S,stop=stop,caps=sorted(C),flashes=[],props=p.get('props',[]),zooms=[],audio=f'voices/{n}.wav',credit='',cover=p['cover'],eval=E,duo=p['duo'],world=p['world'],face=F,face_src=[p['src'],FS,p.get('facecam')],T=[0],moves='',calls=[[m(t,'tail'),m(t,'tail')+2.4,*c] for t,*c in p.get('calls',[])])
+    if p.get('fall'):d['fall']=m(p['fall'],'tail')
+    d['env']=beat.envelope(d['audio']);json.dump(d,open(f'games/{n}.json','w'));open(f'gsrc/{n}.txt','w').write(p['caption'])
+    print(n,'length',stop,'| stretches',len(S),'| moves shown',sum(len(q['T']) for q in S),'| face shots',len(F),F);return S
+if __name__=='__main__':
+    for q in build(sys.argv[1]):print(q['t0'],q['fen'].split()[0][:30],list(zip(q['moves'].split(),q['T'])))

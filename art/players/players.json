@@ -1,0 +1,44 @@
+{
+ "kurmangaliyeva": {
+  "name": "Liya Kurmangaliyeva",
+  "character": "steppe eagle guardian",
+  "white": "kurmangaliyeva_white.png",
+  "black": "kurmangaliyeva_black.png"
+ },
+ "lei_tingjie": {
+  "name": "Lei Tingjie",
+  "character": "moon crane sorceress",
+  "white": "lei_tingjie_white.png",
+  "black": "lei_tingjie_black.png"
+ },
+ "nepomniachtchi": {
+  "name": "Ian Nepomniachtchi",
+  "character": "storm sorcerer",
+  "white": "nepomniachtchi_white.png",
+  "black": "nepomniachtchi_black.png"
+ },
+ "volokitin": {
+  "name": "Andrei Volokitin",
+  "character": "iron stag knight",
+  "white": "volokitin_white.png",
+  "black": "volokitin_black.png"
+ },
+ "carlsen": {
+  "name": "Magnus Carlsen",
+  "character": "frost king",
+  "white": "carlsen_white.png",
+  "black": "carlsen_black.png"
+ },
+ "yuffa": {
+  "name": "Daniil Yuffa",
+  "character": "phantom pianist",
+  "white": "yuffa_white.png",
+  "black": "yuffa_black.png"
+ },
+ "maksimovic": {
+  "name": "Bojan Maksimovic",
+  "character": "wolf warrior",
+  "white": "maksimovic_white.png",
+  "black": "maksimovic_black.png"
+ }
+}

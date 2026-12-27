@@ -19,8 +19,8 @@ function build(spec){SPEC=spec;SG=spec.side=='b'?-1:1;const b0=spec.fen?fenBoard
   if(m.mate&&spec.T){MATE={t:m[0],k:m.K,esc:m.esc,lose:!!spec.lose,m}}else if(m.mate){MATE={t:m[0],k:m.K,esc:m.esc,lose:!!spec.lose,m};END=Math.ceil(m[0]+hold+1.5);CALL[CALL.length-1][1]=END}T=m[0]+hold});
  if(spec.T){// speech sets the clock: moves land on their words
   M.forEach((m,i)=>{const nx=M[i+1]?M[i+1][0]:spec.stop;m.hold=m.mate?spec.stop-m[0]:Math.max(.3,Math.min(nx-m[0]-(M[i+1]&&M[i+1].lvl==2?.25:.05),2.6))});CAP.length=0;for(const c of spec.caps)CAP.push(c);END=spec.stop}
- if(!END)END=Math.ceil(T+1.5);CAP.push([spec.T?END-.5:MATE?MATE.t+M[M.length-1].hold:END,null]);CALL.unshift([.15,M[0][0]-.3,spec.kicker,spec.title]);
- const[hx,hy]=sq(spec.hero);K.push([0,3,7*SG,15,.6,.14],[1.3,hx*.6,hy+2.2*SG,8.4,-.15,.3],[M[0][0]-.45,hx*.5,hy+2.6*SG,9,.14,.4]);
+ if(!END)END=Math.ceil(T+1.5);CAP.push([spec.T?END-.5:MATE?MATE.t+M[M.length-1].hold:END,null]);const M0=(M[0]||[1e6])[0];if(!spec.seg)CALL.unshift([.15,spec.segs?3.6:M0-.3,spec.kicker,spec.title]);
+ const[hx,hy]=sq(spec.hero);K.push([0,3,7*SG,15,.6,.14],[1.3,hx*.6,hy+2.2*SG,8.4,-.15,.3],[M0-.45,hx*.5,hy+2.6*SG,9,.14,.4]);
  M.forEach((m,i)=>{const[x,y]=sq(m.mate?m.K:m.to),w=Math.sin(i*.55)*.3;if(m.lvl==2){const s=(i%4<2?1:-1),L=K[K.length-1];if(m[0]-.9>L[0]+.1)K.push([m[0]-.9,x*.45,y*.5+.8*SG,9.4,s*.24,.4]);K.push([m[0]-.3,x*.7,y*.75+.4*SG,8,s*.3,.46],[m[0]+.1,x*.88,y*.9,6.2,s*.36,.56],[m[0]+.75,x*.7,y*.75+.4*SG,8,s*.22,.42],[m[0]+m.hold-.1,x*.5,y*.55+.6*SG,8.8,s*.05,.42])}
   else K.push([m[0],x*(m.lvl?.5:.28),y*(m.lvl?.45:.22)+.5*SG,m.lvl?9:10.6,w,m.lvl?.48:.52])});if(MATE)K.push([MATE.t+1.6,sq(MATE.k)[0]*.4,2*SG,10.2,-.12,.34],[END,sq(MATE.k)[0]*.3,1.6*SG,11.4,-.3,.36]);else K.push([END,0,1*SG,11.4,.3,.42]);
  return{END,rates:M.filter(m=>m.rate).map(m=>[m[0],m.rate]),moves:M.length,hits:HIT.map((h,i)=>[h[0],h[1],h[3],M[i].v?1:0])}}
@@ -73,7 +73,7 @@ function text(t){
  for(let i=0;i<CAP.length-1;i++){const a=CAP[i][0],e=CAP[i+1][0];if(t<a||t>=e||!CAP[i][1])continue;const ws=CAP[i][1].split(' '),per=Math.min(.22,(e-a)*.7/ws.length),cur=CAP[i][2]?CAP[i][2].filter(x=>t>=x).length-1:Math.min(ws.length-1,(t-a)/per|0),k=out((t-a)/.1);
   g.save();g.textAlign='left';fit(CAP[i][1],820,84);const tot=g.measureText(CAP[i][1]).width,sp=g.measureText(' ').width;g.translate(W/2-40,1470);g.scale(mix(.86,1,k),mix(.86,1,k));let x=-tot/2;
   ws.forEach((w,j)=>{g.globalAlpha=j<=cur?1:.55;g.lineJoin='round';g.strokeStyle='#000';g.lineWidth=16;g.strokeText(w,x,0);g.fillStyle='#fff';g.shadowColor='#fff';g.shadowBlur=j==cur?26:0;g.fillText(w,x,0);g.shadowBlur=0;x+=g.measureText(w).width+sp});g.restore()}
- if(t>M[0][0]-.2){const k=out((t-M[0][0]+.2)/.3),n=M.filter(m=>m[0]<=t).length,mv=Math.max(1,Math.ceil(n/2));g.save();g.globalAlpha=k;g.translate(70,250);g.font='800 32px Disp';const L=SPEC.hud,R='MOVE '+(mv+(SPEC.from||0)),lw=g.measureText(L).width,rw=g.measureText(R).width;g.fillStyle='#000c';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.roundRect(0,0,lw+rw+92,66,16);g.fill();g.stroke();g.fillStyle='#fff';g.fillText(L,24,45);g.beginPath();g.roundRect(lw+44,9,rw+38,48,10);g.fill();g.fillStyle='#000';g.fillText(R,lw+63,45);g.restore()}
+ if(M[0]&&!SPEC.segs&&t>(M[0]||[1e6])[0]-.2){const k=out((t-(M[0]||[1e6])[0]+.2)/.3),n=M.filter(m=>m[0]<=t).length,mv=Math.max(1,Math.ceil(n/2));g.save();g.globalAlpha=k;g.translate(70,250);g.font='800 32px Disp';const L=SPEC.hud,R='MOVE '+(mv+(SPEC.from||0)),lw=g.measureText(L).width,rw=g.measureText(R).width;g.fillStyle='#000c';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.roundRect(0,0,lw+rw+92,66,16);g.fill();g.stroke();g.fillStyle='#fff';g.fillText(L,24,45);g.beginPath();g.roundRect(lw+44,9,rw+38,48,10);g.fill();g.fillStyle='#000';g.fillText(R,lw+63,45);g.restore()}
 }
 // ---- frame
 function draw(t){cam(t);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);if(CS&&isClose()){closeup(0);return}if(panel(t,0))return;boardFx(t);props(t,'under');
@@ -89,7 +89,7 @@ function draw(t){cam(t);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(
  for(const[z,p,q]of D){if(q[2]>.7||q[1]*SG<-3.2||MATE&&MATE.lose&&last(p)==MATE.k&&t>MATE.t+GAG)continue;const pt=ptype(p,t),im=SP[p.c+pt].s,b=pr(q[0],q[1],0);if(!b)continue;const S1=FL/b[2],ph=HGT[pt]*S1*.62,pw=Math.min(HGT[pt]*S1*.92*im.width/im.height,S1*WMAX);g.save();g.translate(b[0],b[1]+S1*.05);g.scale(1,-1);g.globalAlpha=(p.c=='w'?.17:.26)*occ(p,q,cs(q[0],q[1],0),t);g.drawImage(im,-pw/2,-ph,pw,ph);g.restore()}
  for(const[z,p,q]of D){const pt=ptype(p,t),S=SP[p.c+pt],h=HGT[pt],oa=occ(p,q,cs(q[0],q[1],0),t);
   if(q[3])for(let i=7;i>0;i--){const b=posOf(p,t-i*.03);if(b[3])sprite(S.l,b[0],b[1],b[2],h,{a:.3*(1-i/8)})}
-  const kg=MATE&&MATE.lose&&last(p)==MATE.k?kingGag(t):null,kd=MATE&&!MATE.lose&&t>MATE.t&&last(p)==MATE.k,sq1=q[4]>=0&&q[4]<.25&&p.path.length>1&&!q[3]?Math.sin(q[4]/.25*Math.PI)*.13:0,hero=(t<M[0][0]-.3&&p===HERO),o={sq:sq1,rot:kg?kg.rot:kd?Math.sin(t*40)*.03*Math.exp(-(t-MATE.t)*1.2):0,a:(z<1.6?clamp((z-.7)/.9):1)*oa};
+  const kg=MATE&&MATE.lose&&last(p)==MATE.k?kingGag(t):null,kd=MATE&&!MATE.lose&&t>MATE.t&&last(p)==MATE.k,sq1=q[4]>=0&&q[4]<.25&&p.path.length>1&&!q[3]?Math.sin(q[4]/.25*Math.PI)*.13:0,hero=(t<(M[0]||[1e6])[0]-.3&&p===HERO),o={sq:sq1,rot:kg?kg.rot:kd?Math.sin(t*40)*.03*Math.exp(-(t-MATE.t)*1.2):0,a:(z<1.6?clamp((z-.7)/.9):1)*oa};
   if(kg&&kg.gone)continue;if(oa>.95)for(let i=4;i>0;i--)sprite(S.d,q[0],q[1],q[2],h*(kg?kg.s:1),{...o,dx:.014*i});
   sprite(S.s,q[0],q[1],q[2],h*(kg?kg.s:1),{...o,ring:1,glow:hero||kd||(q[3]&&p.path.some(e=>e[2]>.4&&Math.abs(e[0]-t)<.6))?46:0})}
  // shatter

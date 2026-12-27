@@ -31,7 +31,7 @@ def spec(n):
     return d,t,k,m,b,hi.split()
 def draw(names):
     with sync_playwright() as p:
-        br=p.chromium.launch();g=br.new_page(viewport=dict(width=1080,height=1920))
+        br=p.chromium.launch(**make_CH());g=br.new_page(viewport=dict(width=1080,height=1920))
         for n in names:
             d,t,k,m,b,hi=spec(n);col=dict(RED='#ff2f3f',GOLD='#ffc23d',MINT='#6ff0e6')[k];dk=dict(RED='#2a0008',GOLD='#2a1700',MINT='#02181c')[k];md=dict(RED='#7d0012',GOLD='#8a5200',MINT='#0b5a63')[k]
             T=''.join(f"<div class=l>{re.sub(r'[*]([^*]+)[*]',r'<b>\1</b>',q)}</div>" for q in t.split('|'));fs=min(230,int(1000/(max(len(q.replace('*','')) for q in t.split('|'))*.69)))
@@ -53,10 +53,10 @@ u{{position:absolute;left:-30px;bottom:14px;width:calc(100% + 60px);text-align:c
 def still(n,s):
     """creator videos: our own best frame, darkened, with the hook on top"""
     import make,beat
-    q=s['cover'];s=dict(s,caps=[],credit='',hud='',env=beat.envelope(s['audio']) if s.get('audio') else None)
+    q=s['cover'];s=dict(s,_r=(q['t']-.1,q['t']+.1),caps=[],credit='',hud='',env=beat.envelope(s['audio']) if s.get('audio') else None)
     with sync_playwright() as p:
         b,g,i=make.page(p,s);im=g.evaluate(f"frame({q['t']})");b.close()
-        b=p.chromium.launch();g=b.new_page(viewport=dict(width=1080,height=1920));T=''.join('<div class=l>'+re.sub(r'[*]([^*]+)[*]',r'<b>\1</b>',w)+'</div>' for w in q['text'].split('|'));fs=min(250,int(1000/(max(len(w.replace('*','')) for w in q['text'].split('|'))*.69)))
+        b=p.chromium.launch(**make_CH());g=b.new_page(viewport=dict(width=1080,height=1920));T=''.join('<div class=l>'+re.sub(r'[*]([^*]+)[*]',r'<b>\1</b>',w)+'</div>' for w in q['text'].split('|'));fs=min(250,int(1000/(max(len(w.replace('*','')) for w in q['text'].split('|'))*.69)))
         g.set_content(f'''<!doctype html><meta charset=utf8><style>@font-face{{font-family:D;src:url(data:font/ttf;base64,{F64['disp.ttf']});font-weight:100 900}}*{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:D;background:#000}}
 img{{position:absolute;inset:0;width:1080px;height:1920px;transform:scale(1.12);transform-origin:62% 48%;filter:contrast(1.12) saturate(1.25)}}.v{{position:absolute;inset:0;background:linear-gradient(#000e 0,#000a 26%,#0000 46%,#0000 70%,#000d)}}.t{{position:absolute;top:210px;width:1080px;text-align:center}}
 .l{{font-weight:900;font-size:{fs}px;line-height:.98;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:{fs*.16:.0f}px #050505;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #000)}}.l b{{color:#6ff0e6}}.s{{display:inline-block;margin-top:26px;background:#fff;color:#070707;font-weight:900;font-size:50px;padding:10px 30px;border-radius:14px}}</style>
@@ -66,6 +66,7 @@ def finish(n):
     src=f'out/teach_{n}.mp4' if os.path.exists(f'out/teach_{n}.mp4') else f'out/{n}.mp4'
     if not os.path.exists(f'out/cover_{n}.jpg'):draw([n])
     subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-i',f'out/cover_{n}.jpg','-filter_complex',"[1]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[c];[0][c]overlay=enable='lt(n,3)',format=yuv420p[v]",'-map','[v]','-map','0:a','-c:v','libx264','-crf','23','-preset','veryfast','-maxrate','14M','-bufsize','28M','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart',f'out/tmp_{n}.mp4'],check=True);os.replace(f'out/tmp_{n}.mp4',f'lesson_{n}.mp4')
+def make_CH():return dict(channel="chrome") if sys.platform=="darwin" else {}
 H=dict(king=.55,queen=.43,bishop=.63,knight=.60,rook=.64,pawn=.66)
 F64={f:base64.b64encode(open(f,'rb').read()).decode() for f in('disp.ttf','pieces.ttf')}
 if __name__=='__main__':
