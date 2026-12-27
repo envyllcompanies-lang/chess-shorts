@@ -16,11 +16,22 @@ PR.shd=prog(VS+`uniform vec4 uB,uD,uC,uM;out vec2 v;out vec2 w;void main(){vec2 
 vec2 jit(vec2 c){return c+.5+.42*vec2(sin(c.x*12.99+c.y*78.2),sin(c.x*39.3+c.y*11.1));}
 void main(){if(v.x<0.||v.x>1.||v.y<0.||v.y>1.)discard;vec2 g=v*uGr,b=floor(g);float d1=9.,d2=9.;vec2 id=vec2(-9.);for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 c=b+vec2(i,j);float d=distance(g,jit(c));if(d<d1){d2=d1;d1=d;id=c;}else if(d<d2)d2=d;}
  if(abs(id.x-uId.x)+abs(id.y-uId.y)>.5)discard;vec4 s=texture(uS,v);float l=s.r/max(s.a,.01),ed=smoothstep(.16,.0,d2-d1);if(s.a<.04)discard;float L=pow(l,1.1)*.9+ed*(.5+uHo*1.1)+uHo*.45,a=s.a*uFa;o=vec4(L*a,(.35*ed+uHo*.8)*a,ed*(1.-uHo)*.8*a,a);}`);
-// a white flag on a pole, waving
-PR.flg=prog(VS+`uniform vec4 uB;uniform vec3 uFl;out vec2 v;void main(){vec2 c=vec2(gl_VertexID&1,gl_VertexID>>1);vec3 r=normalize(vec3(uR.xy,0.));v=c;vec2 k=vec2((c.x*1.25-.12)*3.5*uFl.x,c.y*8.);float s=sin(uFl.y),e=cos(uFl.y);k=vec2(k.x*e-k.y*s,k.x*s+k.y*e);gl_Position=proj(uB.xyz+r*k.x+vec3(0.,0.,k.y));}`,FS+`in vec2 v;uniform float uFa,uPh2;void main(){vec2 p=vec2(v.x*1.25-.12,v.y);float L=0.,a=0.;float x=clamp(p.x,0.,1.),wy=.035*sin(x*7.-uT*6.5+uPh2)*x+.012*sin(x*13.-uT*9.)*x,y=p.y-wy;
- if(p.x>0.&&p.x<.98+.015*sin(p.y*30.+uT*7.)&&y>.60&&y<.965){float sl=cos(x*7.-uT*6.5+uPh2)*x;a=1.;L=.80+.26*sl-.10*smoothstep(.06,.0,min(y-.60,.965-y));L-=.08*step(.93,fract(y*22.))*0.;}
- float pole=smoothstep(.016,.010,abs(p.x+.006));if(pole>a){a=pole;L=.42+.3*smoothstep(.012,.0,abs(p.x+.009));}if(length(vec2((p.x+.006)*4.4,(p.y-.985)*8.))<.13){a=1.;L=1.1;}
- if(a<.02)discard;o=vec4(L*a,0.,0.,a)*uFa;}`);
+// a war banner in the same etched silver as the giants: heavy folds, engraved lines, torn end, spear pole
+PR.flg=prog(VS+`uniform vec4 uB;uniform vec3 uFl;out vec2 v;void main(){vec2 c=vec2(gl_VertexID&1,gl_VertexID>>1);vec3 r=normalize(vec3(uR.xy,0.));v=vec2(c.x*1.2-.1,c.y);vec2 k=vec2(v.x*5.5*uFl.x,c.y*13.7);float s=sin(uFl.y),e=cos(uFl.y);k=vec2(k.x*e-k.y*s,k.x*s+k.y*e);gl_Position=proj(uB.xyz+r*k.x+vec3(0.,0.,k.y));}`,FS+`in vec2 v;uniform float uFa,uPh2;
+void main(){vec2 p=v;float L=0.,a=0.,x=clamp(p.x,0.,1.),T=uT*4.2+uPh2;float wy=(.030*sin(x*6.5-T)+.012*sin(x*12.-T*1.5))*x+.05*x*x;
+ float w=(p.y+wy-.655)/.295;// 0 bottom, 1 top of the cloth
+ float tr=fbm(vec2(p.x*2.2+uPh2,w*3.4+uPh2)),n2=fbm(vec2(p.x*7.,w*9.)+uPh2);float fly=.97-.30*(1.-abs(w-.5)*2.)*smoothstep(0.,.9,1.-abs(w-.5)*1.6)-.26*(tr-.35)-.07*n2,bot=.02+.13*(n2-.35)*x+.10*max(0.,tr-.5)*x;
+ float dE=min(min((fly-p.x)*1.5,(w-bot)*.55),(1.-w)*.55);float hole=smoothstep(.70,.74,fbm(vec2(p.x*4.6,w*3.8)+4.+uPh2))*step(.45,x);
+ if(p.x>0.&&dE>0.&&hole<.5){a=1.;float ph=x*10.5+(1.-w)*(3.4-2.2*x)-T+.9*fbm(vec2(p.x*1.6,w*1.4)),am=.35+.65*x;float f=sin(ph)*.7+sin(ph*2.1+1.3)*.3,sh=cos(ph)*.7+cos(ph*2.1+1.3)*.5;
+  float B=.80+.42*sh*am+.16*f*am-.10*(1.-w);B=clamp(B,.05,.98);
+  float h1=abs(fract(w*30.+sin(ph)*.34*am+x*1.2)-.5)*2.,h2=abs(fract((w*.8+x*1.9)*21.+f*.3)-.5)*2.;// lines cut into the metal, wider in the shadows
+  float ink=smoothstep(B*1.12-.12,B*1.12+.16,h1)*.58;ink=max(ink,smoothstep(B*2.3-.1,B*2.3+.2,h2)*.75);
+  L=mix(pow(B,1.6)*.90,.03,ink);L=min(L,.86);L+=pow(max(0.,sh),6.)*.10*am;
+  float bd=smoothstep(.012,.0,abs(dE-.045))+smoothstep(.009,.0,abs(dE-.075));L=mix(L,.05+.0*L,min(1.,bd)*.8);L+=smoothstep(.018,.0,dE)*.75;L*=mix(.55,1.,smoothstep(0.,.07,p.x));}
+ float X=(p.x+.004)*5.5;float pole=step(abs(X),.105)*step(p.y,.955);if(pole>.5&&(a<.5||p.x<.018)){float q=X/.105,rg=step(.86,fract(p.y*32.));a=1.;L=.12+.85*exp(-pow((q+.35)*2.4,2.))+.25*exp(-pow((q-.75)*5.,2.));L*=.72+.28*step(.12,fract(p.y*64.+q*.12));L=mix(L,L*1.5+.08,rg);}
+ vec2 t=vec2(X,(p.y-.953)*13.7);if(t.y>-.18&&t.y<.02&&abs(t.x)<.27-.5*abs(t.y+.08)){a=1.;L=.55+.5*sin(t.x*9.+1.);}
+ if(t.y>0.&&t.y<.58){float wd=t.y<.16?.06+t.y*1.0:.22*(1.-(t.y-.16)/.42);if(abs(t.x)<wd){a=1.;L=t.x<0.?.98-.5*smoothstep(.0,.05,wd-abs(t.x))*.4:.30;L=mix(L,1.2,smoothstep(.03,.0,abs(t.x)));}}
+ if(a<.02)discard;float g=smoothstep(.08,.0,abs(fract(p.x*.5+p.y*.6-uT*.28)-.5)-.02);L+=g*.10*L;o=vec4(L*a,0.,0.,a)*uFa;}`);
 PR.atk=prog(VS+`uniform vec4 uB;uniform float uS;out vec2 v;void main(){vec2 c=vec2(gl_VertexID&1,gl_VertexID>>1);vec3 r=normalize(vec3(uR.xy,0.));v=vec2((c.x*2.-1.)*uS,c.y);gl_Position=proj(uB.xyz+r*(c.x*2.-1.)*7.2+vec3(0.,0.,c.y*11.));}`,FS+`in vec2 v;uniform float uA,uPw,uKd,uSd;
 float seg(vec2 p,vec2 a,vec2 b){vec2 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.));}
 void main(){vec2 p=vec2(v.x*7.2,v.y*11.);if(uKd>3.5){vec2 q=(p-vec2(0.,5.6))*vec2(1.,1.05);float d=length(q),an=atan(q.y,q.x),R_=pow(.5+.5*sin(an*9.+uT*.35),4.)*.7+pow(.5+.5*sin(an*15.-uT*.22),6.)*.6,L_=(R_*exp(-d*.17)*.75+exp(-d*d*.045)*.55+exp(-abs(d-uA*13.)*1.5)*max(0.,1.-uA)*.9)*uPw*smoothstep(7.2,5.2,abs(p.x))*smoothstep(11.,8.5,p.y)*smoothstep(0.,1.6,p.y);if(L_<.004)discard;o=vec4(L_,uSd>.5?0.:L_,0.,L_*.5);return;}
@@ -56,11 +67,10 @@ function drawDuo(A,use){const f=C.r,n=Math.hypot(f[0],f[1])||1,rx=f[0]/n,ry=f[1]
  const burst=d=>{const a=A.t-A.F;if(a>1.7)return;const nx=7,ny=11,p=use('shd'),out_=-d.s;bindT(p,'uS',1,d.D.t);const X=d.x;gl.uniform4f(p.u('uB'),rx*X,SG*(d.y-.15)+ry*X,d.z,0);gl.uniform4f(p.u('uD'),d.w,d.h,0,0);gl.uniform2f(p.u('uGr'),nx,ny);gl.uniform1f(p.u('uHo'),Math.exp(-a*3.4));gl.bindVertexArray(G.vao);const r=rng(41);
   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const r1=r(),r2=r(),r3=r(),u=(i+.5)/nx,v=(j+.5)/ny,cx=(u-.5)*d.w-out_*-.0+out_*-1.1,cz=(1-v)*d.h-6.6,L=Math.hypot(cx,cz)||1,V=(3.2+4.6*r1)*(1.15-Math.min(.6,L/14)),k=(1-Math.exp(-a*2.6))/2.6*1.9,dx=(cx/L*V+out_*(.5+1.8*r3))*k,dz=(cz/L*V+2.6)*k-5.2*a*a,fa=clamp((1.25+r2*.45-a)/.35);if(fa<=0)continue;
    gl.uniform4f(p.u('uC'),u,v,1.05/nx,1.05/ny);gl.uniform2f(p.u('uId'),i,j);gl.uniform4f(p.u('uM'),dx,dz,(r2-.5)*13*k,0);gl.uniform1f(p.u('uFa'),fa);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
- const flags=()=>{if(A.sv<.02)return;for(const d of A){const p=use('flg'),s=d.x<0?-1:1,up=ease((A.t-A.F-.25)/.6);gl.uniform4f(p.u('uB'),rx*(d.x+s*.15),SG*(d.y-1.2)+ry*(d.x+s*.15),-5.2+4.1*up,0);gl.uniform3f(p.u('uFl'),s,s*(-.10+.20*Math.sin(A.t*3.1+(s>0?1.2:0))),0);gl.uniform1f(p.u('uFa'),up);gl.uniform1f(p.u('uPh2'),s>0?2:0);gl.bindVertexArray(G.vao);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
- for(const d of A)if(d.gone)burst(d);
+ const flags=()=>{if(A.sv<.02)return;for(const d of A){const p=use('flg'),s=d.x<0?-1:1,up=ease((A.t-A.F-.25)/.6);const X=s*(4.75-.1*Math.sin(A.t*1.5+s));gl.uniform4f(p.u('uB'),rx*X,SG*(d.y+.7)+ry*X,-9.4+8.7*up,0);gl.uniform3f(p.u('uFl'),-s,-s*(.05+.035*Math.sin(A.t*2.3+(s>0?1.2:0))),0);gl.uniform1f(p.u('uFa'),up);gl.uniform1f(p.u('uPh2'),s>0?2:0);gl.bindVertexArray(G.vao);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
+ flags();for(const d of A)if(d.gone)burst(d);
  for(const d of A){if(d.gone)continue;if(d.go>.25){one(d,-d.s*1.5*d.go,.22*d.go);one(d,-d.s*.75*d.go,.34*d.go)}one(d,0,1)}
- for(const e of A.ev||[]){const p=use('atk');gl.uniform4f(p.u('uB'),0,SG*7.4,-.6,0);for(const[k,v]of[['uS',e.d],['uA',e.a],['uPw',Math.min(1.25,e.P)],['uKd',e.k],['uSd',e.sd]])gl.uniform1f(p.u(k),v);gl.bindVertexArray(G.vao);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
- flags()}
+ for(const e of A.ev||[]){const p=use('atk');gl.uniform4f(p.u('uB'),0,SG*7.4,-.6,0);for(const[k,v]of[['uS',e.d],['uA',e.a],['uPw',Math.min(1.25,e.P)],['uKd',e.k],['uSd',e.sd]])gl.uniform1f(p.u(k),v);gl.bindVertexArray(G.vao);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
 // his camera: full screen, slow push in, whips in and out
 function drawFace(T,mk){const f=faceAt(T);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,W,H);if(mk)return;if(!f.im.length)return;const i=f.im[Math.min(f.im.length-1,Math.max(0,Math.round((T-f.a)*30)))],k=(T-f.a)/(f.b-f.a),z=1.03+.12*k+.05*(loud(T)||0),h=1560*z,w=h*i.width/i.height,sl=W*1.1*Math.pow(1-clamp((T-f.a)/.16,0,1),2)-W*.5*Math.pow(1-clamp((f.b-T)/.12,0,1),2);
  g.drawImage(i,W/2-w/2+sl,820-h*.5,w,h);let q=g.createRadialGradient(W/2,760,420,W/2,760,900);q.addColorStop(0,'#0000');q.addColorStop(1,'#2a8f93');g.globalCompositeOperation='lighter';g.fillStyle=q;g.globalAlpha=.5;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=1;q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'#000');q.addColorStop(.09,'#0009');q.addColorStop(.22,'#0000');q.addColorStop(.56,'#0000');q.addColorStop(.72,'#000d');q.addColorStop(.84,'#000');g.fillStyle=q;g.fillRect(0,0,W,H);}
@@ -99,7 +109,7 @@ let RT_=null;const rtime=t=>RT_==null?t:RT_;
  text=t=>{o0(t);const P2=SPEC&&SPEC.plates;if(!P2||window.NOPLATE||faceAt(t))return;const Y=212,F=SPEC.duo?finAt():1e9,a=t-F,dr=SPEC.result=='draw',me=SPEC.side=='b'?'b':'w';g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
   const Q=[...P2].sort((a,b)=>(a[2]=='b')-(b[2]=='b')).map((q,i)=>[...q,i]).sort((x,y)=>(x[2]==me)-(y[2]==me));
   for(const[nm,elo,c,i]of Q){const x=40+i*(PW+16);if(a<.02){plate(x,Y,nm,elo,c,i);continue}
-   if(dr){plate(x,Y,nm,elo,c,i,a>.35?'#eef3f5':0);if(i==Q[1][3]&&a>.45){const k=ease((a-.45)/.55),z=a-1.05,sh=z>0?Math.sin(z*13)*17*Math.exp(-Math.max(0,z-1.1)*2.2):0;shakeHands(g,W/2,640+sh,1.3,Math.min(1,(a-.45)/.2),k)}continue}
+   if(dr){const k=ease((a-.15)/.7),z=1-.09*k;g.save();g.translate(92*k,mix(0,650-Y*.91,k));g.scale(z,z);plate(x,Y,nm,elo,c,i,a>.45?'#eef3f5':0);g.restore();continue}
    if(c==me){const k=ease((a-.5)/.7),z=1+.42*k+.10*Math.exp(-Math.max(0,a-1.15)*7)*(a>1.15?1:0),X=mix(x+PW/2,W/2,k),on=a>.72;g.save();g.translate(X,mix(Y+PH/2,668,k)-Math.sin(k*Math.PI)*60);g.scale(z,z);if(on){g.shadowColor='#ffff00';g.shadowBlur=30;g.fillStyle='#ffff00';g.globalAlpha=.55;g.beginPath();g.roundRect(-PW/2,-PH/2,PW,PH,16);g.fill();g.globalAlpha=1;g.shadowBlur=0}plate(-PW/2,-PH/2,nm,elo,c,i,on?'#ffff00':0);
      if(on){const q=((a-.72)/1.0);if(q<1){g.save();g.beginPath();g.roundRect(-PW/2,-PH/2,PW,PH,16);g.clip();g.globalAlpha=.75*(1-q);g.fillStyle='#ffff00';g.transform(1,0,-.5,1,0,0);g.fillRect(-PW/2-60+q*(PW+160),-PH/2,64,PH);g.restore()}}g.restore();continue}
    // the loser's name breaks with him
@@ -108,20 +118,3 @@ let RT_=null;const rtime=t=>RT_==null?t:RT_;
    for(let v=0;v<ny;v++)for(let u=0;u<nx;u++)for(const T of[[0,1,2],[1,3,2]]){const id=[v*(nx+1)+u,v*(nx+1)+u+1,(v+1)*(nx+1)+u,(v+1)*(nx+1)+u+1],q=T.map(e=>J[id[e]]),mx=(q[0][0]+q[1][0]+q[2][0])/3,my=(q[0][1]+q[1][1]+q[2][1])/3,r1=r(),r2=r(),r3=r(),k=(1-Math.exp(-a*3))/3*2.2,dx=((mx/PC.width-.5)*620+(i?1:-1)*(120+260*r1)+(r2-.5)*200)*k,dy=((my/PC.height-.5)*340-190*r3-60)*k+900*a*a;
      g.save();g.globalAlpha=clamp((1.0+r3*.35-a)/.35);g.translate(x-10+mx+dx,Y-10+my+dy);g.rotate((r1-.5)*16*k);g.beginPath();q.forEach((e,j)=>j?g.lineTo(e[0]-mx,e[1]-my):g.moveTo(e[0]-mx,e[1]-my));g.closePath();g.save();g.clip();g.drawImage(PC,-mx,-my);g.restore();g.lineWidth=2.5;g.strokeStyle='#fff';g.stroke();g.restore()}}
   g.restore()}}
-function shakeHands(c,x,y,s,a,k){ // two gauntlets meeting: k 0..1 how far they have closed
- c.save();c.translate(x,y);c.scale(s,s);c.globalAlpha=a;c.lineJoin=c.lineCap='round';
- const o=(1-k)*150,L='#ffffff',D='#7f8b97',N='#0c1218';
- const P=(p,f,w=7)=>{const q=new Path2D(p);c.lineWidth=w;c.strokeStyle=N;c.stroke(q);c.fillStyle=f;c.fill(q)};
- const G=(a,b)=>{const g=c.createLinearGradient(0,-60,0,70);g.addColorStop(0,a);g.addColorStop(1,b);return g};
- const l=G('#ffffff','#b9c6d2'),d=G('#9aa7b4','#4b5763');
- // far hand (right): palm and forearm
- c.save();c.translate(o,0);
- P('M250 -34 L118 -30 L118 46 L250 58 Z',d);P('M128 -44 L150 -46 L154 60 L130 58 Z',G('#c9d4de','#6d7a87'));
- P('M124 -30 C92 -44 52 -46 22 -34 L-26 -14 C-40 -8 -34 12 -18 12 C0 12 16 2 28 0 L64 30 C84 46 104 44 122 42 Z',d);c.restore();
- // near hand (left): forearm, palm, fingers over the back of the other
- c.save();c.translate(-o,0);
- P('M-250 -44 L-118 -36 L-118 44 L-250 46 Z',l);P('M-130 -52 L-152 -54 L-154 54 L-130 52 Z',G('#ffffff','#9fb0bf'));
- P('M-124 -34 C-96 -46 -60 -44 -38 -36 L-14 -26 C-34 -14 -42 4 -28 14 C-14 22 4 12 22 4 L70 40 C80 50 68 64 56 56 L50 52 C56 66 40 76 28 66 L22 62 C24 76 6 82 -4 72 L-10 66 C-14 78 -30 76 -38 68 L-78 38 C-94 40 -110 40 -124 38 Z',l);
- c.lineWidth=5;c.strokeStyle=N;c.stroke(new Path2D('M50 52 L26 32 M22 62 L2 42 M-10 66 L-24 52'));c.restore();
- if(k>.98){c.strokeStyle=L;c.lineWidth=8;for(const r of[-2.2,-1.57,-.94]){c.beginPath();c.moveTo(Math.cos(r)*72,Math.sin(r)*62-6);c.lineTo(Math.cos(r)*104,Math.sin(r)*92-6);c.stroke()}}
- c.restore()}
