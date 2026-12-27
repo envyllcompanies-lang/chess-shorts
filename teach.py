@@ -50,7 +50,7 @@ def build(n):
         else:r.update({'from':q[1],'to':q[2]},a=at(q[3]),b=at(q[4]))
         P.append(r)
     d=dict(name='teach_'+n,type='scene',char=c.get('char',n),world=c.get('char',n),side=c['side'],segs=segs,lines=[l[:6] for l in o],props=P,t=dict(stop=stop,end=1e6,rewind=1,right=0,wrong=[0,0]),eval=[[at(a),b,k] for a,b,k in c['bar']],flashes=[],audio=f'voices/teach_{n}.wav',music=dict(track=c.get('char',n),sections=[[at(a),at(b),k] for a,b,k in c['mus']]),memes=[[at(a),k] for a,k in c.get('memes',[])],sig=[at(a) for a in c.get('sig',[])],mute=[],T=[],fen=segs[0]['fen'],moves=segs[0]['moves'])
-    json.dump(d,open(f'games/teach_{n}.json','w'),indent=1);print(n,stop,'s,',len(o),'lines, moves at',[s['T'] for s in segs]);return d
+    import evalbar;evalbar.put(d,'teach_'+n);json.dump(d,open(f'games/teach_{n}.json','w'),indent=1);print(n,stop,'s,',len(o),'lines, moves at',[s['T'] for s in segs]);return d
 ST='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
 fen=lambda s,f=ST:sf.play(s,f).fen()
 if sys.argv[1:]!=["list"]:from lessons import LS;L=dict(LS);import new_lessons;L.update(new_lessons.LS)

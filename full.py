@@ -232,6 +232,7 @@ def build(name):
     if not os.environ.get('NO_FACES'):gotham.faces(n,p['src'],0,FS,p.get('facecam'))
     d=dict(name=n,side=p.get('side','w'),hud='',kicker=p['kicker'],title=p['title'],hook=[],segs=S,stop=stop,caps=sorted(C),flashes=[],props=A+p.get('props',[]),plates=p.get('plates'),zooms=[],audio=f'voices/{n}.wav',credit='',cover=p['cover'],eval=E,duo=p['duo'],world=p['world'],face=F,face_src=[p['src'],FS,p.get('facecam')],T=[0],moves='',calls=[[m(t,'tail'),m(t,'tail')+2.4,*c] for t,*c in p.get('calls',[])])
     if p.get('fall'):d['fall']=m(p['fall'],'tail')
+    import evalbar;evalbar.put(d,n);evalbar.confirm(d,n,{q[0] for q in p.get('notes',[]) if q[2].get('rate')})
     d['env']=beat.envelope(d['audio']);json.dump(d,open(f'games/{n}.json','w'));open(f'gsrc/{n}.txt','w').write(p['caption'])
     print(n,'length',stop,'| stretches',len(S),'| moves shown',sum(len(q['T']) for q in S),'| face shots',len(F),F);return S
 if __name__=='__main__':
