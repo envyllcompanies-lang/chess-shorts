@@ -17,6 +17,9 @@ def lut(k):
 def art(ch,mood,k):
     a=cv2.imread(f'art/{ch}_{mood}.png',-1);g=cv2.cvtColor(a[...,:3],cv2.COLOR_BGR2GRAY);g=cv2.normalize(g.astype(np.float32),None,0,255,cv2.NORM_MINMAX);rgb=lut(k)[np.clip(g*1.05,0,255).astype(np.uint8)]
     o=np.dstack([rgb[...,::-1],a[...,3]]).astype(np.uint8);o=cv2.resize(o,None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC);return 'data:image/png;base64,'+base64.b64encode(cv2.imencode('.png',o)[1]).decode()
+C.update(bishop3=('DO THIS|*FIRST*','MINT','calm',7,'c4 f7 g1'),queen3=('NEVER GO|*ALONE*','GOLD','calm',None,'h7'),king3=('LOOK|*AGAIN*','RED','rage',1,'b6 a4'),
+ pawn3=('IS THIS|*CHEATING?*','RED','rage',1,'d6 d5'),knight3=("HE CAN'T|*MOVE*",'MINT','calm',1,'c6 e8'),rook3=('SEVENTH|*ROW*','MINT','calm',3,'d7 c7'))
+SEG.update(queen3=1)
 def spec(n):
     d=json.load(open(f'games/teach_{n}.json' if os.path.exists(f'games/teach_{n}.json') else f'games/{n}.json'))
     if 'cov' in d:C[n]=tuple(d['cov'][:5]);SEG[n]=d['cov'][5]

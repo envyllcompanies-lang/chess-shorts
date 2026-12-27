@@ -9,3 +9,4 @@ T['london']="Hate memorizing openings? Learn ONE. ... It's called the London. Sa
 T['opera']="He gave away his queen. And won. ... Paris, 1858. Paul Morphy, playing at the OPERA. ... Look at his army. Everybody's awake. Now look at theirs. Still in bed. ... So he gives up a knight. Bishop takes. CHECK. ... He castles. Now the rook's in the fight. ... He gives up the rook! Here comes the other one. ... Bishop takes. CHECK. They take back. ... And now, the queen. CHECK! They HAVE to take her. ... Rook. Straight down. CHECKMATE! ... Wake up your whole army, BEFORE you attack. ... That's the lesson. Now let me sleep."
 
 import new_scripts;T.update(new_scripts.T)
+import new_scripts3;T.update(new_scripts3.T)

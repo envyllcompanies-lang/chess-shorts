@@ -7,6 +7,7 @@ FIX=dict(knight={23:(26.36,26.93),24:(27.68,28.62)},king={0:(0,1.28),1:(1.62,3.4
  opera={0:(0.04,1.95),1:(2.76,3.75),2:[(1,4.77,5.37),(1,6.07,7.34)],3:[(2,8.22,9.22),(4,9.71,10.75)],4:(11.7,12.42),5:(13.06,14.45),6:(15.34,16.2),7:(16.69,17.54),8:(18.82,19.81),9:(20.67,21.43),10:(21.97,22.32),11:(23.39,24.06),12:(24.68,25.85),13:(27.07,28.55),14:(29.25,30.07),15:(31.16,31.87),16:(32.38,32.69),17:(33.45,34.08),18:[(2,34.98,35.44),(2,36.01,36.81)],19:(37.45,37.85),20:(38.52,39.38),21:(40.45,40.82),22:(41.4,42.15),23:(43.08,44.13),24:[(5,45.44,47.2),(3,47.42,49.16)],25:(51.06,51.7),26:(52.64,53.33)},pawn={4:(6.44,7.02),6:(9.69,10.43),7:(10.64,11.85)})
 FIX.update(knight2={26:(38.68,40.87),27:(41.27,42.45)},rook2={0:(.05,2.01),1:(2.53,4.64),31:(54.41,58.08),32:(58.88,59.38),33:(59.94,60.32),34:(60.85,61.22),35:(61.72,62.1)},
  bishop2={1:(5.79,6.35),2:(7.28,7.89),3:(8.31,9.01)},queen2={1:(3.81,6.08),2:(6.36,7.39),7:(16.23,16.93),8:(17.19,17.98),31:[(7,56.92,58.24),(5,58.6,59.83)],32:(60.49,61.06)},king2={0:(.01,2.25),1:(2.66,5.0)})
+FIX.update(king3={0:(.01,.41),1:(1.02,2.5),24:(34.97,37.01),25:(37.52,37.74),26:(38.34,39.48)},pawn3={11:(14.89,16.4),12:(16.78,17.47)},queen3={28:(58.79,61.76),29:[(4,62.8,63.62),(3,64.24,65.02)]})
 def sents(t):return re.findall(r'[^.?!]+[.?!]+',t.replace(' ... ',' '))
 def take(n):
     x,sr=align.load(f'voices/raw/teach_{n}.wav');W,_=align.align(x,sr,takes.T[n]);S=[s.strip() for s in sents(takes.T[n])];o=[];k=0
@@ -53,7 +54,7 @@ def build(n):
     import evalbar;evalbar.put(d,'teach_'+n);json.dump(d,open(f'games/teach_{n}.json','w'),indent=1);print(n,stop,'s,',len(o),'lines, moves at',[s['T'] for s in segs]);return d
 ST='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
 fen=lambda s,f=ST:sf.play(s,f).fen()
-if sys.argv[1:]!=["list"]:from lessons import LS;L=dict(LS);import new_lessons;L.update(new_lessons.LS)
+if sys.argv[1:]!=["list"]:from lessons import LS;L=dict(LS);import new_lessons;L.update(new_lessons.LS);import new_lessons3;L.update(new_lessons3.LS)
 def pawn():
     """The blunder episode keeps its own shape: trust, blunder, rage, loss, rewind, right move."""
     S,x=take('pawn');V=np.zeros(SR*120);o=[];st={'t':.05};r=lambda v:round(float(v),2)
