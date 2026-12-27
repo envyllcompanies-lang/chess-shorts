@@ -32,7 +32,7 @@ def part(a):
 if __name__=='__main__':
     spec=json.load(open(sys.argv[1]));nm=spec['name'];spec=pace.game(spec) if 'script' in spec else spec;AU=spec.get('audio')
     SIL='env' in spec and not (AU and os.path.exists(AU));SO=os.environ.get('SOUND_ONLY') # GitHub draws the picture of a Gotham video, his voice never leaves home
-    if AU and not SIL:spec['env']=beat.envelope(AU)
+    if AU and not SIL:spec['env']=beat.envelope(AU);spec.get('lines') and spec.__setitem__('mth',beat.mouth(AU))
     os.makedirs(f'{D}/out',exist_ok=True)
     with sync_playwright() as p:
         b,g,info=page(p,spec if len(sys.argv)>2 else dict(spec,_r=(-1,-1)))

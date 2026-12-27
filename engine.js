@@ -67,7 +67,7 @@ const DUST=(()=>{const r=rng(7);return[...Array(90)].map(()=>[r()*14-7,r()*14-7,
 // ---- text
 function fit(s,w,max,wt=900){let z=max;do{g.font=`${wt} ${z}px Disp`;z-=2}while(g.measureText(s).width>w&&z>20)}
 function text(t){
- for(const[a,b,sm,big]of CALL)if(t>=a&&t<b){const k=out((t-a)/.22),q=clamp((b-t)/.15);g.save();g.globalAlpha=Math.min(k,q);g.textAlign='center';g.translate(W/2,470);g.scale(mix(1.35,1,k),mix(1.35,1,k));
+ for(const[a,b,sm,big]of CALL)if(t>=a&&t<b){const k=out((t-a)/.22),q=clamp((b-t)/.15);g.save();g.globalAlpha=Math.min(k,q);g.textAlign='center';g.translate(W/2,SPEC.duo&&window.finAt?mix(470,1655,ease((t-finAt()+.55)/.3)):470);g.scale(mix(1.35,1,k),mix(1.35,1,k));
   const gd=MATE&&!MATE.lose&&t>=MATE.t&&b>MATE.t+.1?'#ffff00':'#fff';g.font='800 34px Disp';const w=g.measureText(sm).width+56;g.fillStyle=gd;g.beginPath();g.roundRect(-w/2,-128,w,60,14);g.fill();g.fillStyle='#000';g.fillText(sm,0,-86);
   fit(big,900,118);g.lineJoin='round';g.strokeStyle='#000000d0';g.lineWidth=26;g.strokeText(big,0,52);g.shadowColor=gd;g.shadowBlur=22;g.fillStyle=gd;g.fillText(big,0,52);g.shadowBlur=0;g.lineWidth=0;g.restore()}
  for(let i=0;i<CAP.length-1;i++){const a=CAP[i][0],e=CAP[i+1][0];if(t<a||t>=e||!CAP[i][1])continue;const ws=CAP[i][1].split(' '),per=Math.min(.22,(e-a)*.7/ws.length),cur=CAP[i][2]?CAP[i][2].filter(x=>t>=x).length-1:Math.min(ws.length-1,(t-a)/per|0),k=out((t-a)/.1);

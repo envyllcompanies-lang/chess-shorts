@@ -6,6 +6,16 @@ def envelope(p):
     """Loudness 0..1 per video frame, so mouths and the dragon's jaw follow a real voice."""
     a=_load(p);n=len(a)//1600;e=np.sqrt((a[:n*1600].reshape(n,1600)**2).mean(1));e/=np.percentile(e,96)+1e-6
     return [round(float(v),3) for v in np.clip((e-.08)*1.15,0,1)]
+def mouth(p,fps=60):
+    """What the voice itself says about the mouth, 60 times a second: [loud, open, wide, hiss]. Vowels open it (energy near 700 Hz), EE spreads it, OO rounds it, S and F show teeth."""
+    a=_load(p);sr=48000;h=sr//fps;n=len(a)//h;W=2048;w=np.hanning(W);b=np.pad(a,(W//2,W));f=np.fft.rfftfreq(W,1/sr);B=lambda lo,hi:(f>=lo)&(f<hi);E=[]
+    for i in range(n):
+        s=np.abs(np.fft.rfft(b[i*h:i*h+W]*w))**2;E.append([s[B(150,420)].sum(),s[B(520,1150)].sum(),s[B(1150,1800)].sum(),s[B(1900,3300)].sum(),s[B(4500,10000)].sum()])
+    E=np.sqrt(np.array(E)+1e-9);l,m,k,v,z=E.T;t=E.sum(1);L=np.clip((t/np.percentile(t,95)-.05)*1.15,0,1);on=L>.12
+    def rk(x):
+        lo,hi=np.percentile(x[on],[12,88]) if on.any() else(0,1);return np.clip((x-lo)/(hi-lo+1e-9),0,1)
+    O=rk(np.log((m+k*.5)/l));Wd=rk(np.log(v/(m+l)));Z=np.clip((z/(l+m+v)-.35)*1.6,0,1);g=np.array([.08,.24,.36,.24,.08]);S=lambda x:np.convolve(x,g,'same')
+    return [[round(float(q),2) for q in r] for r in zip(S(L),S(O),S(Wd),S(Z))]
 def make(end,hits,path,fx=None,sr=48000,voice=None):
     N=int(end*sr);rg=np.random.default_rng(3);x=np.zeros(N);T=lambda d:np.arange(int(d*sr))/sr
     def put(t,a,v=1):
