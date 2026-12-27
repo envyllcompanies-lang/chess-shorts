@@ -1,6 +1,6 @@
 name: daily lessons
 on:
-  schedule: [{cron: "17 7 * * *"}]
+  # no schedule: puzzle lessons are too thin. Full concept lessons are written in new_scripts.py and new_lessons.py
   workflow_dispatch: {inputs: {count: {default: "72"}}}
 permissions: {contents: write}
 env: {STOCKFISH: /usr/games/stockfish}

@@ -6,7 +6,8 @@ from playwright.sync_api import sync_playwright
 # big words, color, face, moves to play first, squares that glow. *word* is the colored one
 C=dict(king=('DEAD IN|*4 MOVES?*','RED','rage',5,'f7'),knight=('FREE|*QUEEN?*','RED','rage',1,'d1'),bishop=("DON'T TAKE|*THIS PAWN*",'RED','rage',0,'c4'),london=('LEARN *ONE*|OPENING','MINT','calm',0,'f4'),
  opera=('HE GAVE UP|*HIS QUEEN*','GOLD','rage',1,'b8'),queen=('MATE IN|*4 MOVES*','GOLD','calm',0,'h8'),rook=('2 ROOKS|*CHECKMATE*','GOLD','rage',None,'d8'),pawn=('YOU MISSED|*CHECKMATE*','RED','rage',0,'e8'))
-SEG=dict(knight=0,queen=1)
+C.update(pawn2=("CAN HE|*CATCH ME?*",'RED','rage',0,'b4 b8'),knight2=('1 TRICK|*2 PIECES*','MINT','calm',3,'f7'),rook2=('BUILD A|*BRIDGE*','MINT','rage',13,'g4'),bishop2=("THE|*FRIED LIVER*",'MINT','calm',11,'f7'),queen2=("DON'T|*DRAW THIS*",'MINT','rage',None,'a8'),king2=('WHO MOVES|*LOSES*','MINT','rage',0,'e5 e7'))
+SEG=dict(knight2=1,rook2=1,bishop2=1,queen2=1,knight=0,queen=1)
 bold=lambda q:re.sub(r'[*]([^*]+)[*]',r'<b>\1</b>',q)
 def lut(k):
     o=[]

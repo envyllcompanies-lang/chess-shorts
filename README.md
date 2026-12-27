@@ -79,3 +79,7 @@ Automatic: `python3 auto.py plan 96 puzzles.csv`, `python3 voice_api.py queen`, 
 
 ## Outside pieces used as tools
 Stockfish (GPL), python-chess (GPL), lichess chess-openings (CC0), lichess puzzle database (CC0), lichess-puzzler tagger (AGPL, only used to test).
+
+## Lesson standard (Dec 27)
+
+Every piece video is a full concept lesson: hook, the idea, why it works, a full example, the other side's best try, the common mistake, how to spot it, takeaway, joke. Scripts are in `new_scripts.py`, moves and labels in `new_lessons.py`. Puzzle lessons are held in `hold.txt` and their daily job is off. Ratings go only on moves that matter.

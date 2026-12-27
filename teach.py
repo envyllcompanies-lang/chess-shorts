@@ -5,6 +5,8 @@ SR=48000;FX='highpass=f=70,equalizer=f=330:t=q:w=1:g=-1.5,equalizer=f=3400:t=q:w
 # where the matcher is fooled by a breath: sentence number -> (start, end) in the raw take
 FIX=dict(knight={23:(26.36,26.93),24:(27.68,28.62)},king={0:(0,1.28),1:(1.62,3.42),2:(4.31,5.33),3:(5.81,6.45)},bishop={1:(2.97,4.08),2:(5.77,8.14)},rook={19:(32.47,34.75)},queen={},london={11:(20.18,20.72),12:(20.72,21.49),16:[(8,26.89,28.53),(1,28.69,29.04)],17:(29.78,30.36),18:(30.84,31.76)},
  opera={0:(0.04,1.95),1:(2.76,3.75),2:[(1,4.77,5.37),(1,6.07,7.34)],3:[(2,8.22,9.22),(4,9.71,10.75)],4:(11.7,12.42),5:(13.06,14.45),6:(15.34,16.2),7:(16.69,17.54),8:(18.82,19.81),9:(20.67,21.43),10:(21.97,22.32),11:(23.39,24.06),12:(24.68,25.85),13:(27.07,28.55),14:(29.25,30.07),15:(31.16,31.87),16:(32.38,32.69),17:(33.45,34.08),18:[(2,34.98,35.44),(2,36.01,36.81)],19:(37.45,37.85),20:(38.52,39.38),21:(40.45,40.82),22:(41.4,42.15),23:(43.08,44.13),24:[(5,45.44,47.2),(3,47.42,49.16)],25:(51.06,51.7),26:(52.64,53.33)},pawn={4:(6.44,7.02),6:(9.69,10.43),7:(10.64,11.85)})
+FIX.update(knight2={26:(38.68,40.87),27:(41.27,42.45)},rook2={0:(.05,2.01),1:(2.53,4.64),31:(54.41,58.08),32:(58.88,59.38),33:(59.94,60.32),34:(60.85,61.22),35:(61.72,62.1)},
+ bishop2={1:(5.79,6.35),2:(7.28,7.89),3:(8.31,9.01)},queen2={1:(3.81,6.08),2:(6.36,7.39),7:(16.23,16.93),8:(17.19,17.98),31:[(7,56.92,58.24),(5,58.6,59.83)],32:(60.49,61.06)},king2={0:(.01,2.25),1:(2.66,5.0)})
 def sents(t):return re.findall(r'[^.?!]+[.?!]+',t.replace(' ... ',' '))
 def take(n):
     x,sr=align.load(f'voices/raw/teach_{n}.wav');W,_=align.align(x,sr,takes.T[n]);S=[s.strip() for s in sents(takes.T[n])];o=[];k=0
@@ -21,7 +23,7 @@ def take(n):
 G,C,R='gold','calm','rage'
 L={}
 def lines(n,cfg):
-    S,x=take(n);V=np.zeros(SR*60);t=.05;o=[];say=0
+    S,x=take(n);V=np.zeros(SR*120);t=.05;o=[];say=0
     for i,(s,a,b,w) in enumerate(S):
         for c in cfg.get('chat',{}).get(i,[]):o.append([round(t,3),c[0],.4,C,'you',[[t,c[1]]]]);t+=c[1]+.12
         a0,b0=max(0,a-.02),b+.07;y=x[int(a0*SR):int(b0*SR)].copy();f=int(.012*SR);y[:f]*=np.linspace(0,1,f);y[-3*f:]*=np.linspace(1,0,3*f);k=int(t*SR);V[k:k+len(y)]+=y
@@ -51,10 +53,10 @@ def build(n):
     json.dump(d,open(f'games/teach_{n}.json','w'),indent=1);print(n,stop,'s,',len(o),'lines, moves at',[s['T'] for s in segs]);return d
 ST='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
 fen=lambda s,f=ST:sf.play(s,f).fen()
-if sys.argv[1:]!=["list"]:from lessons import LS;L=LS
+if sys.argv[1:]!=["list"]:from lessons import LS;L=dict(LS);import new_lessons;L.update(new_lessons.LS)
 def pawn():
     """The blunder episode keeps its own shape: trust, blunder, rage, loss, rewind, right move."""
-    S,x=take('pawn');V=np.zeros(SR*60);o=[];st={'t':.05};r=lambda v:round(float(v),2)
+    S,x=take('pawn');V=np.zeros(SR*120);o=[];st={'t':.05};r=lambda v:round(float(v),2)
     def say(i,ang,pose,gap,tag=None):
         s,a,b,w=S[i];a0=max(0,a-.02);y=x[int(a0*SR):int((b+.07)*SR)].copy();f=int(.012*SR);y[:f]*=np.linspace(0,1,f);y[-3*f:]*=np.linspace(1,0,3*f);t=st['t'];k=int(t*SR);V[k:k+len(y)]+=y
         o.append([round(t,3),s,ang,pose,tag,[[round(t+max(0,q[0]-a0)*(j>0),3),round(q[1]-q[0]+(0 if j else q[0]-a0),3)] for j,q in enumerate(w)]]);st['t']=t+len(y)/SR+gap;return o[-1]
