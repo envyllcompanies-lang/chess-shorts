@@ -83,3 +83,5 @@ Stockfish (GPL), python-chess (GPL), lichess chess-openings (CC0), lichess puzzl
 ## Lesson standard (Dec 27)
 
 Every piece video is a full concept lesson: hook, the idea, why it works, a full example, the other side's best try, the common mistake, how to spot it, takeaway, joke. Scripts are in `new_scripts.py`, moves and labels in `new_lessons.py`. Puzzle lessons are held in `hold.txt` and their daily job is off. Ratings go only on moves that matter.
+
+Player giants: White is always on the left facing right, Black always on the right facing left, name plates in the same order. Art files are saved that way (`NAME_white` faces right, `NAME_black` faces left; `cut.py` does it).

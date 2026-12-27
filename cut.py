@@ -15,5 +15,5 @@ for nm,x0,x1 in((sys.argv[2],0,mid),(sys.argv[3],mid,W)):
     S=805/a.shape[0];sz=(round(a.shape[1]*S),805);a=cv2.resize(a,sz,interpolation=cv2.INTER_CUBIC).clip(0,255)/255;al=cv2.resize(al,sz).clip(0,1);med=np.median(a[al>.9]);
     for c,t in(('white',.60),('black',.115)):
         q=a**(np.log(t)/np.log(max(.02,min(.9,med))));q=q if c=='white' else np.maximum(q*.9,np.clip((a-.72)/.28,0,1)**1.5*.9)
-        o=np.dstack([np.clip(q*255,0,255)]*3+[al*255]).astype(np.uint8);cv2.imwrite(f'art/players/{nm}_{c}.png',o)
+        o=np.dstack([np.clip(q*255,0,255)]*3+[al*255]).astype(np.uint8);cv2.imwrite(f'art/players/{nm}_{c}.png',o if (c=='white')==(x0==0) else o[:,::-1]) # the left figure of a pair faces right; White faces right, Black faces left
     print(nm,sz,'median',round(float(med),2))
