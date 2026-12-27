@@ -7,7 +7,7 @@
   "Three seconds then the deal is gone.",
   "Queen takes the knight.",
   "CHECK.",
-  "The king runs.",
+  "He takes it.",
   "Then knight to E4.",
   "CHECK.",
   "The king runs.",
@@ -139,5 +139,21 @@
   "king": "e2",
   "me": "e8",
   "k": 3
- }
+ },
+ "read": [
+  "He dropped a whole piece and I saw it first.",
+  "He just moved his queen.",
+  "Three seconds then the deal is gone.",
+  "Queen takes the knight.",
+  "CHECK.",
+  "The king runs.",
+  "Then knight to E4.",
+  "CHECK.",
+  "The king runs.",
+  "Then knight takes the queen.",
+  "HERE IS THE TRICK.",
+  "One piece hit two targets and he can only save one.",
+  "That is a whole piece up.",
+  "Tell him I said thank you."
+ ]
 }

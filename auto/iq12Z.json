@@ -7,7 +7,7 @@
   "You get three seconds.",
   "Rook to H8.",
   "CHECK.",
-  "The king runs.",
+  "He takes it.",
   "Then pawn becomes a queen.",
   "CHECK.",
   "WHY?",
@@ -106,5 +106,19 @@
   "king": "h8",
   "me": "b3",
   "k": 2
- }
+ },
+ "read": [
+  "Free piece and you are looking at the clock.",
+  "He just moved his pawn.",
+  "You get three seconds.",
+  "Rook to H8.",
+  "CHECK.",
+  "The king runs.",
+  "Then pawn becomes a queen.",
+  "CHECK.",
+  "WHY?",
+  "You pulled his piece right where you wanted it.",
+  "That is a whole piece up.",
+  "See what happens when you LOOK?"
+ ]
 }

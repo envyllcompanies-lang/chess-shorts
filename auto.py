@@ -63,7 +63,7 @@ def script(n,c,F,H):
         elif s['chk']:cs.append(say('CHECK.'))
         if j+1<len(S):
             q=S[j+1];last=L[-1]
-            t='He only has one move.' if q['only'] else ('The king runs.' if q['was'] else 'His king steps aside.') if q['p']==6 else 'He takes it.' if q['cap'] and q['to']==s['to'] else f"He grabs the {NM[q['cap']]}." if q['cap'] else 'He tries to block.' if q['was'] else f"He moves his {NM[q['p']]}."
+            t='He only has one move.' if q['only'] else 'He takes it.' if q['cap'] and q['to']==s['to'] else f"He grabs the {NM[q['cap']]}." if q['cap'] else ('The king runs.' if q['was'] else 'His king steps aside.') if q['p']==6 else 'He tries to block.' if q['was'] else f"He moves his {NM[q['p']]}."
             i=say(t);P[j+1]=[i,1]
     why=next((WHY[t] for t in WHY if t in F['themes'] and not(t=='sacrifice' and not F['sac'])),MATE_WHY if F['mate'] else WIN_WHY)
     w0=say(b['why'] if b['why'][-1] in '.?!' else b['why']+'.');w1=say(why)
@@ -143,9 +143,15 @@ if __name__=='__main__':
             if l:json.dump([d['name'] for d in l],open(f'auto/batch_{c}.json','w'));open(f'auto/batch_{c}.txt','w').write(' ... '.join(q for d in l for q in d['lines']))
         print({c:len(l) for c,l in got.items()},'| turned down:',no)
     else:
-        c=sys.argv[2];import align,takes,teach;ds=[json.load(open(f'auto/{n}.json')) for n in json.load(open(f'auto/batch_{c}.json'))];x,sr=align.load(sys.argv[3]);L=[q for d in ds for q in d['lines']];o,bad,fit=cut(np.asarray(x,float),sr,L);print('lines',len(L),'fit',round(fit,2),'odd lengths:',bad or 'none')
+        c=sys.argv[2];import align,takes,teach;ds=[json.load(open(f'auto/{n}.json')) for n in json.load(open(f'auto/batch_{c}.json'))];x,sr=align.load(sys.argv[3]);L=[q for d in ds for q in d.get('read',d['lines'])];o,bad,fit=cut(np.asarray(x,float),sr,L);print('lines',len(L),'fit',round(fit,2),'odd lengths:',bad or 'none')
         if bad or fit<.7:sys.exit('recording does not match the script, make a new take')
-        k=0
+        k=0;X0=x
         for d in ds:
-            m=len(d['lines']);q=o[k:k+m];k+=m;a,b=q[0][0]-.05,q[-1][1]+.12;n=d['name'];w=wave.open(f'voices/raw/teach_{n}.wav','wb');w.setparams((1,2,sr,0,'NONE',''));w.writeframes((np.clip(x[max(0,int(a*sr)):int(b*sr)],-1,1)*32000).astype('<i2').tobytes());w.close();a=max(0,a)
+            m=len(d['lines']);q=[tuple(u) for u in o[k:k+m]];k+=m;x=np.asarray(X0,float)
+            # a line corrected after the recording borrows the same words from elsewhere in this take
+            for i,(u,v) in enumerate(zip(d['lines'],d.get('read',d['lines']))):
+                if u==v:continue
+                A,Z=o[L.index(u)];h=.04;p0,p1=q[i];s=np.asarray(X0,float)[int((A-h)*sr):int((Z+h)*sr)].copy();f=int(.02*sr);s[:f]*=np.linspace(0,1,f);s[-f:]*=np.linspace(1,0,f)
+                x=np.concatenate([x[:int((p0-h)*sr)],s,x[int((p1+h)*sr):]]);D=(Z-A)-(p1-p0);q=q[:i]+[(p0,p0+Z-A)]+[(y+D,z+D) for y,z in q[i+1:]]
+            a,b=q[0][0]-.05,q[-1][1]+.12;n=d['name'];w=wave.open(f'voices/raw/teach_{n}.wav','wb');w.setparams((1,2,sr,0,'NONE',''));w.writeframes((np.clip(x[max(0,int(a*sr)):int(b*sr)],-1,1)*32000).astype('<i2').tobytes());w.close();a=max(0,a)
             takes.T[n]=' ... '.join(d['lines']);teach.FIX[n]={i:(u-a,v-a) for i,(u,v) in enumerate(q)};teach.L[n]=config(d);teach.build(n)
