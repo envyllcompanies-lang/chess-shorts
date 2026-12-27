@@ -73,7 +73,7 @@ def finish(n):
     if not os.path.exists(f'out/cover_{n}.jpg'):draw([n])
     subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-i',f'out/cover_{n}.jpg','-filter_complex',"[1]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[c];[0][c]overlay=enable='lt(n,3)',format=yuv420p[v]",'-map','[v]','-map','0:a','-c:v','libx264','-crf','23','-preset','veryfast','-maxrate','14M','-bufsize','28M','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart',f'out/tmp_{n}.mp4'],check=True);os.replace(f'out/tmp_{n}.mp4',f'lesson_{n}.mp4')
 def make_CH():return dict(channel="chrome") if sys.platform=="darwin" else {}
-H=dict(king=.55,queen=.43,bishop=.63,knight=.60,rook=.64,pawn=.66,coach=.70)
+H=dict(king=.60,queen=.52,bishop=.68,knight=.60,rook=.64,pawn=.66,coach=.70)
 F64={f:base64.b64encode(open(f,'rb').read()).decode() for f in('disp.ttf','pieces.ttf')}
 if __name__=='__main__':
     if sys.argv[1]=='finish':finish(sys.argv[2])
