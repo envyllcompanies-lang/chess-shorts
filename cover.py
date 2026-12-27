@@ -18,7 +18,8 @@ def art(ch,mood,k):
     a=cv2.imread(f'art/{ch}_{mood}.png',-1);g=cv2.cvtColor(a[...,:3],cv2.COLOR_BGR2GRAY);g=cv2.normalize(g.astype(np.float32),None,0,255,cv2.NORM_MINMAX);rgb=lut(k)[np.clip(g*1.05,0,255).astype(np.uint8)]
     o=np.dstack([rgb[...,::-1],a[...,3]]).astype(np.uint8);o=cv2.resize(o,None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC);return 'data:image/png;base64,'+base64.b64encode(cv2.imencode('.png',o)[1]).decode()
 def spec(n):
-    d=json.load(open(f'games/teach_{n}.json'))
+    d=json.load(open(f'games/teach_{n}.json' if os.path.exists(f'games/teach_{n}.json') else f'games/{n}.json'))
+    if 'cov' in d:C[n]=tuple(d['cov'][:5]);SEG[n]=d['cov'][5]
     if n in C:
         t,k,m,p,hi=C[n];s=d['segs'][SEG.get(n,0)] if d.get('segs') else d;b=chess.Board(s['fen']);S=re.sub(r'\d+\.+','',s.get('moves','')).split()
         for q in S[:len(S) if p is None else p]:b.push_san(q)
@@ -69,7 +70,7 @@ def finish(n):
     if not os.path.exists(f'out/cover_{n}.jpg'):draw([n])
     subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-i',f'out/cover_{n}.jpg','-filter_complex',"[1]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[c];[0][c]overlay=enable='lt(n,3)',format=yuv420p[v]",'-map','[v]','-map','0:a','-c:v','libx264','-crf','23','-preset','veryfast','-maxrate','14M','-bufsize','28M','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart',f'out/tmp_{n}.mp4'],check=True);os.replace(f'out/tmp_{n}.mp4',f'lesson_{n}.mp4')
 def make_CH():return dict(channel="chrome") if sys.platform=="darwin" else {}
-H=dict(king=.55,queen=.43,bishop=.63,knight=.60,rook=.64,pawn=.66)
+H=dict(king=.55,queen=.43,bishop=.63,knight=.60,rook=.64,pawn=.66,coach=.70)
 F64={f:base64.b64encode(open(f,'rb').read()).decode() for f in('disp.ttf','pieces.ttf')}
 if __name__=='__main__':
     if sys.argv[1]=='finish':finish(sys.argv[2])

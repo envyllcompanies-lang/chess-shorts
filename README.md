@@ -89,3 +89,7 @@ Player giants: White is always on the left facing right, Black always on the rig
 ## The analysis bar (evalbar.py)
 
 White's share is white, Black's share is dark, the side at the bottom of the board is at the bottom, the number underneath is White's lead like on chess.com. Every value comes from Stockfish and changes when the piece lands. The scale is fitted to chess.com's own bar. In lessons a word sits on top; a word that asks a question hides the bar so it never gives the answer away. `confirm` re-checks every shown rating at depth 24.
+
+## Creator lessons (coachvid.py)
+
+A creator's own lesson, spoken by the teacher rook: his whole recording at its own speed, our board, his examples move for move. `gsrc/NAME.lesson.py` holds the words, positions and times read from his video, `python3 coachvid.py NAME` builds the game file, and the Mac queue renders it. The teacher's art and all creator audio stay off GitHub. He is mint when happy, never red. They take turns with the full games in the creator spot of the cycle.

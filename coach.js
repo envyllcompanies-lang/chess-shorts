@@ -46,7 +46,7 @@ const chn=p=>{const c=CS.char||'pawn';return c=='pawn'?'pawn_'+p:c+'_'+(p=='rage
 // ---- acting. Each character moves its own way on the words that hit, and has one signature move. The Pawn keeps his own rage.
 const beats=()=>{if(CS._b)return CS._b;const o=[];let k=0;for(const l of CS.lines)if(l[4]!='you')lineT(l).forEach((x,i)=>{const w=x[2],hot=/[A-Z]{2}/.test(w)&&w==w.toUpperCase()||/!$/.test(w);if(hot||i==0)o.push([x[0],hot?1:.4,k++%2?1:-1])});return CS._b=o};
 const beatAt=t=>{let b=null,v=0;for(const q of beats())if(t>=q[0]){const s=q[1]*Math.exp(-(t-q[0])*2.2);if(!b||s>=v*Math.exp(-(q[0]-b[0])*2.2)||s>v){b=q;v=s}}return b?{d:t-b[0],s:b[1],dir:b[2]}:{d:9,s:0,dir:1}};
-const hopU=(d,n)=>d<n?4*(d/n)*(1-d/n):0,SIGT={pawn:1.3,knight:.95,rook:1.5,bishop:2.1,queen:1.05,king:1.75};
+const hopU=(d,n)=>d<n?4*(d/n)*(1-d/n):0,SIGT={pawn:1.3,knight:.95,rook:1.5,bishop:2.1,queen:1.05,king:1.75,coach:1.2};
 function act(){const c=CS.char,o={dx:0,dy:0,tilt:0,sx:1,sy:1,pow:0,dis:0,shake:0};if(!c||CS.type!='scene')return o;const b=beatAt(GT),d=b.d,s=b.s,E=k=>Math.exp(-d*k),t=GT;
  if(c=='pawn'){const r=s>.9?1:0;o.dy=-40*s*hopU(d,.26)-16*r*hopU(d-.26,.16)*(d>.26);o.dx=Math.sin(t*61)*9*r*E(3.2);o.tilt=b.dir*.06*s*E(5)+Math.sin(t*53)*.03*r*E(3.5);o.sy=1+.05*r*E(6);o.shake=r*.75*E(6);o.pow=.4*r*E(4)}
  if(c=='knight'){o.dx=Math.sin(t*2.7)*20+b.dir*26*s*hopU(d,.55);o.tilt=Math.sin(t*2.7+.5)*.032+b.dir*.085*s*E(4.5);o.dy=-42*s*hopU(d,.3)-14*s*hopU(d-.3,.18)*(d>.3)}
@@ -54,9 +54,11 @@ function act(){const c=CS.char,o={dx:0,dy:0,tilt:0,sx:1,sy:1,pow:0,dis:0,shake:0
  if(c=='bishop'){o.dy=-13-11*Math.sin(t*1.5)-24*s*E(1.7);o.dx=Math.sin(t*.8)*15;o.tilt=Math.sin(t*.8+1)*.022;o.pow=.45*(s>.9?1:.2)*E(2.4)}
  if(c=='queen'){o.dx=Math.sin(t*.95)*17+b.dir*13*s*E(3);o.tilt=Math.sin(t*.95+.7)*.02+b.dir*.075*s*E(3.2);o.pow=.3*(s>.9?1:0)*E(4)}
  if(c=='king'){o.dx=Math.sin(t*41)*1.8*(1+2*s*E(2))+Math.sin(t*1.9)*8;o.dy=-40*s*hopU(d,.26);o.tilt=.075*s*Math.cos(d*24)*E(5)+Math.sin(t*1.9)*.015;o.sy=1+.03*s*E(8)}
+ if(c=='coach'){o.dx=Math.sin(t*1.3)*10+b.dir*12*s*E(3);o.tilt=Math.sin(t*1.3+.6)*.018+b.dir*.055*s*E(4);o.dy=-34*s*hopU(d,.26)-10*s*hopU(d-.26,.16)*(d>.26);o.sy=1+.03*s*E(8)}
  const q=(CS.sig||[]).find(x=>t>=x&&t<x+SIGT[c]);if(q!=null){const u=t-q;
   if(c=='pawn'){const k=ease(u/.12)*(1-ease((u-1.05)/.2));o.sx=o.sy=1+.2*k;o.dx=Math.sin(t*67)*17*k;o.tilt=Math.sin(t*59)*.05*k;o.dy=-30*hopU(u,.2);o.shake=1.9*k*Math.exp(-u*1.1);o.pow=.9*k}
   if(c=='knight'){o.dx=o.tilt=0;if(u<.14){o.sy=1-.17*ease(u/.14);o.sx=1.08;o.dy=0}else if(u<.46){o.dy=-1250*((u-.14)/.32)**1.4;o.sy=1.14;o.sx=.92}else if(u<.62){o.dy=-1250*(1-((u-.46)/.16)**1.6);o.sy=1.14;o.sx=.92}else{const v=u-.62;o.dy=0;o.sy=1-.2*Math.exp(-v*11)*Math.cos(v*20);o.sx=1+.12*Math.exp(-v*11);o.shake=2.6*Math.exp(-v*7);o.pow=1.3*Math.exp(-v*6)}}
+  if(c=='coach'){const k=ease(u/.15)*(1-ease((u-.9)/.25));o.sx=o.sy=1+.1*k;o.dy=-60*hopU(u,.3)-26*hopU(u-.3,.2)*(u>.3);o.tilt=Math.sin(u*14)*.04*k;o.pow=.7*k}
   if(c=='rook'){if(u<.34){o.dy=-86*ease(u/.34);o.tilt=0}else{const v=u-.34;o.dy=-86*Math.max(0,1-v/.07)-26*hopU(v-.3,.2)*(v>.3);o.sy=1-.13*Math.exp(-v*8);o.sx=1+.08*Math.exp(-v*8);o.shake=v>.06?3.4*Math.exp(-(v-.06)*4.2)+(v>.5?1.3*Math.exp(-(v-.5)*7):0):0;o.pow=1.1*Math.exp(-v*4)}}
   if(c=='bishop'){const k=ease(u/.55)*(1-ease((u-1.55)/.5));o.dy=-20-46*k;o.sx=o.sy=1+.07*k;o.pow=1.25*k*(.85+.15*Math.sin(t*17));o.tilt=Math.sin(u*3)*.03*k}
   if(c=='queen'){o.dis=u<.2?1.1*ease(u/.2):u<.55?1.1:1.1*(1-ease((u-.55)/.28));o.pow=u<.55?.8*(u/.55):1.4*Math.exp(-(u-.55)*5);o.dx=u<.35?-60*ease(u/.35):-60*(1-ease((u-.5)/.4))}
@@ -84,7 +86,7 @@ function you(l){// the player's words: a round text message with a face, sliding
  const X=x+w+60,Y=y+h-34;g.fillStyle='#0a0a0a';g.strokeStyle='#34e8e2';g.lineWidth=5;g.beginPath();g.arc(X,Y,42,0,7);g.fill();g.stroke();g.fillStyle='#fff';g.textAlign='center';g.font='900 27px Disp';g.fillText('YOU',X,Y+10);g.restore()}
 const isClose=()=>line()[4]=='close';
 const calmClose=()=>CS.type=='scene'&&angerAt(GT)<.3&&!(MATE&&!MATE.lose&&seek(GT)>MATE.t);
-function closeup(m){const l=line(),dt=GT-l[0],im=talkingPawn(l[3]||'rage',l,angerAt(GT)),FM=CS.char&&CS.char!='pawn'?MOUTH[chn(l[3]||'rage')]:0,z=1+.16*Math.exp(-dt*9)+dt*.035,k=dt/per(l),tk=k<l[1].split(' ').length?Math.abs(Math.sin(GT*16)):0,FS=FM?{knight:2.75,bishop:3.35,rook:2.35,queen:3.0,king:3.1}[CS.char]:0,h=(FM?790*FS:1950)*z*(1+tk*.01),w=h*im.width/im.height,x=FM?w/2+W/2-FM[0]*w/im.width+Math.sin(GT*91)*10+(CS.char=='knight'?120:0):W/2+Math.sin(GT*91)*16-w*.02,y=FM?1270-FM[1]*h/790:470;
+function closeup(m){const l=line(),dt=GT-l[0],im=talkingPawn(l[3]||'rage',l,angerAt(GT)),FM=CS.char&&CS.char!='pawn'?MOUTH[chn(l[3]||'rage')]:0,z=1+.16*Math.exp(-dt*9)+dt*.035,k=dt/per(l),tk=k<l[1].split(' ').length?Math.abs(Math.sin(GT*16)):0,FS=FM?{knight:2.75,bishop:3.35,rook:2.35,queen:3.0,king:3.1,coach:2.15}[CS.char]:0,h=(FM?790*FS:1950)*z*(1+tk*.01),w=h*im.width/im.height,x=FM?w/2+W/2-FM[0]*w/im.width+Math.sin(GT*91)*10+(CS.char=='knight'?120:0):W/2+Math.sin(GT*91)*16-w*.02,y=FM?1270-FM[1]*h/790:470;
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;if(m){g.fillStyle=calmClose()?'#000':'#fff';g.fillRect(0,0,W,H);return}
  g.fillStyle='#1c1c1c';g.fillRect(0,0,W,H);g.save();g.translate(W/2,1000);g.rotate(GT*.25);for(let i=0;i<26;i++){g.rotate(Math.PI*2/26);g.fillStyle=i%2?'#4a4a4a':'#262626';g.beginPath();g.moveTo(0,0);g.lineTo(1700,-118);g.lineTo(1700,118);g.closePath();g.fill()}g.restore();
  const r=rng(Math.floor(GT*15)+3);g.strokeStyle='#ffffff55';for(let i=0;i<34;i++){const a=r()*6.283,d=620+r()*260;g.lineWidth=3+r()*7;g.beginPath();g.moveTo(W/2+Math.cos(a)*d,1000+Math.sin(a)*d*1.35);g.lineTo(W/2+Math.cos(a)*1700,1000+Math.sin(a)*2300);g.stroke()}
