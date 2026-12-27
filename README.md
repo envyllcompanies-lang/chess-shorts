@@ -99,3 +99,5 @@ A creator's own lesson, spoken by the teacher rook: his whole recording at its o
 Pawn, Knight, Rook, creator, Bishop, Queen, King, creator. Each platform keeps its own place. A spot with nothing ready waits. An upload that ends unclear holds its spot until the page itself shows whether the video is up. Full games and teacher rook lessons take turns in the creator spot: games are `gotham_NN_name`, lessons are `gotham_NNb_name`. `var/chess/kit/order_test.py` runs it 60 times with random failures.
 
 Creator material that can't be public is backed up in `~/clipping/var/chess/kit/creator_kit.tgz`: unpack it into the working folder to build or change any creator video. Its art, `art.js` and the player characters are in `~/clipping/var/chess/render/`.
+
+ENVYCHESS is cut into the front edge of the board (`engrave` in fx.js), in every video.
