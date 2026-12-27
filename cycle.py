@@ -1,7 +1,7 @@
-"""python3 cycle.py [videos folder] [gotham folder] -> queue.json, the posting order: Pawn, Knight, Bishop, Gotham, Rook, Queen, King, Gotham, one every 15 minutes.
+"""python3 cycle.py [videos folder] [gotham folder] -> queue.json, the posting order: Pawn, Knight, Rook, Gotham, Bishop, Queen, King, Gotham, one every 15 minutes.
 A character with nothing left gives its turn to the next one. A Gotham clip is used once, ever (posted.txt)."""
 import sys,json,glob,os,datetime as dt,captions
-ORDER=['pawn','knight','bishop','GOTHAM','rook','queen','king','GOTHAM'];EVERY=15
+ORDER=['pawn','knight','rook','GOTHAM','bishop','queen','king','GOTHAM'];EVERY=15
 def build(have,start):
     have={k:list(v) for k,v in have.items()};o=[];t=start;i=0;miss=0
     while any(have.values()) and miss<len(ORDER):

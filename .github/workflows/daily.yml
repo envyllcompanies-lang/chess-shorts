@@ -41,3 +41,17 @@ jobs:
     if: needs.write.outputs.names != '[]'
     uses: ./.github/workflows/render.yml
     with: {names: "${{ needs.write.outputs.names }}"}
+  catalog:
+    needs: [write, render]
+    if: always() && needs.write.outputs.names != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: lessons}
+      - name: tell the poster what is new
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          python3 catalog.py
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add catalog.json; git commit -qm "new videos in the catalog" || true; git pull -q --rebase; git push -q || true

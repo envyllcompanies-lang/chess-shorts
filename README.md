@@ -72,7 +72,7 @@ Automatic: `python3 auto.py plan 96 puzzles.csv`, `python3 voice_api.py queen`, 
 - auto_lines.py is the line bank. Least used lines go first.
 - .github/workflows/daily.yml makes 72 lessons a day on GitHub, 12 per character. Needs a GEMINI_API_KEY secret.
 - .github/workflows/render.yml renders and checks each one, then puts it in the "videos" release.
-- cycle.py sets the posting order: Pawn, Knight, Bishop, Gotham, Rook, Queen, King, Gotham, one every 15 minutes.
+- cycle.py sets the posting order: Pawn, Knight, Rook, Gotham, Bishop, Queen, King, Gotham, one every 15 minutes.
 - cover.py makes the first frame of every video its cover.
 - captions.py writes the post caption: the lesson, gambit or game name. Gotham: Name (Elo) vs Name (Elo), or names and a hook when a rating isn't real.
 - Posting is not connected yet.
