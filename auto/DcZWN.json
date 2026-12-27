@@ -1,0 +1,107 @@
+{
+ "name": "DcZWN",
+ "char": "bishop",
+ "lines": [
+  "Patience will win you a whole piece.",
+  "He just moved his bishop.",
+  "Look down the long lines.",
+  "Rook to A1.",
+  "He moves his queen.",
+  "Then rook takes the bishop.",
+  "HEAR ME NOW.",
+  "The big piece had to move and the one behind it fell.",
+  "That is a whole piece up.",
+  "The line was always open."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   5,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  6,
+  7
+ ],
+ "end": 9,
+ "close": 6,
+ "F": {
+  "fen": "rn3rk1/p2p3p/1pb1p1pn/4Q3/P1B5/qNP2PP1/3N3P/4RRK1 b - - 2 21",
+  "moves": "21...Bxa4 22.Ra1 Qe7 23.Rxa4",
+  "us": "w",
+  "S": [
+   {
+    "p": 3,
+    "cap": 1,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "c6",
+    "to": "a4",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "e1",
+    "to": "a1",
+    "promo": null
+   },
+   {
+    "p": 5,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "a3",
+    "to": "e7",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": 3,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "a1",
+    "to": "a4",
+    "promo": null
+   }
+  ],
+  "mate": false,
+  "won": 3,
+  "e": [
+   -107,
+   317,
+   284
+  ],
+  "sac": false,
+  "themes": [
+   "skewer"
+  ],
+  "end": "rn3rk1/p2pq2p/1p2p1pn/4Q3/R1B5/1NP2PP1/3N3P/5RK1 b - - 0 23",
+  "king": "g8",
+  "me": "g1",
+  "k": 2
+ }
+}

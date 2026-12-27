@@ -1,0 +1,55 @@
+"""python3 cover.py NAME...  -> out/cover_NAME.jpg, the designed first frame of lesson NAME
+   python3 cover.py finish NAME -> lesson_NAME.mp4 from out/teach_NAME.mp4 with that cover as its first 3 frames (0.1 s). teach.sh calls this."""
+import sys,json,re,base64,subprocess,os,cv2,numpy as np
+sys.path.insert(0,os.environ.get('REFS','/home/claude/refs')+'/python-chess');import chess
+from playwright.sync_api import sync_playwright
+# big words, color, face, moves to play first, squares that glow. *word* is the colored one
+C=dict(king=('DEAD IN|*4 MOVES?*','RED','rage',5,'f7'),knight=('FREE|*QUEEN?*','RED','rage',1,'d1'),bishop=("DON'T TAKE|*THIS PAWN*",'RED','rage',0,'c4'),london=('LEARN *ONE*|OPENING','MINT','calm',0,'f4'),
+ opera=('HE GAVE UP|*HIS QUEEN*','GOLD','rage',1,'b8'),queen=('MATE IN|*4 MOVES*','GOLD','calm',0,'h8'),rook=('2 ROOKS|*CHECKMATE*','GOLD','rage',None,'d8'),pawn=('YOU MISSED|*CHECKMATE*','RED','rage',0,'e8'))
+SEG=dict(knight=0,queen=1)
+def lut(k):
+    o=[]
+    for q in re.findall(r"[rgb]='([^']+)'",open(k+'.txt').read()):
+        P=[tuple(map(float,a.split('/'))) for a in q.split()];o.append(np.interp(np.arange(256)/255,*zip(*P))*255)
+    return np.array(o).T
+def art(ch,mood,k):
+    a=cv2.imread(f'art/{ch}_{mood}.png',-1);g=cv2.cvtColor(a[...,:3],cv2.COLOR_BGR2GRAY);g=cv2.normalize(g.astype(np.float32),None,0,255,cv2.NORM_MINMAX);rgb=lut(k)[np.clip(g*1.05,0,255).astype(np.uint8)]
+    o=np.dstack([rgb[...,::-1],a[...,3]]).astype(np.uint8);o=cv2.resize(o,None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC);return 'data:image/png;base64,'+base64.b64encode(cv2.imencode('.png',o)[1]).decode()
+def spec(n):
+    d=json.load(open(f'games/teach_{n}.json'))
+    if n in C:
+        t,k,m,p,hi=C[n];s=d['segs'][SEG.get(n,0)] if d.get('segs') else d;b=chess.Board(s['fen']);S=re.sub(r'\d+\.+','',s.get('moves','')).split()
+        for q in S[:len(S) if p is None else p]:b.push_san(q)
+    else:# automatic lesson: the puzzle itself, right after his mistake
+        a=json.load(open(f'auto/{n}.json'));F=a['F'];b=chess.Board(F['fen']);b.push_san(re.sub(r'^\d+\.+','',F['moves'].split()[0]));m='rage' if a['char'] in('pawn','king') else 'calm';hi=F['king'] if F['mate'] else F['S'][1]['to']
+        won={9:'QUEEN',5:'ROOK'}.get(9 if F['won']>=9 else 5 if F['won']>=5 else 3,'PIECE');t,k=(f"MATE IN|*{F['k']} MOVE{'S'*(F['k']>1)}*",'GOLD') if F['mate'] else (f'WIN HIS|*{won}*','RED')
+    return d,t,k,m,b,hi.split()
+def draw(names):
+    with sync_playwright() as p:
+        br=p.chromium.launch();g=br.new_page(viewport=dict(width=1080,height=1920))
+        for n in names:
+            d,t,k,m,b,hi=spec(n);col=dict(RED='#ff2f3f',GOLD='#ffc23d',MINT='#6ff0e6')[k];dk=dict(RED='#2a0008',GOLD='#2a1700',MINT='#02181c')[k];md=dict(RED='#7d0012',GOLD='#8a5200',MINT='#0b5a63')[k]
+            T=''.join(f"<div class=l>{re.sub(r'[*]([^*]+)[*]',r'<b>\1</b>',q)}</div>" for q in t.split('|'));fs=min(230,int(1000/(max(len(q.replace('*','')) for q in t.split('|'))*.69)))
+            G=dict(p='\u265F',n='\u265E',b='\u265D',r='\u265C',q='\u265B',k='\u265A');sq=''
+            for i in range(64):
+                r,f=divmod(i,8);s=chess.square(f,7-r) if d.get('side','w')=='w' else chess.square(7-f,r);q=b.piece_at(s);h=chess.square_name(s) in hi
+                sq+=f"<i class='{'a' if (r+f)%2==0 else 'z'}{' h' if h else ''}'>"+(f"<u class='{'pw' if q.color else 'pb'}{' x' if h else ''}'>{G[q.symbol().lower()]}</u>" if q else '')+'</i>'
+            g.set_content(f"""<!doctype html><meta charset=utf8><style>@font-face{{font-family:D;src:url(data:font/ttf;base64,{F64['disp.ttf']});font-weight:100 900}}@font-face{{font-family:P;src:url(data:font/ttf;base64,{F64['pieces.ttf']})}}
+*{{box-sizing:border-box;margin:0}}body{{width:1080px;height:1920px;overflow:hidden;background:#000;position:relative;font-family:D}}
+.r{{position:absolute;inset:-700px;background:repeating-conic-gradient(from 4deg at 50% 49%,{md} 0 7deg,{dk} 7deg 15deg)}}.v{{position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,{col}88 0,{col}22 34%,#0000 55%),linear-gradient(#000c 0,#0000 26%,#0000 62%,#000d 92%)}}
+.t{{position:absolute;top:205px;width:1080px;text-align:center;z-index:5}}.l{{font-weight:900;font-size:{fs}px;line-height:.98;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:{fs*.17:.0f}px #050505;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #000)}}.l b{{color:{col}}}
+.k{{position:absolute;left:0;top:0;width:1080px;height:1318px;overflow:hidden;z-index:2}}.c{{position:absolute;left:50%;top:{205+fs*1.98:.0f}px;height:{(1262-205-fs*1.98)/H[d.get('char','pawn')]:.0f}px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 42px {col})}}
+.w{{position:absolute;left:0;top:1190px;width:1080px;height:560px;perspective:1300px;z-index:3}}.g{{position:absolute;left:90px;top:-150px;width:900px;height:900px;transform:scale(.84) rotateX(50deg);display:grid;grid-template-columns:repeat(8,1fr);border:12px solid #35d6d6;box-shadow:0 0 60px #35d6d6aa,0 26px 0 #127f86;transform-style:preserve-3d}}
+i{{transform-style:preserve-3d;position:relative;font-style:normal;height:109.5px}}.a{{background:#b9bec4}}.z{{background:#14171b}}.h{{background:{col};box-shadow:0 0 50px {col},inset 0 0 0 7px #fff;z-index:2}}
+u{{position:absolute;left:-30px;bottom:14px;width:calc(100% + 60px);text-align:center;text-decoration:none;font:150px/150px P;transform-origin:50% 100%;transform:rotateX(-46deg);paint-order:stroke fill}}.pw{{color:#fff;-webkit-text-stroke:9px #101418;filter:drop-shadow(0 0 3px #5ff)}}.pb{{color:#0c0e11;-webkit-text-stroke:9px #e9fbff;filter:drop-shadow(0 0 3px #5ff)}}.x{{filter:drop-shadow(0 0 16px {col}) drop-shadow(0 0 34px {col})}}</style>
+<div class=r></div><div class=v></div><div class=t>{T}</div><div class=k><img class=c src="{art(d.get('char','pawn'),m,k)}"></div><div class=w><div class=g>{sq}</div></div>""")
+            g.evaluate('document.fonts.ready');g.wait_for_timeout(350);g.screenshot(path=f'out/cover_{n}.jpg',type='jpeg',quality=95)
+        br.close()
+def finish(n):
+    if not os.path.exists(f'out/cover_{n}.jpg'):draw([n])
+    subprocess.run(['ffmpeg','-v','error','-y','-i',f'out/teach_{n}.mp4','-i',f'out/cover_{n}.jpg','-filter_complex',"[1]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[c];[0][c]overlay=enable='lt(n,3)',format=yuv420p[v]",'-map','[v]','-map','0:a','-c:v','libx264','-crf','23','-preset','veryfast','-maxrate','14M','-bufsize','28M','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart',f'out/tmp_{n}.mp4'],check=True);os.replace(f'out/tmp_{n}.mp4',f'lesson_{n}.mp4')
+H=dict(king=.55,queen=.43,bishop=.63,knight=.60,rook=.64,pawn=.66)
+F64={f:base64.b64encode(open(f,'rb').read()).decode() for f in('disp.ttf','pieces.ttf')}
+if __name__=='__main__':
+    if sys.argv[1]=='finish':finish(sys.argv[2])
+    else:draw(sys.argv[1:])

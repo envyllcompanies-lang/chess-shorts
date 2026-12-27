@@ -1,0 +1,6 @@
+out/
+__pycache__/
+lesson_*.mp4
+gotham/
+*.bak
+auto/take_*.wav

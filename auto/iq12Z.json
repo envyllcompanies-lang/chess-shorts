@@ -1,0 +1,110 @@
+{
+ "name": "iq12Z",
+ "char": "pawn",
+ "lines": [
+  "Free piece and you are looking at the clock.",
+  "He just moved his pawn.",
+  "You get three seconds.",
+  "Rook to H8.",
+  "CHECK.",
+  "The king runs.",
+  "Then pawn becomes a queen.",
+  "CHECK.",
+  "WHY?",
+  "You pulled his piece right where you wanted it.",
+  "That is a whole piece up.",
+  "See what happens when you LOOK?"
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  8,
+  9
+ ],
+ "end": 11,
+ "close": 8,
+ "F": {
+  "fen": "1R6/1P2r1pk/7p/6pr/3Pp3/1KP1R3/8/8 b - - 0 55",
+  "moves": "55...g4 56.Rh8+ Kxh8 57.b8=Q+",
+  "us": "w",
+  "S": [
+   {
+    "p": 1,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "g5",
+    "to": "g4",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": null,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "b8",
+    "to": "h8",
+    "promo": null
+   },
+   {
+    "p": 6,
+    "cap": 4,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "h7",
+    "to": "h8",
+    "promo": null
+   },
+   {
+    "p": 1,
+    "cap": null,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "b7",
+    "to": "b8",
+    "promo": 5
+   }
+  ],
+  "mate": false,
+  "won": 3,
+  "e": [
+   0,
+   515,
+   523
+  ],
+  "sac": true,
+  "themes": [
+   "promotion",
+   "attraction"
+  ],
+  "end": "1Q5k/4r1p1/7p/7r/3Pp1p1/1KP1R3/8/8 b - - 0 57",
+  "king": "h8",
+  "me": "b3",
+  "k": 2
+ }
+}

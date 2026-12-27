@@ -1,0 +1,108 @@
+{
+ "name": "oGLtH",
+ "char": "pawn",
+ "lines": [
+  "He just left a whole piece on the table.",
+  "He just moved his rook.",
+  "Find it before I start screaming.",
+  "Rook takes the pawn.",
+  "He takes it.",
+  "Then pawn becomes a queen.",
+  "WHY?",
+  "You dragged his guard away.",
+  "That is a whole piece up.",
+  "I am so proud I might get promoted."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   5,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  6,
+  7
+ ],
+ "end": 9,
+ "close": 6,
+ "F": {
+  "fen": "8/8/PR4K1/8/5k1P/r7/4p3/8 w - - 0 52",
+  "moves": "52.Re6 Rxa6 53.Rxa6 e1=Q",
+  "us": "b",
+  "S": [
+   {
+    "p": 4,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "b6",
+    "to": "e6",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": 1,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "a3",
+    "to": "a6",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": 4,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "e6",
+    "to": "a6",
+    "promo": null
+   },
+   {
+    "p": 1,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "e2",
+    "to": "e1",
+    "promo": 5
+   }
+  ],
+  "mate": false,
+  "won": 4,
+  "e": [
+   97,
+   388,
+   369
+  ],
+  "sac": true,
+  "themes": [
+   "deflection",
+   "promotion"
+  ],
+  "end": "8/8/R5K1/8/5k1P/8/8/4q3 w - - 0 54",
+  "king": "g6",
+  "me": "f4",
+  "k": 2
+ }
+}

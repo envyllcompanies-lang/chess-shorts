@@ -1,0 +1,109 @@
+{
+ "name": "1PljR",
+ "char": "queen",
+ "lines": [
+  "He still thinks he is playing.",
+  "He just moved his knight.",
+  "I will wait.",
+  "Queen to E8.",
+  "CHECK.",
+  "He only has one move.",
+  "Then rook takes the rook!",
+  "CHECKMATE!",
+  "SO SIMPLE.",
+  "His king was stuck on the back row.",
+  "Bring me a harder one."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  8,
+  9
+ ],
+ "end": 10,
+ "close": 7,
+ "F": {
+  "fen": "1R1r2k1/5ppp/p7/3q1P2/2pr1B2/3n2PP/4Q3/5RK1 b - - 4 30",
+  "moves": "30...Nxf4 31.Qe8+ Rxe8 32.Rxe8#",
+  "us": "w",
+  "S": [
+   {
+    "p": 2,
+    "cap": 3,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "d3",
+    "to": "f4",
+    "promo": null
+   },
+   {
+    "p": 5,
+    "cap": null,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "e2",
+    "to": "e8",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": 5,
+    "chk": false,
+    "mate": false,
+    "only": true,
+    "was": true,
+    "fr": "d8",
+    "to": "e8",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": 4,
+    "chk": true,
+    "mate": true,
+    "only": false,
+    "was": false,
+    "fr": "b8",
+    "to": "e8",
+    "promo": null
+   }
+  ],
+  "mate": true,
+  "won": -4,
+  "e": [
+   -568,
+   9997,
+   9999
+  ],
+  "sac": true,
+  "themes": [
+   "back_rank_mate",
+   "sacrifice"
+  ],
+  "end": "4R1k1/5ppp/p7/3q1P2/2pr1n2/6PP/8/5RK1 b - - 0 32",
+  "king": "g8",
+  "me": "g1",
+  "k": 2
+ }
+}

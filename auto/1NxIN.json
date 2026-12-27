@@ -1,0 +1,143 @@
+{
+ "name": "1NxIN",
+ "char": "knight",
+ "lines": [
+  "He dropped a whole piece and I saw it first.",
+  "He just moved his queen.",
+  "Three seconds then the deal is gone.",
+  "Queen takes the knight.",
+  "CHECK.",
+  "The king runs.",
+  "Then knight to E4.",
+  "CHECK.",
+  "The king runs.",
+  "Then knight takes the queen.",
+  "HERE IS THE TRICK.",
+  "One piece hit two targets and he can only save one.",
+  "That is a whole piece up.",
+  "Tell him I said thank you."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   8,
+   1
+  ],
+  [
+   9,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  10,
+  11
+ ],
+ "end": 13,
+ "close": 10,
+ "F": {
+  "fen": "r3k2r/p2q1ppp/4pn2/1Qp5/8/4P3/PP1N1PPP/R3K2R w KQkq - 2 16",
+  "moves": "16.Qxc5 Qxd2+ 17.Kxd2 Ne4+ 18.Ke2 Nxc5",
+  "us": "b",
+  "S": [
+   {
+    "p": 5,
+    "cap": 1,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "b5",
+    "to": "c5",
+    "promo": null
+   },
+   {
+    "p": 5,
+    "cap": 2,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "d7",
+    "to": "d2",
+    "promo": null
+   },
+   {
+    "p": 6,
+    "cap": 5,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "e1",
+    "to": "d2",
+    "promo": null
+   },
+   {
+    "p": 2,
+    "cap": null,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "f6",
+    "to": "e4",
+    "promo": null
+   },
+   {
+    "p": 6,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "d2",
+    "to": "e2",
+    "promo": null
+   },
+   {
+    "p": 2,
+    "cap": 5,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "e4",
+    "to": "c5",
+    "promo": null
+   }
+  ],
+  "mate": false,
+  "won": 3,
+  "e": [
+   -105,
+   304,
+   291
+  ],
+  "sac": true,
+  "themes": [
+   "sacrifice",
+   "fork",
+   "attraction"
+  ],
+  "end": "r3k2r/p4ppp/4p3/2n5/8/4P3/PP2KPPP/R6R w kq - 0 19",
+  "king": "e2",
+  "me": "e8",
+  "k": 3
+ }
+}

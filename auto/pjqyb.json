@@ -1,0 +1,140 @@
+{
+ "name": "pjqyb",
+ "char": "bishop",
+ "lines": [
+  "Somebody up there left you a whole rook.",
+  "He just moved his bishop.",
+  "Take a moment with it.",
+  "Rook to H8.",
+  "CHECK.",
+  "The king runs.",
+  "Then rook takes the rook.",
+  "He moves his pawn.",
+  "Then king takes the queen.",
+  "HEAR ME NOW.",
+  "The big piece had to move and the one behind it fell.",
+  "That is a whole rook up.",
+  "Amen."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   8,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  9,
+  10
+ ],
+ "end": 12,
+ "close": 9,
+ "F": {
+  "fen": "r1b1k3/1pp4R/3p4/p2P4/2P5/8/PP2pKPP/8 b - - 1 34",
+  "moves": "34...Bf5 35.Rh8+ Ke7 36.Rxa8 e1=Q+ 37.Kxe1",
+  "us": "w",
+  "S": [
+   {
+    "p": 3,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "c8",
+    "to": "f5",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": null,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "h7",
+    "to": "h8",
+    "promo": null
+   },
+   {
+    "p": 6,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "e8",
+    "to": "e7",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": 4,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "h8",
+    "to": "a8",
+    "promo": null
+   },
+   {
+    "p": 1,
+    "cap": null,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "e2",
+    "to": "e1",
+    "promo": 5
+   },
+   {
+    "p": 6,
+    "cap": 5,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "f2",
+    "to": "e1",
+    "promo": null
+   }
+  ],
+  "mate": false,
+  "won": 6,
+  "e": [
+   -132,
+   645,
+   678
+  ],
+  "sac": false,
+  "themes": [
+   "skewer"
+  ],
+  "end": "R7/1pp1k3/3p4/p2P1b2/2P5/8/PP4PP/4K3 b - - 0 37",
+  "king": "e7",
+  "me": "e1",
+  "k": 3
+ }
+}

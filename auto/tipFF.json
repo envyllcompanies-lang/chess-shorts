@@ -1,0 +1,108 @@
+{
+ "name": "tipFF",
+ "char": "bishop",
+ "lines": [
+  "A whole rook is waiting for the faithful.",
+  "He just moved his rook.",
+  "Tell me what you see.",
+  "Bishop to F4.",
+  "He moves his queen.",
+  "Then bishop takes the rook.",
+  "CHECK.",
+  "HEAR ME NOW.",
+  "The big piece had to move and the one behind it fell.",
+  "That is a whole rook up.",
+  "Leave a pawn on your way out."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   5,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  7,
+  8
+ ],
+ "end": 10,
+ "close": 7,
+ "F": {
+  "fen": "1rr5/3k4/3bpp2/q5p1/PpRP3p/1P3N1P/1K1Q1PP1/7R w - - 2 25",
+  "moves": "25.Rhc1 Bf4 26.Qd3 Bxc1+",
+  "us": "b",
+  "S": [
+   {
+    "p": 4,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "h1",
+    "to": "c1",
+    "promo": null
+   },
+   {
+    "p": 3,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "d6",
+    "to": "f4",
+    "promo": null
+   },
+   {
+    "p": 5,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "d2",
+    "to": "d3",
+    "promo": null
+   },
+   {
+    "p": 3,
+    "cap": 4,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "f4",
+    "to": "c1",
+    "promo": null
+   }
+  ],
+  "mate": false,
+  "won": 5,
+  "e": [
+   -189,
+   269,
+   268
+  ],
+  "sac": false,
+  "themes": [
+   "skewer"
+  ],
+  "end": "1rr5/3k4/4pp2/q5p1/PpRP3p/1P1Q1N1P/1K3PP1/2b5 w - - 0 27",
+  "king": "b2",
+  "me": "d7",
+  "k": 2
+ }
+}

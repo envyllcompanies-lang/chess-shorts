@@ -1,0 +1,140 @@
+{
+ "name": "2FSmI",
+ "char": "knight",
+ "lines": [
+  "Want a whole rook for free?",
+  "He just moved his king.",
+  "Three seconds then the deal is gone.",
+  "Queen takes the queen.",
+  "He takes it.",
+  "Then knight to G4.",
+  "CHECK.",
+  "The king runs.",
+  "Then knight takes the rook.",
+  "HERE IS THE TRICK.",
+  "One piece hit two targets and he can only save one.",
+  "That is a whole rook up.",
+  "Come back tomorrow for another one."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   8,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  9,
+  10
+ ],
+ "end": 12,
+ "close": 9,
+ "F": {
+  "fen": "r2q1rk1/pp3p2/4pn1R/8/3Q4/5N2/PPP2PPb/R5K1 w - - 0 19",
+  "moves": "19.Kxh2 Qxd4 20.Nxd4 Ng4+ 21.Kg3 Nxh6",
+  "us": "b",
+  "S": [
+   {
+    "p": 6,
+    "cap": 3,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "g1",
+    "to": "h2",
+    "promo": null
+   },
+   {
+    "p": 5,
+    "cap": 5,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "d8",
+    "to": "d4",
+    "promo": null
+   },
+   {
+    "p": 2,
+    "cap": 5,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "f3",
+    "to": "d4",
+    "promo": null
+   },
+   {
+    "p": 2,
+    "cap": null,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "f6",
+    "to": "g4",
+    "promo": null
+   },
+   {
+    "p": 6,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "h2",
+    "to": "g3",
+    "promo": null
+   },
+   {
+    "p": 2,
+    "cap": 4,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "g4",
+    "to": "h6",
+    "promo": null
+   }
+  ],
+  "mate": false,
+  "won": 5,
+  "e": [
+   -116,
+   649,
+   664
+  ],
+  "sac": false,
+  "themes": [
+   "fork"
+  ],
+  "end": "r4rk1/pp3p2/4p2n/8/3N4/6K1/PPP2PP1/R7 w - - 0 22",
+  "king": "g3",
+  "me": "g8",
+  "k": 3
+ }
+}

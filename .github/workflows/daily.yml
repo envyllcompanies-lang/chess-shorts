@@ -1,0 +1,43 @@
+name: daily lessons
+on:
+  schedule: [{cron: "17 7 * * *"}]
+  workflow_dispatch: {inputs: {count: {default: "72"}}}
+permissions: {contents: write}
+env: {STOCKFISH: /usr/games/stockfish}
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    outputs: {names: "${{ steps.n.outputs.names }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: bash gh/setup.sh stockfish
+      - name: 72 puzzles a day, 12 a character, picked at random from the open Lichess file
+        run: |
+          curl -sL https://database.lichess.org/lichess_db_puzzle.csv.zst | zstdcat | awk 'BEGIN{srand()} NR==1||rand()<0.001' > /tmp/p.csv
+          python3 auto.py plan "${{ inputs.count || 72 }}" /tmp/p.csv
+      - name: voices, one free request a character
+        env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
+        run: |
+          touch /tmp/before; sleep 1
+          [ -n "$GEMINI_API_KEY" ] || { echo "::warning::Add the GEMINI_API_KEY secret to turn the voices on"; exit 0; }
+          for c in pawn knight bishop rook queen king; do [ -f auto/batch_$c.txt ] || continue
+            for try in 1 2; do python3 voice_api.py $c && python3 auto.py voice $c auto/take_$c.wav && break; sleep 40; done || true; done
+      - id: n
+        run: echo "names=$(find games -newer /tmp/before -name 'teach_*.json' -printf '%f\n' | sed 's/teach_//;s/.json//' | jq -Rnc '[inputs]')" >> $GITHUB_OUTPUT
+      - if: steps.n.outputs.names != '[]'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lessons
+          path: |
+            games/
+            voices/teach_*.wav
+            auto/*.json
+      - if: steps.n.outputs.names != '[]'
+        run: git config user.name bot; git config user.email bot@users.noreply.github.com; git add -f auto/done.txt auto/used.json; git commit -qm "lessons used" || true; git pull -q --rebase; git push -q || true
+  render:
+    needs: write
+    if: needs.write.outputs.names != '[]'
+    uses: ./.github/workflows/render.yml
+    with: {names: "${{ needs.write.outputs.names }}"}

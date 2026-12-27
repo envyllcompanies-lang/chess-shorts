@@ -1,0 +1,141 @@
+{
+ "name": "tMEri",
+ "char": "queen",
+ "lines": [
+  "I would call this one cute.",
+  "He just moved his queen.",
+  "I already see it.",
+  "Queen to A7.",
+  "CHECK.",
+  "He tries to block.",
+  "Then queen takes the bishop.",
+  "CHECK.",
+  "He only has one move.",
+  "Then rook to F1!",
+  "CHECKMATE!",
+  "SO SIMPLE.",
+  "His king was stuck on the back row.",
+  "Adorable that he tried."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   8,
+   1
+  ],
+  [
+   9,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  11,
+  12
+ ],
+ "end": 13,
+ "close": 10,
+ "F": {
+  "fen": "5r1k/4q1p1/p2pP2p/1p6/1P2Q3/PB6/1BP3PP/6K1 w - - 1 27",
+  "moves": "27.Qg6 Qa7+ 28.Bd4 Qxd4+ 29.Kh1 Rf1#",
+  "us": "b",
+  "S": [
+   {
+    "p": 5,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "e4",
+    "to": "g6",
+    "promo": null
+   },
+   {
+    "p": 5,
+    "cap": null,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "e7",
+    "to": "a7",
+    "promo": null
+   },
+   {
+    "p": 3,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "b2",
+    "to": "d4",
+    "promo": null
+   },
+   {
+    "p": 5,
+    "cap": 3,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "a7",
+    "to": "d4",
+    "promo": null
+   },
+   {
+    "p": 6,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": true,
+    "was": true,
+    "fr": "g1",
+    "to": "h1",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": null,
+    "chk": true,
+    "mate": true,
+    "only": false,
+    "was": false,
+    "fr": "f8",
+    "to": "f1",
+    "promo": null
+   }
+  ],
+  "mate": true,
+  "won": 3,
+  "e": [
+   -1424,
+   9996,
+   9999
+  ],
+  "sac": false,
+  "themes": [
+   "back_rank_mate"
+  ],
+  "end": "7k/6p1/p2pP1Qp/1p6/1P1q4/PB6/2P3PP/5r1K w - - 2 30",
+  "king": "h1",
+  "me": "h8",
+  "k": 3
+ }
+}

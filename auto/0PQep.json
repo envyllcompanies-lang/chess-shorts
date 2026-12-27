@@ -1,0 +1,108 @@
+{
+ "name": "0PQep",
+ "char": "knight",
+ "lines": [
+  "He dropped a whole queen and I saw it first.",
+  "He just moved his king.",
+  "Take a look and make me an offer.",
+  "Knight to F6.",
+  "CHECK.",
+  "The king runs.",
+  "Then knight takes the queen.",
+  "HERE IS THE TRICK.",
+  "One piece hit two targets and he can only save one.",
+  "That is a whole queen up.",
+  "No refunds."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  7,
+  8
+ ],
+ "end": 10,
+ "close": 7,
+ "F": {
+  "fen": "6q1/p6p/6p1/4k3/1P2N3/2B2P2/4K1P1/8 b - - 3 43",
+  "moves": "43...Kd5 44.Nf6+ Kc4 45.Nxg8",
+  "us": "w",
+  "S": [
+   {
+    "p": 6,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "e5",
+    "to": "d5",
+    "promo": null
+   },
+   {
+    "p": 2,
+    "cap": null,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "e4",
+    "to": "f6",
+    "promo": null
+   },
+   {
+    "p": 6,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "d5",
+    "to": "c4",
+    "promo": null
+   },
+   {
+    "p": 2,
+    "cap": 5,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "f6",
+    "to": "g8",
+    "promo": null
+   }
+  ],
+  "mate": false,
+  "won": 9,
+  "e": [
+   -421,
+   313,
+   284
+  ],
+  "sac": false,
+  "themes": [
+   "fork"
+  ],
+  "end": "6N1/p6p/6p1/8/1Pk5/2B2P2/4K1P1/8 b - - 0 45",
+  "king": "c4",
+  "me": "e2",
+  "k": 2
+ }
+}

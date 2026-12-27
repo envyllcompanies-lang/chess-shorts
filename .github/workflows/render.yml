@@ -1,0 +1,34 @@
+name: render
+on:
+  workflow_call: {inputs: {names: {type: string, required: true}, lessons: {type: boolean, default: true}}}
+  workflow_dispatch: {inputs: {names: {description: 'JSON list, like ["london","rook"]', required: true}}}
+  push: {paths: [render_now.json]}
+permissions: {contents: write}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {names: "${{ steps.n.outputs.names }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n
+        env: {N: "${{ inputs.names }}"}
+        run: echo "names=$( [ -n "$N" ] && echo "$N" | jq -c . || jq -c . render_now.json )" >> $GITHUB_OUTPUT
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release view videos >/dev/null 2>&1 || gh release create videos -t "Finished videos" -n "Rendered by GitHub. The poster picks them up from here."
+  render:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, max-parallel: 18, matrix: {name: "${{ fromJson(needs.list.outputs.names) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: bash gh/setup.sh
+      - if: inputs.lessons
+        uses: actions/download-artifact@v4
+        with: {name: lessons}
+      - env: {N: "${{ matrix.name }}"}
+        run: bash teach.sh "$N"; tail -5 "out/r_$N.log"; python3 gate.py "lesson_$N.mp4"
+      - env: {N: "${{ matrix.name }}", GH_TOKEN: "${{ github.token }}"}
+        run: gh release upload videos "lesson_$N.mp4" --clobber

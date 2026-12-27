@@ -1,0 +1,108 @@
+{
+ "name": "gfj87",
+ "char": "king",
+ "lines": [
+  "Bring me a whole rook at once.",
+  "He just moved his rook.",
+  "Checks first then captures then threats.",
+  "Bishop takes the knight.",
+  "He takes it.",
+  "Then queen takes the rook.",
+  "LEARN THIS.",
+  "You took the guard first.",
+  "That is a whole rook up.",
+  "I did that."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   5,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  6,
+  7
+ ],
+ "end": 9,
+ "close": 6,
+ "F": {
+  "fen": "2rqk2r/pp2ppbp/1n1p2p1/3P4/2P5/2N1B3/PP2QPPP/R4RK1 b k - 0 14",
+  "moves": "14...Rxc4 15.Bxb6 Qxb6 16.Qxc4",
+  "us": "w",
+  "S": [
+   {
+    "p": 4,
+    "cap": 1,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "c8",
+    "to": "c4",
+    "promo": null
+   },
+   {
+    "p": 3,
+    "cap": 2,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "e3",
+    "to": "b6",
+    "promo": null
+   },
+   {
+    "p": 5,
+    "cap": 3,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "d8",
+    "to": "b6",
+    "promo": null
+   },
+   {
+    "p": 5,
+    "cap": 4,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "e2",
+    "to": "c4",
+    "promo": null
+   }
+  ],
+  "mate": false,
+  "won": 5,
+  "e": [
+   -129,
+   477,
+   582
+  ],
+  "sac": false,
+  "themes": [
+   "intermezzo",
+   "capturing_defender"
+  ],
+  "end": "4k2r/pp2ppbp/1q1p2p1/3P4/2Q5/2N5/PP3PPP/R4RK1 b k - 0 16",
+  "king": "e8",
+  "me": "g1",
+  "k": 2
+ }
+}

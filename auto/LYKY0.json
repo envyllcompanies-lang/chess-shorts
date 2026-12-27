@@ -1,0 +1,142 @@
+{
+ "name": "LYKY0",
+ "char": "queen",
+ "lines": [
+  "Checkmate in three moves and he has no idea.",
+  "He just moved his rook.",
+  "Go ahead and impress me.",
+  "Queen takes the pawn.",
+  "CHECK.",
+  "He only has one move.",
+  "Then queen to F8.",
+  "CHECK.",
+  "He only has one move.",
+  "Then rook takes the rook!",
+  "CHECKMATE!",
+  "SO SIMPLE.",
+  "His king was stuck on the back row.",
+  "I barely moved."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   8,
+   1
+  ],
+  [
+   9,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  11,
+  12
+ ],
+ "end": 13,
+ "close": 10,
+ "F": {
+  "fen": "r5k1/pQ3ppp/8/8/B1pp4/4q3/PP5P/5R1K b - - 0 26",
+  "moves": "26...Rd8 27.Qxf7+ Kh8 28.Qf8+ Rxf8 29.Rxf8#",
+  "us": "w",
+  "S": [
+   {
+    "p": 4,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "a8",
+    "to": "d8",
+    "promo": null
+   },
+   {
+    "p": 5,
+    "cap": 1,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "b7",
+    "to": "f7",
+    "promo": null
+   },
+   {
+    "p": 6,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": true,
+    "was": true,
+    "fr": "g8",
+    "to": "h8",
+    "promo": null
+   },
+   {
+    "p": 5,
+    "cap": null,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "f7",
+    "to": "f8",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": 5,
+    "chk": false,
+    "mate": false,
+    "only": true,
+    "was": true,
+    "fr": "d8",
+    "to": "f8",
+    "promo": null
+   },
+   {
+    "p": 4,
+    "cap": 4,
+    "chk": true,
+    "mate": true,
+    "only": false,
+    "was": false,
+    "fr": "f1",
+    "to": "f8",
+    "promo": null
+   }
+  ],
+  "mate": true,
+  "won": -3,
+  "e": [
+   79,
+   9996,
+   9999
+  ],
+  "sac": true,
+  "themes": [
+   "back_rank_mate",
+   "sacrifice"
+  ],
+  "end": "5R1k/p5pp/8/8/B1pp4/4q3/PP5P/7K b - - 0 29",
+  "king": "h8",
+  "me": "h1",
+  "k": 3
+ }
+}

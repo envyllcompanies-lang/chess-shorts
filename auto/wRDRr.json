@@ -1,0 +1,143 @@
+{
+ "name": "wRDRr",
+ "char": "knight",
+ "lines": [
+  "Today only I am giving away a whole rook.",
+  "He just moved his bishop.",
+  "You see it yet?",
+  "Queen takes the rook.",
+  "CHECK.",
+  "He only has one move.",
+  "Then knight takes the pawn.",
+  "CHECK.",
+  "The king runs.",
+  "Then knight takes the queen.",
+  "HERE IS THE TRICK.",
+  "One piece hit two targets and he can only save one.",
+  "That is a whole rook up.",
+  "Pleasure doing business."
+ ],
+ "pins": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   8,
+   1
+  ],
+  [
+   9,
+   2
+  ]
+ ],
+ "ask": 2,
+ "why": [
+  10,
+  11
+ ],
+ "end": 13,
+ "close": 10,
+ "F": {
+  "fen": "2kr1b1r/1p1b2pp/p1P1p2n/2P3N1/P4q2/5N2/4BKPP/R2Q3R b - - 2 18",
+  "moves": "18...Bxc6 19.Qxd8+ Kxd8 20.Nxe6+ Kc8 21.Nxf4",
+  "us": "w",
+  "S": [
+   {
+    "p": 3,
+    "cap": 1,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "d7",
+    "to": "c6",
+    "promo": null
+   },
+   {
+    "p": 5,
+    "cap": 4,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "d1",
+    "to": "d8",
+    "promo": null
+   },
+   {
+    "p": 6,
+    "cap": 5,
+    "chk": false,
+    "mate": false,
+    "only": true,
+    "was": true,
+    "fr": "c8",
+    "to": "d8",
+    "promo": null
+   },
+   {
+    "p": 2,
+    "cap": 1,
+    "chk": true,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "g5",
+    "to": "e6",
+    "promo": null
+   },
+   {
+    "p": 6,
+    "cap": null,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": true,
+    "fr": "d8",
+    "to": "c8",
+    "promo": null
+   },
+   {
+    "p": 2,
+    "cap": 5,
+    "chk": false,
+    "mate": false,
+    "only": false,
+    "was": false,
+    "fr": "e6",
+    "to": "f4",
+    "promo": null
+   }
+  ],
+  "mate": false,
+  "won": 6,
+  "e": [
+   -614,
+   407,
+   337
+  ],
+  "sac": true,
+  "themes": [
+   "sacrifice",
+   "fork",
+   "attraction"
+  ],
+  "end": "2k2b1r/1p4pp/p1b4n/2P5/P4N2/5N2/4BKPP/R6R b - - 0 21",
+  "king": "c8",
+  "me": "f2",
+  "k": 3
+ }
+}
