@@ -57,6 +57,13 @@ function panel(t,mk){const m=panelAt(t);if(!m)return false;g.setTransform(1,0,0,
 // ---- props a game file can place: {"p":"arrow|tag|bars|spot|stamp|wall","a":start,"b":end,...}
 const PRP=()=>(CS?(now===SA?CS.props:CS.props2):SPEC.props)||[];
 function props(t,layer,red){for(const q of PRP()){if(CS&&rewinding())break;const flo=q.p=='spot'||q.p=='path'||q.p=='x'&&!q.up;if(red&&!(q.red??(q.p=='tag'||q.p=='stamp')))continue;if(t<q.a||t>q.b||(q.p=='stamp')!=(layer=='top')||flo!=(layer=='under'))continue;const k=out((t-q.a)/.35),f=k*clamp((q.b-t)/.25);g.save();g.globalAlpha=f;const col=(q.red??(q.p=='tag'||q.p=='stamp'))||red||MATE&&!MATE.lose&&t>MATE.t?'#fff':AC;g.strokeStyle=g.fillStyle=col;
+ if(q.p=='jail'){// a steel cage slams down over a square: roof, floor and bars
+  const[x,y]=sq(q.on),d=Math.min(1,(t-q.a)/.16),z0=(1-d*d)*5,R=.5,Z=q.h||1.62,B=[],sh=t-q.a<.5?Math.sin(t*90)*.03*(1-(t-q.a)/.5):0;
+  for(const u of[-1,-.36,.36,1])B.push([x+u*R,y-R*SG]);for(const u of[-1,1])B.push([x+u*R,y+R*SG]);
+  const seg=(p,r,w)=>{const A=pr(p[0]+sh,p[1],p[2]+z0),C=pr(r[0]+sh,r[1],r[2]+z0);if(!A||!C)return;const S=FL/A[2];g.lineCap='round';for(const[c,k2]of[['#000',1.9],['#c9ced4',1],['#ffffffcc',.32]]){g.strokeStyle=c;g.lineWidth=S*w*k2;g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(C[0],C[1]);g.stroke()}};
+  B.sort((p,r)=>cs(r[0],r[1],0)[2]-cs(p[0],p[1],0)[2]);g.globalAlpha=1;for(const b of B)seg([b[0],b[1],0],[b[0],b[1],Z],.034);
+  const c4=[[x-R,y-R],[x+R,y-R],[x+R,y+R],[x-R,y+R]];for(const z of[.03,Z])for(let i=0;i<4;i++)seg([...c4[i],z],[...c4[(i+1)%4],z],.05);
+  if(d>=1&&t-q.a<.75){const w=(t-q.a-.16)/.59;if(w>0){g.globalAlpha=1-w;g.strokeStyle='#fff';g.lineWidth=6;circle&&circle(x,y,.7+w*1.6,0,1-w,.8)}}}
  if(q.p=='arrow'){const a=sq(q.from),b=sq(q.to),L=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/L,(b[1]-a[1])/L],n=[-u[1],u[0]],e=L*k,z=.12,st=.75,at=(d,o)=>[a[0]+u[0]*d+n[0]*o,a[1]+u[1]*d+n[1]*o,z],hd=Math.max(.35,e-.7);for(const[s,c]of[[.12,'#000'],[0,col]])if(poly([at(st,.13+s),at(hd,.13+s),at(hd,.36+s),at(e+s,0),at(hd,-.36-s),at(hd,-.13-s),at(st,-.13-s)])){g.fillStyle=c;g.globalAlpha=f*(c=='#000'?.7:.92);g.fill()}
   g.fillStyle='#777';for(let i=0;i<6;i++){const d=st+((t*2.4+i*.8)%(Math.max(.1,hd-st)));if(d<hd-.25&&poly([at(d,.13),at(d+.2,0),at(d,-.13),at(d+.1,-.13),at(d+.3,0),at(d+.1,.13)])){g.globalAlpha=f*.6;g.fill()}}
   const pc=P.find(p=>last(p)==q.from||p.path.some(e=>e[1]==q.from));if(quad(b[0],b[1],.49,.02)){g.globalAlpha=f*(.55+.35*Math.sin(t*9));g.fillStyle=col;g.fill()}if(pc){const u=((t-q.a)*1.1)%1,e=ease(u/.6),G=SP[pc.c+pc.t];for(const o of[.16,.08,0]){const v=clamp(e-o);sprite(G.l,mix(a[0],b[0],v),mix(a[1],b[1],v),.02,HGT[pc.t],{a:f*(o?.22:.75)*clamp((1-u)/.15)})}}}

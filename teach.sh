@@ -1,1 +1,2 @@
-for n in ${@:-king knight bishop london opera queen rook pawn}; do python3 make.py games/teach_$n.json > out/r_$n.log 2>&1 && python3 cover.py $n && python3 cover.py finish $n; done
+for n in "$@"; do if [ -f games/$n.json ]; then python3 make.py games/$n.json > out/r_$n.log 2>&1 && ffmpeg -v error -y -i out/$n.mp4 -c:v libx264 -crf 23 -preset veryfast -maxrate 14M -bufsize 28M -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 256k -movflags +faststart lesson_$n.mp4
+else python3 make.py games/teach_$n.json > out/r_$n.log 2>&1 && python3 cover.py $n && python3 cover.py finish $n; fi; done

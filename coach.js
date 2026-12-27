@@ -89,6 +89,7 @@ function coachMask(t){mask(t);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;cam(t)
   V.forEach((m,i)=>{const T=m[0],[x,y]=sq(m.mate?m.K:m.to),[u,w]=sq(m.to),nx=V[i+1]?V[i+1][0]:1e9,hold=m.mate?1.7:1.15,s=(x>0?1:-1)*SG,L=K[K.length-1][0];
    if(T-.5>L)K.push([T-.5,...WD]);K.push([Math.max(L+.05,T-.1),mix(u,x,.4),mix(w,y,.4),m.mate?8.6:9,s*.10,m.mate?.52:.58]);
    if(m.mate)K.push([T+.7,x*.75,y*.75,9.2,s*.16,.48]);K.push([T+hold,x*.75,y*.75,m.mate?8.9:10.6,s*(m.mate?.18:.11),m.mate?.46:.61]);if(T+hold+.95<nx)K.push([T+hold+.45,...WD])});
+  for(const z of s.zooms||[]){const[x,y]=sq(z.on),q=(x>0?1:-1)*SG;K.push([z.a-.4,...WD],[z.a,x*.93,y*.93,z.d||6.4,q*.06,.5],[z.b,x*.95,y*.95,(z.d||6.4)*.93,q*.14,.46],[z.b+.5,...WD])}K.sort((p,q)=>p[0]-q[0]);
   const L=K[K.length-1][0];K.push([Math.max(L+.1,r.END),...(L>r.END-.2?K[K.length-1].slice(1):WD)])}
  // bar and props can be pinned to move numbers instead of seconds
  if(s.bar)s.eval=[[2.4,.52,'']].concat(s.bar.map(([n,v,l])=>[M[n-1][0]+(M[n-1].lvl==2?.15:.03),v,l||'']));for(const p of s.props||[])if(p.m){const T=M[p.m-1][0];p.a=T+p.a;p.b=T+p.b;p.m=0}return r})()}
