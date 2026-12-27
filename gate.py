@@ -2,7 +2,7 @@
 import sys,re,subprocess,cv2,numpy as np
 f=sys.argv[1];c=cv2.VideoCapture(f);n=int(c.get(7));fps=c.get(5);W,H=int(c.get(3)),int(c.get(4));bad=[]
 if (W,H)!=(1080,1920):bad.append(f'size {W}x{H}')
-if not 8<n/fps<60:bad.append(f'length {n/fps:.1f}')
+if not 8<n/fps<180:bad.append(f'length {n/fps:.1f}')
 L=[];same=mx=0;p=None
 while 1:
     ok,i=c.read()

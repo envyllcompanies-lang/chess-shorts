@@ -56,7 +56,7 @@ def still(n,s):
     import make,beat
     q=s['cover'];s=dict(s,_r=(q['t']-.1,q['t']+.1),caps=[],credit='',hud='',env=beat.envelope(s['audio']) if s.get('audio') else None)
     with sync_playwright() as p:
-        b,g,i=make.page(p,s);im=g.evaluate(f"frame({q['t']})");b.close()
+        b,g,i=make.page(p,s);g.evaluate('window.NOPLATE=1');im=g.evaluate(f"frame({q['t']})");b.close()
         b=p.chromium.launch(**make_CH());g=b.new_page(viewport=dict(width=1080,height=1920));T=''.join('<div class=l>'+re.sub(r'[*]([^*]+)[*]',r'<b>\1</b>',w)+'</div>' for w in q['text'].split('|'));fs=min(250,int(1000/(max(len(w.replace('*','')) for w in q['text'].split('|'))*.69)))
         g.set_content(f'''<!doctype html><meta charset=utf8><style>@font-face{{font-family:D;src:url(data:font/ttf;base64,{F64['disp.ttf']});font-weight:100 900}}*{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:D;background:#000}}
 img{{position:absolute;inset:0;width:1080px;height:1920px;transform:scale(1.12);transform-origin:62% 48%;filter:contrast(1.12) saturate(1.25)}}.v{{position:absolute;inset:0;background:linear-gradient(#000e 0,#000a 26%,#0000 46%,#0000 70%,#000d)}}.t{{position:absolute;top:210px;width:1080px;text-align:center}}

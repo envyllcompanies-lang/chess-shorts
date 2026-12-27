@@ -24,6 +24,8 @@ jobs:
           [ -n "$GEMINI_API_KEY" ] || { echo "::warning::Add the GEMINI_API_KEY secret to turn the voices on"; exit 0; }
           for c in pawn knight bishop rook queen king; do [ -f auto/batch_$c.txt ] || continue
             for try in 1 2; do python3 voice_api.py $c && python3 auto.py voice $c auto/take_$c.wav && break; sleep 40; done || true; done
+      - name: honest ratings on the moves
+        run: N=$(find games -newer /tmp/before -name 'teach_*.json' -printf '%f\n' | sed 's/teach_//;s/.json//'); [ -z "$N" ] || python3 rateall.py $N
       - id: n
         run: echo "names=$(find games -newer /tmp/before -name 'teach_*.json' -printf '%f\n' | sed 's/teach_//;s/.json//' | jq -Rnc '[inputs]')" >> $GITHUB_OUTPUT
       - if: steps.n.outputs.names != '[]'

@@ -109,6 +109,38 @@ def build(name):
             if q['T'][i]<=q['T'][i-1]:q['T'][i]=round(q['T'][i-1]+.06,2)
         S.append(dict(t0=q['t0'],fen=f"{q['fen0']} {tn} KQkq - 0 1",moves=' '.join(o),T=q['T'],notes=nt,hero=chess.square_name(chess.Board(f"{q['fen0']} w - - 0 1").king(True))))
     if used<len(N):print('NOTE WITHOUT A MOVE',used,len(N))
+    # honest ratings from Stockfish on every move that has room to be seen; his own calls (notes) win
+    import rate
+    for k,q in enumerate(S):
+        ms=q['moves'].split()
+        if not ms:continue
+        for i,(r,t) in enumerate(zip(rate.rates(q['fen'],ms),q['T'])):
+            g=(q['T'][i+1] if i+1<len(ms) else S[k+1]['t0'] if k+1<len(S) else stop)-t;nt=q['notes'].setdefault(str(i+1),{})
+            if 'rate' not in nt and r and r!='mate':
+                if r in('blunder','brilliant') and g<.9:r=dict(blunder='mistake',brilliant='great')[r]
+                if g>=(.8 if r=='best' else .3) and not(r=='best' and i<8 and k==0):nt['rate']=r
+            if nt.get('rate') in('blunder','brilliant') and g>=.9:nt['big']=1
+            if not nt:del q['notes'][str(i+1)]
+        print('ratings',' '.join(f"{ms[int(i)-1]}:{n['rate']}" for i,n in q['notes'].items() if n.get('rate')))
+    # jumps back: which moves to run backwards
+    seen={};loc=None
+    for k,q in enumerate(S):
+        B=chess.Board(q['fen']);ps=[B.board_fen()]
+        for w in q['moves'].split():B.push_san(w);ps.append(B.board_fen())
+        if k:
+            nx=min(q['T'][0]-.34 if q['T'] else 1e9,S[k+1]['t0'] if k+1<len(S) else stop);c=seen.get(ps[0],[]);z=max((x for x in c if x[0]==loc[0] and x[1]<loc[1]),default=None,key=lambda x:x[1])
+            d=round(min(.9,.3+.12*(loc[1]-z[1]),nx-q['t0']),2) if z else 0
+            if z and d>=.2:q['back']=dict(seg=z[0],a=loc[1],b=z[1],d=d)
+            print('stretch',k,'at',q['t0'],'back' if z else 'jump ahead',q.get('back'))
+        loc=(k,len(ps)-1) if q['moves'] or not(k and z) else z
+        for i,x in enumerate(ps):seen.setdefault(x,[]).append((k,i))
+    # his arrows and marked squares, on our clock
+    import marks;A=[]
+    for kd,x,y,t0,t1 in marks.marks(v,p.get('read_from',a),b,p.get('flip_from')):
+        for (c,d),o in zip(keep,np.cumsum([0]+[d-c for c,d in keep])):
+            u,w=max(c,t0),min(d,t1)
+            if w-u>.25:A.append(dict(p='arrow' if kd=='a' else 'spot',a=round(float(o+u-c),2),b=round(float(o+w-c)+.2,2),**({'from':x,'to':y} if kd=='a' else {'on':[x]})))
+    print('arrows',sum(q['p']=='arrow' for q in A),'marked squares',sum(q['p']=='spot' for q in A))
     E=[];lv=None
     for t,w in bars(v,a,b):
         u=m(t)
@@ -118,9 +150,10 @@ def build(name):
     # where the board rests, his face
     F=p.get('face')
     if not F:
-        ch=sorted({t for q in S for t in q['T']}|{q['t0'] for q in S}|{stop});F=[];le=-9;edges=[sum(d-c for c,d in keep[:i]) for i in range(len(keep)+1)]
+        ch=sorted({t for q in S for t in q['T']}|{q['t0'] for q in S}|{stop}|{x for q in A for x in(q['a'],q['b'])});F=[];le=-9;edges=[sum(d-c for c,d in keep[:i]) for i in range(len(keep)+1)]
         for x,y in zip(ch,ch[1:]):
-            s=max(x+1.1,le+8.0)
+            if any(q['a']<(x+y)/2<q['b'] for q in A):continue # never over something he is drawing
+            s=max(x+(.35 if any(abs(q['b']-x)<.01 for q in A) else 1.1),le+8.0)
             while y-s>2.6 and s<tot-3:
                 e=min(s+3.0,y-.7);k=[z for z in edges if s<z<e]
                 if k:
@@ -143,7 +176,7 @@ def build(name):
     inv=lambda u:next(c+u-o for (c,d),o in zip(keep,np.cumsum([0]+[d-c for c,d in keep])) if u<=o+d-c+1e-6)
     FS=[[round(float(inv(x)),3),round(float(inv(y-.001)),3)] for x,y in F]
     if not os.environ.get('NO_FACES'):gotham.faces(n,p['src'],0,FS,p.get('facecam'))
-    d=dict(name=n,side=p.get('side','w'),hud='',kicker=p['kicker'],title=p['title'],hook=[],segs=S,stop=stop,caps=sorted(C),flashes=[],props=p.get('props',[]),zooms=[],audio=f'voices/{n}.wav',credit='',cover=p['cover'],eval=E,duo=p['duo'],world=p['world'],face=F,face_src=[p['src'],FS,p.get('facecam')],T=[0],moves='',calls=[[m(t,'tail'),m(t,'tail')+2.4,*c] for t,*c in p.get('calls',[])])
+    d=dict(name=n,side=p.get('side','w'),hud='',kicker=p['kicker'],title=p['title'],hook=[],segs=S,stop=stop,caps=sorted(C),flashes=[],props=A+p.get('props',[]),plates=p.get('plates'),zooms=[],audio=f'voices/{n}.wav',credit='',cover=p['cover'],eval=E,duo=p['duo'],world=p['world'],face=F,face_src=[p['src'],FS,p.get('facecam')],T=[0],moves='',calls=[[m(t,'tail'),m(t,'tail')+2.4,*c] for t,*c in p.get('calls',[])])
     if p.get('fall'):d['fall']=m(p['fall'],'tail')
     d['env']=beat.envelope(d['audio']);json.dump(d,open(f'games/{n}.json','w'));open(f'gsrc/{n}.txt','w').write(p['caption'])
     print(n,'length',stop,'| stretches',len(S),'| moves shown',sum(len(q['T']) for q in S),'| face shots',len(F),F);return S
