@@ -28,7 +28,7 @@ if __name__=='__main__':
     if AU and not SIL:spec['env']=beat.envelope(AU)
     os.makedirs(f'{D}/out',exist_ok=True)
     with sync_playwright() as p:
-        b,g,info=page(p,spec)
+        b,g,info=page(p,spec if len(sys.argv)>2 else dict(spec,_r=(-1,-1)))
         for t in sys.argv[2:]:
             s=time.time();d=base64.b64decode(g.evaluate(f'frame({t})'));print(t,round(time.time()-s,2),'s');open(f'{D}/out/still_{float(t):06.2f}.jpg','wb').write(d)
         b.close()
