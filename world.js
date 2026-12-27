@@ -162,7 +162,7 @@ function worldGL(s){gl.bindFramebuffer(gl.FRAMEBUFFER,G.ms);gl.viewport(0,0,WW,W
  gl.depthFunc(gl.LEQUAL);p=use('sky');gl.uniform1f(p.u('uClock'),s.clock||0);gl.uniform1f(p.u('uCk'),s.ck||0);gl.bindVertexArray(G.vao);gl.drawArrays(gl.TRIANGLES,0,3);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);p=use('fog');dr(G.fog);
  const c=s.chr;if(c){p=use('chr');gl.uniform1f(p.u('uRage'),s.gold?0:s.rage);bindT(p,'uS',1,G.talk);gl.uniform2f(p.u('uZ'),c.z,(c.z*140.3-84)/139.7);gl.uniform1f(p.u('uPow'),c.pow);gl.uniform1f(p.u('uDis'),c.dis||0);gl.uniform1f(p.u('uTilt'),0);gl.uniform4f(p.u('uQ'),c.x-c.w/2,c.y,c.w,c.h);gl.uniform1f(p.u('uRef'),.42);gl.bindVertexArray(G.vao);gl.disable(gl.DEPTH_TEST);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.enable(gl.DEPTH_TEST);gl.uniform1f(p.u('uRef'),0);gl.uniform1f(p.u('uTilt'),c.tilt||0);gl.uniform4f(p.u('uQ'),c.x-c.w/2,c.y-c.h,c.w,c.h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
- p=use('pts');dr(G.pts,gl.POINTS);gl.depthMask(true);
+ if(s.duo)drawDuo(s.duo,use);p=use('pts');dr(G.pts,gl.POINTS);gl.depthMask(true);
  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,G.ms);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,G.w.f);gl.blitFramebuffer(0,0,WW,WH,0,0,WW,WH,gl.COLOR_BUFFER_BIT,gl.NEAREST);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST)}
 function postGL(q){gl.bindVertexArray(G.vao);const go=(n,to)=>{const p=PR[n];gl.useProgram(p.p);gl.bindFramebuffer(gl.FRAMEBUFFER,to?to.f:null);gl.viewport(0,0,to?to.w:W,to?to.h:H);return p},tri=()=>gl.drawArrays(gl.TRIANGLES,0,3);
  let p=go('cmp',G.a);bindT(p,'uA',0,G.w.t);bindT(p,'uB',1,G.fg);bindT(p,'uC',2,G.mk);tri();
