@@ -99,7 +99,7 @@ let RT_=null;const rtime=t=>RT_==null?t:RT_;
  text=t=>{o0(t);const P2=SPEC&&SPEC.plates;if(!P2||window.NOPLATE||faceAt(t))return;const Y=212,F=SPEC.duo?finAt():1e9,a=t-F,dr=SPEC.result=='draw',me=SPEC.side=='b'?'b':'w';g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
   const Q=[...P2].sort((a,b)=>(a[2]=='b')-(b[2]=='b')).map((q,i)=>[...q,i]).sort((x,y)=>(x[2]==me)-(y[2]==me));
   for(const[nm,elo,c,i]of Q){const x=40+i*(PW+16);if(a<.02){plate(x,Y,nm,elo,c,i);continue}
-   if(dr){plate(x,Y,nm,elo,c,i,a>.35?'#eef3f5':0);continue}
+   if(dr){plate(x,Y,nm,elo,c,i,a>.35?'#eef3f5':0);if(i==Q[1][3]&&a>.45){const k=ease((a-.45)/.55),z=a-1.05,sh=z>0?Math.sin(z*13)*17*Math.exp(-Math.max(0,z-1.1)*2.2):0;shakeHands(g,W/2,640+sh,1.3,Math.min(1,(a-.45)/.2),k)}continue}
    if(c==me){const k=ease((a-.5)/.7),z=1+.42*k+.10*Math.exp(-Math.max(0,a-1.15)*7)*(a>1.15?1:0),X=mix(x+PW/2,W/2,k),on=a>.72;g.save();g.translate(X,mix(Y+PH/2,668,k)-Math.sin(k*Math.PI)*60);g.scale(z,z);if(on){g.shadowColor='#ffff00';g.shadowBlur=30;g.fillStyle='#ffff00';g.globalAlpha=.55;g.beginPath();g.roundRect(-PW/2,-PH/2,PW,PH,16);g.fill();g.globalAlpha=1;g.shadowBlur=0}plate(-PW/2,-PH/2,nm,elo,c,i,on?'#ffff00':0);
      if(on){const q=((a-.72)/1.0);if(q<1){g.save();g.beginPath();g.roundRect(-PW/2,-PH/2,PW,PH,16);g.clip();g.globalAlpha=.75*(1-q);g.fillStyle='#ffff00';g.transform(1,0,-.5,1,0,0);g.fillRect(-PW/2-60+q*(PW+160),-PH/2,64,PH);g.restore()}}g.restore();continue}
    // the loser's name breaks with him
@@ -108,3 +108,20 @@ let RT_=null;const rtime=t=>RT_==null?t:RT_;
    for(let v=0;v<ny;v++)for(let u=0;u<nx;u++)for(const T of[[0,1,2],[1,3,2]]){const id=[v*(nx+1)+u,v*(nx+1)+u+1,(v+1)*(nx+1)+u,(v+1)*(nx+1)+u+1],q=T.map(e=>J[id[e]]),mx=(q[0][0]+q[1][0]+q[2][0])/3,my=(q[0][1]+q[1][1]+q[2][1])/3,r1=r(),r2=r(),r3=r(),k=(1-Math.exp(-a*3))/3*2.2,dx=((mx/PC.width-.5)*620+(i?1:-1)*(120+260*r1)+(r2-.5)*200)*k,dy=((my/PC.height-.5)*340-190*r3-60)*k+900*a*a;
      g.save();g.globalAlpha=clamp((1.0+r3*.35-a)/.35);g.translate(x-10+mx+dx,Y-10+my+dy);g.rotate((r1-.5)*16*k);g.beginPath();q.forEach((e,j)=>j?g.lineTo(e[0]-mx,e[1]-my):g.moveTo(e[0]-mx,e[1]-my));g.closePath();g.save();g.clip();g.drawImage(PC,-mx,-my);g.restore();g.lineWidth=2.5;g.strokeStyle='#fff';g.stroke();g.restore()}}
   g.restore()}}
+function shakeHands(c,x,y,s,a,k){ // two gauntlets meeting: k 0..1 how far they have closed
+ c.save();c.translate(x,y);c.scale(s,s);c.globalAlpha=a;c.lineJoin=c.lineCap='round';
+ const o=(1-k)*150,L='#ffffff',D='#7f8b97',N='#0c1218';
+ const P=(p,f,w=7)=>{const q=new Path2D(p);c.lineWidth=w;c.strokeStyle=N;c.stroke(q);c.fillStyle=f;c.fill(q)};
+ const G=(a,b)=>{const g=c.createLinearGradient(0,-60,0,70);g.addColorStop(0,a);g.addColorStop(1,b);return g};
+ const l=G('#ffffff','#b9c6d2'),d=G('#9aa7b4','#4b5763');
+ // far hand (right): palm and forearm
+ c.save();c.translate(o,0);
+ P('M250 -34 L118 -30 L118 46 L250 58 Z',d);P('M128 -44 L150 -46 L154 60 L130 58 Z',G('#c9d4de','#6d7a87'));
+ P('M124 -30 C92 -44 52 -46 22 -34 L-26 -14 C-40 -8 -34 12 -18 12 C0 12 16 2 28 0 L64 30 C84 46 104 44 122 42 Z',d);c.restore();
+ // near hand (left): forearm, palm, fingers over the back of the other
+ c.save();c.translate(-o,0);
+ P('M-250 -44 L-118 -36 L-118 44 L-250 46 Z',l);P('M-130 -52 L-152 -54 L-154 54 L-130 52 Z',G('#ffffff','#9fb0bf'));
+ P('M-124 -34 C-96 -46 -60 -44 -38 -36 L-14 -26 C-34 -14 -42 4 -28 14 C-14 22 4 12 22 4 L70 40 C80 50 68 64 56 56 L50 52 C56 66 40 76 28 66 L22 62 C24 76 6 82 -4 72 L-10 66 C-14 78 -30 76 -38 68 L-78 38 C-94 40 -110 40 -124 38 Z',l);
+ c.lineWidth=5;c.strokeStyle=N;c.stroke(new Path2D('M50 52 L26 32 M22 62 L2 42 M-10 66 L-24 52'));c.restore();
+ if(k>.98){c.strokeStyle=L;c.lineWidth=8;for(const r of[-2.2,-1.57,-.94]){c.beginPath();c.moveTo(Math.cos(r)*72,Math.sin(r)*62-6);c.lineTo(Math.cos(r)*104,Math.sin(r)*92-6);c.stroke()}}
+ c.restore()}
