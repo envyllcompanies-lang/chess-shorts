@@ -58,5 +58,29 @@
   "kind": "bishop",
   "base": "Fried Liver Attack",
   "caption": "Fried Liver Attack"
+ },
+ {
+  "name": "king2",
+  "kind": "king",
+  "base": "The Opposition",
+  "caption": "The Opposition"
+ },
+ {
+  "name": "queen2",
+  "kind": "queen",
+  "base": "King and Queen Checkmate",
+  "caption": "King and Queen Checkmate"
+ },
+ {
+  "name": "rook2",
+  "kind": "rook",
+  "base": "Lucena Position: Build a Bridge",
+  "caption": "Lucena Position: Build a Bridge"
+ },
+ {
+  "name": "knight2",
+  "kind": "knight",
+  "base": "How to Spot a Fork",
+  "caption": "How to Spot a Fork"
  }
 ]
