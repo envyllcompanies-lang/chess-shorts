@@ -26,19 +26,25 @@ LS['pawn2']=dict(char='pawn',side='w',sig=[(15,0)],tag={28:'close',38:'close'},r
 LS['knight2']=dict(char='knight',side='w',sig=[(20,1,-.1)],tag={32:'close',19:'close'},rage=[13,19,21,32],mood={13:.4,19:.5,21:.6,32:.6},
  gap={0:.15,1:.15,2:.45,3:.15,4:.2,5:.45,8:.15,10:.4,11:.35,13:.25,15:.5,16:.2,19:.5,21:.15,22:.5,24:.45,25:.55,26:.2,28:.45,29:.15,32:.6},
  segs=[dict(at=0,fen='7k/pp3p1p/3q2p1/6N1/8/8/PP3PPP/6K1 w - - 0 1',moves='1.Nxf7+ Kg7 2.Nxd6',pin=[(2,2),(2,8),(2,'end',.05)],notes={1:dict(rate='best')}),
-  dict(at=(3,0,-.1),fen=K1,moves='1.Qh8+ Kxh8 2.Nxf7+ Kg7 3.Nxd6',pin=[(12,0,.15),(14,3),(20,1),(23,2),(24,1)],key=[1,3],notes={1:dict(rate='brilliant',big=1),3:dict(rate='best',big=1)})],
+  dict(at=(3,0,-.1),fen=K1,moves='1.Qh8+ Kxh8 2.Nxf7+ Kg7 3.Nxd6',pin=[(12,0,.15),(14,3),(20,1),(23,2),(24,1)],key=[1,3],notes={1:dict(rate='brilliant',big=1),3:dict(rate='best',big=1)}),
+  dict(at=(26,0,-.1),fen='7k/pp3p1p/3q2p1/6N1/8/8/PP3PPP/6K1 w - - 0 1',moves='1.Nxf7+',pin=[(28,'end',.1)]),
+  dict(at=(29,0,-.1),fen='5r1k/pp3p1p/3q2p1/6N1/8/8/PP3PPP/6K1 w - - 0 1',moves='1.Nxf7+ Rxf7',pin=[(30,8),(31,1)],notes={1:dict(rate='blunder',big=1)})],
  props=[('path!','f7','h8',(2,2,.4),(2,8)),('path!','f7','d6',(2,2,.4),(2,8)),('spot','f7 h7 e6 e4 h3 f3',(4,2),(5,0)),('tag','g8','LIGHT',(7,2),(10,'end')),('tag','d6','DARK',(8,2),(10,'end')),
-  ('tag!','h8','NOW DARK',(17,0),(19,'end')),('tag!','d6','DARK',(18,0),(19,'end')),('path!','f7','h8',(21,0),(22,'end')),('path!','f7','d6',(22,0),(22,'end'))],
- bar=[(0,.7,'WATCH'),((3,0),.6,'NO FORK YET'),((12,1),.75,'SACRIFICE'),((20,1,.2),.95,'FORK'),((24,1,.2),1,'WINNING')],
+  ('tag!','h8','NOW DARK',(17,0),(19,'end')),('tag!','d6','DARK',(18,0),(19,'end')),('path!','f7','h8',(21,0),(22,'end')),('path!','f7','d6',(22,0),(22,'end')),('tag!','h8','DARK',(27,0),(28,0)),('tag!','d6','DARK',(27,0),(28,0)),('path!','f7','h8',(28,2),(28,'end')),('path!','f7','d6',(28,2),(28,'end')),('path!','f8','f7',(29,0),(30,8))],
+ bar=[(0,.7,'WATCH'),((3,0),.6,'NO FORK YET'),((12,1),.75,'SACRIFICE'),((20,1,.2),.95,'FORK'),((24,1,.2),1,'WINNING'),((26,0),.8,'ASK FIRST'),((29,0),.6,'CAREFUL'),((31,1),.1,'DONATED')],
  mus=[(0,(3,0,-.1),'drop'),((3,0),(12,0),'calm'),((12,0),(16,0),'build'),((16,0),(20,0),'soft'),((20,0),(26,0),'drop'),((26,0),(33,0),'bright'),((33,0),99,'drop')],memes=[((32,'end',-.02),'boom')])
 # CONCEPT: the Lucena bridge
 LS['rook2']=dict(char='rook',side='w',sig=[(26,2)],tag={10:'close',37:'close'},rage=[10,16,27],mood={10:.5,16:.5,27:.6},
  gap={1:.45,4:.5,5:.15,6:.15,7:.38,8:.38,9:.38,10:.6,11:.45,14:.5,15:.35,17:.45,18:.12,19:.1,20:.1,21:.1,22:.1,23:.1,24:.45,25:.15,27:.6,29:.55,31:.55,32:.15,33:.15,34:.15,35:.5},
  segs=[dict(at=0,fen=R1,moves='1.Re1+ Kd7 2.Kf7 Rf2+ 3.Kg6 Rg2+ 4.Kh7 Rh2+ 5.Kg6 Rg2+',pin=[(5,2),(5,3,.1),(5,7),(7,0),(7,0,.34),(8,0),(8,0,.34),(9,0),(9,0,.34),(10,1)],notes={}),
-  dict(at=(11,0,-.1),fen=R1,moves='1.Rf4 Rh1 2.Re4+ Kd7 3.Kf7 Rf1+ 4.Kg6 Rg1+ 5.Kf6 Rf1+ 6.Kg5 Rg1+ 7.Rg4 Rb1 8.g8=Q',pin=[(12,0),(15,1),(16,2),(17,1),(18,1),(19,0),(20,0),(21,0),(22,0),(23,0),(24,1),(25,1),(26,2),(28,0),(29,4)],key=[13],notes={1:dict(rate='great'),13:dict(rate='brilliant',big=1),15:dict(rate='best')})],
+  dict(at=(11,0,-.1),fen=R1,moves='1.Rf4 Rh1 2.Re4+ Kd7 3.Kf7 Rf1+ 4.Kg6 Rg1+ 5.Kf6 Rf1+ 6.Kg5 Rg1+ 7.Rg4 Rb1 8.g8=Q',pin=[(12,0),(15,1),(16,2),(17,1),(18,1),(19,0),(20,0),(21,0),(22,0),(23,0),(24,1),(25,1),(26,2),(28,0),(29,4)],key=[13],notes={1:dict(rate='great'),13:dict(rate='brilliant',big=1),15:dict(rate='best')}),
+  dict(at=(30,0,-.1),fen=R1,moves='1.Rf4',pin=[(32,0)]),
+  dict(at=(33,0,-.12),fen='6K1/4k1P1/8/8/5R2/8/8/7r w - - 0 1',moves='1.Re4+ Kd7',pin=[(33,0),(33,'end',.1)]),
+  dict(at=(34,0,-.12),fen='6K1/3k2P1/8/8/4R3/8/8/7r w - - 0 1',moves='1.Kf7',pin=[(34,0)]),
+  dict(at=(35,0,-.12),fen='8/3k2P1/8/6K1/4R3/8/8/6r1 w - - 0 1',moves='1.Rg4',pin=[(35,0)],notes={1:dict(rate='great')})],
  props=[('tag','g7','YOUR PAWN',(0,0),(1,'end')),('tag','g8','STUCK',(2,3),(4,'end')),('path!','e7','f8',(3,0),(3,'end')),('path!','h2','h8',(4,0),(4,'end')),('path','f4','a4',(12,2),(14,'end')),
-  ('tag','f4','WAITING',(13,0),(14,'end')),('tag','g4','THE BRIDGE',(27,0),(28,0)),('tag','g8','QUEEN',(29,5),(31,'end'))],
- bar=[(0,.8,'HOW?'),((7,0),.55,'NO WAY OUT'),((11,0),.8,'BUILD IT'),((16,2),.88,'PUSH HIM'),((26,2,.2),.98,'THE BRIDGE'),((29,4,.2),1,'YOU WIN')],
+  ('tag','f4','WAITING',(13,0),(14,'end')),('tag','g4','THE BRIDGE',(27,0),(28,0)),('tag','g8','QUEEN',(29,5),(30,0,-.15)),('tag','g7','ONE STEP LEFT',(31,1),(31,7)),('path!','e7','e1',(31,8),(31,'end'))],
+ bar=[(0,.8,'HOW?'),((7,0),.55,'NO WAY OUT'),((11,0),.8,'BUILD IT'),((16,2),.88,'PUSH HIM'),((26,2,.2),.98,'THE BRIDGE'),((29,4,.2),1,'YOU WIN'),((30,0),.85,'WHEN?')],
  mus=[(0,(5,0),'calm'),((5,0),(11,0,-.1),'build'),((11,0),(16,0),'soft'),((16,0),(25,0),'build'),((25,0),(30,0),'drop'),((30,0),99,'soft')])
 # OPENING CONCEPT: the weak pawn at f7 and the Fried Liver
 FL6=FL+' Nf6 Ng5 d5 exd5'

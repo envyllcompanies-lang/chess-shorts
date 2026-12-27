@@ -46,5 +46,17 @@
   "kind": "knight",
   "base": "Legal Trap",
   "caption": "Legal Trap"
+ },
+ {
+  "name": "pawn2",
+  "kind": "pawn",
+  "base": "The Square Rule",
+  "caption": "The Square Rule"
+ },
+ {
+  "name": "bishop2",
+  "kind": "bishop",
+  "base": "Fried Liver Attack",
+  "caption": "Fried Liver Attack"
  }
 ]

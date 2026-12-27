@@ -10,9 +10,11 @@ lesson_LYKY0.mp4
 lesson_NCP9T.mp4
 lesson_fo0LG.mp4
 lesson_iq12Z.mp4
+lesson_knight2.mp4
 lesson_m3h3k.mp4
 lesson_oGLtH.mp4
 lesson_pjqyb.mp4
+lesson_rook2.mp4
 lesson_tMEri.mp4
 lesson_tipFF.mp4
 lesson_wRDRr.mp4
