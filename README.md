@@ -101,3 +101,8 @@ Pawn, Knight, Rook, creator, Bishop, Queen, King, creator. Each platform keeps i
 Creator material that can't be public is backed up in `~/clipping/var/chess/kit/creator_kit.tgz`: unpack it into the working folder to build or change any creator video. Its art, `art.js` and the player characters are in `~/clipping/var/chess/render/`.
 
 ENVYCHESS is cut into the front edge of the board (`engrave` in fx.js), in every video.
+
+## How a full game ends (duo.js)
+
+Win: the winner lands the last blow, the loser's giant and name plate blow into pieces, the winner steps to the middle and turns gold with a big gold name plate. `side` is the winner's color, `fall` is the second it happens (leave it out for checkmate). Leave at least 3 s after it and never put a face cut over it.
+Draw: `"result":"draw"`. Both giants step in, turn silver and wave white flags, both plates turn silver.

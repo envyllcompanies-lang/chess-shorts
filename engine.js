@@ -42,7 +42,7 @@ function sprites(){const G={k:'\u265A',q:'\u265B',r:'\u265C',b:'\u265D',n:'\u265
   SP[c+t]={s,d,l}}}
 // ---- camera: t, tx, ty, dist, yaw, pitch
 let C;function cam(t){let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1],k=ease((t-a[0])/(b[0]-a[0]));const v=a.map((x,j)=>mix(x,b[j],k));
- let[,tx,ty,d,yaw,p]=v,sh=0;yaw+=Math.sin(t*.55)*.008;p+=Math.sin(t*.41)*.004;if(SG<0)yaw+=Math.PI;for(const[h,s]of HIT)if(t>=h&&t<h+.5&&!M.some(m=>m[0]==h&&quiet(m)))sh+=.4*s*Math.exp(-(t-h)*9);if(window.SHK&&CS)sh+=.22*SHK();
+ let[,tx,ty,d,yaw,p]=v,sh=0;yaw+=Math.sin(t*.55)*.008;p+=Math.sin(t*.41)*.004;if(SG<0)yaw+=Math.PI;for(const[h,s]of HIT)if(t>=h&&t<h+.5&&!M.some(m=>m[0]==h&&quiet(m)))sh+=.4*s*Math.exp(-(t-h)*9);if(window.SHK&&CS)sh+=.22*SHK();if(SPEC?.duo&&window.finAt&&SPEC.result!='draw'){const d=t-finAt();if(d>=0&&d<.8)sh+=.75*Math.exp(-d*5.5)}
  const o=[tx+d*Math.sin(yaw)*Math.cos(p),ty-d*Math.cos(yaw)*Math.cos(p),d*Math.sin(p)];
  const f=[tx-o[0],ty-o[1],.35-o[2]],n=Math.hypot(...f);f.forEach((_,j)=>f[j]/=n);const rn=Math.hypot(f[1],f[0]),r=[f[1]/rn,-f[0]/rn,0],u=[r[1]*f[2],-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
  C={o,f,r,u,tx,ty,sx:Math.sin(t*91)*sh*26,sy:Math.cos(t*77)*sh*26}}
@@ -68,7 +68,7 @@ const DUST=(()=>{const r=rng(7);return[...Array(90)].map(()=>[r()*14-7,r()*14-7,
 function fit(s,w,max,wt=900){let z=max;do{g.font=`${wt} ${z}px Disp`;z-=2}while(g.measureText(s).width>w&&z>20)}
 function text(t){
  for(const[a,b,sm,big]of CALL)if(t>=a&&t<b){const k=out((t-a)/.22),q=clamp((b-t)/.15);g.save();g.globalAlpha=Math.min(k,q);g.textAlign='center';g.translate(W/2,SPEC.duo&&window.finAt?mix(470,1680,ease((t-finAt()+.55)/.3)):470);g.scale(mix(1.35,1,k),mix(1.35,1,k));
-  const gd=MATE&&!MATE.lose&&t>=MATE.t&&b>MATE.t+.1?'#ffff00':'#fff';g.font='800 34px Disp';const w=g.measureText(sm).width+56;g.fillStyle=gd;g.beginPath();g.roundRect(-w/2,-128,w,60,14);g.fill();g.fillStyle='#000';g.fillText(sm,0,-86);
+  const gd=MATE&&!MATE.lose&&t>=MATE.t&&b>MATE.t+.1||SPEC.duo&&SPEC.fall!=null&&SPEC.result!='draw'&&t>SPEC.fall+.5&&b>SPEC.fall?'#ffff00':'#fff';g.font='800 34px Disp';const w=g.measureText(sm).width+56;g.fillStyle=gd;g.beginPath();g.roundRect(-w/2,-128,w,60,14);g.fill();g.fillStyle='#000';g.fillText(sm,0,-86);
   fit(big,900,118);g.lineJoin='round';g.strokeStyle='#000000d0';g.lineWidth=26;g.strokeText(big,0,52);g.shadowColor=gd;g.shadowBlur=22;g.fillStyle=gd;g.fillText(big,0,52);g.shadowBlur=0;g.lineWidth=0;g.restore()}
  for(let i=0;i<CAP.length-1;i++){const a=CAP[i][0],e=CAP[i+1][0];if(t<a||t>=e||!CAP[i][1])continue;const ws=CAP[i][1].split(' '),per=Math.min(.22,(e-a)*.7/ws.length),cur=CAP[i][2]?CAP[i][2].filter(x=>t>=x).length-1:Math.min(ws.length-1,(t-a)/per|0),k=out((t-a)/.1);
   g.save();g.textAlign='left';fit(CAP[i][1],820,84);const tot=g.measureText(CAP[i][1]).width,sp=g.measureText(' ').width;g.translate(W/2-40,1500);g.scale(mix(.86,1,k),mix(.86,1,k));let x=-tot/2;
