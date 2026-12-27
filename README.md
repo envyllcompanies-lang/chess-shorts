@@ -93,3 +93,9 @@ White's share is white, Black's share is dark, the side at the bottom of the boa
 ## Creator lessons (coachvid.py)
 
 A creator's own lesson, spoken by the teacher rook: his whole recording at its own speed, our board, his examples move for move. `gsrc/NAME.lesson.py` holds the words, positions and times read from his video, `python3 coachvid.py NAME` builds the game file, and the Mac queue renders it. The teacher's art and all creator audio stay off GitHub. He is mint when happy, never red. They take turns with the full games in the creator spot of the cycle.
+
+## Posting order, how it is kept (clipping/browserpost/chess.py on the Mac)
+
+Pawn, Knight, Rook, creator, Bishop, Queen, King, creator. Each platform keeps its own place. A spot with nothing ready waits. An upload that ends unclear holds its spot until the page itself shows whether the video is up. Full games and teacher rook lessons take turns in the creator spot: games are `gotham_NN_name`, lessons are `gotham_NNb_name`. `var/chess/kit/order_test.py` runs it 60 times with random failures.
+
+Creator material that can't be public is backed up in `~/clipping/var/chess/kit/creator_kit.tgz`: unpack it into the working folder to build or change any creator video.
