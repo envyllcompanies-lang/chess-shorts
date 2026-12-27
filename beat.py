@@ -71,6 +71,7 @@ def make(end,hits,path,fx=None,sr=48000,voice=None):
         if k=='book':
             t=T(.3);put(a,np.convolve(rg.standard_normal(len(t)),np.ones(6)/6,'same')*np.sin(np.pi*t/.3)**2*(.6+.4*np.sin(2*np.pi*26*t)),.5)
         elif k=='best':put(a+.02,tone(880,.5,8),.2);put(a+.1,tone(1318,.6,7),.2)
+        elif k=='excellent':put(a+.02,tone(784,.5,8),.2);put(a+.09,tone(1046,.55,7),.2);put(a+.16,tone(1568,.6,7),.14)
         elif k=='great':
             for i,f in enumerate((587,740,880)):put(a+.03+i*.05,tone(f,.9,4.5),.22)
         elif k=='brilliant':

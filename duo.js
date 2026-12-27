@@ -28,7 +28,7 @@ let GS=null;{const q0=window.setup;window.setup=s=>{GS=null;if(!s.segs||s.type)r
   // the Pawn video's push in: in fast (0.4 s), hold on the move, straight back out. Every move that matters gets one, never two on top of each other
   K.length=0;const WD=[0,.1*SG,17.2,0,.8],t0=k?e.t0:0,Z=[],free=(a,b)=>!Z.some(z=>a<z.b&&b>z.a),FC=(s.face||[]);
   const add=(pr_,T,h,f,hard)=>{const a=T-.45,b=T+h+.4;if(h<.45||T<t0+.05||!free(a,b)||FC.some(q=>T>q[0]-.1&&T<q[1]))return;Z.push({a,b,T,h,f})};
-  const PRI={blunder:5,brilliant:6,great:4,mistake:3,inaccuracy:2,tricky:3,best:1},C_=[];
+  const PRI={blunder:5,brilliant:6,great:4,mistake:3,inaccuracy:2,tricky:3,best:1,excellent:1},C_=[];
   M.forEach((m,i)=>{const nx=M[i+1]?M[i+1][0]:t1,g=nx-m[0],p=m.mate?9:(PRI[m.rate]||0)+(m.vt&&'qrbn'.includes(m.vt)?1.5:0)+(m.check?1:0);if(p>=1&&(i>5||p>=3))C_.push([p,m,g])});
   C_.sort((a,b)=>b[0]-a[0]||b[2]-a[2]).forEach(([p,m,g])=>{const T=m[0],[x,y]=sq(m.mate?m.K:m.to),[u,w]=sq(m.to),q=(x>0?1:-1)*SG,big=m.lvl==2,h=Math.min(m.mate?1.75:big?1.25:p>=3?1.05:.85,t1-T-.1),d=m.mate?8.6:big?9:p>=3?10.4:11.8;
    add(p,T,h,L=>[[Math.max(L+.05,T-.08),mix(u,x,.4)*.92,mix(w,y,.4)*.92,d,q*.09,m.mate?.52:.58],[T+h,x*.8,y*.8,d*(m.mate?1.03:.95),q*(m.mate?.18:.13),m.mate?.46:.55]])});
@@ -51,4 +51,3 @@ let RT_=null;const rtime=t=>RT_==null?t:RT_;
  text=t=>{o0(t);const P2=SPEC&&SPEC.plates;if(!P2||window.NOPLATE||faceAt(t))return;g.save();g.setTransform(1,0,0,1,0,0);const Y=212,h=76,w=492;P2.forEach(([nm,elo,c],i)=>{const x=40+i*(w+16),ac=i?'#c4cdd0':AC;g.globalAlpha=1;g.shadowBlur=0;g.beginPath();g.roundRect(x,Y,w,h,16);g.fillStyle='#070b0dea';g.fill();g.lineWidth=4;g.strokeStyle=ac;g.stroke();
   g.beginPath();g.arc(x+36,Y+h/2,14,0,7);g.fillStyle=c=='w'?'#fff':'#0a0c0e';g.fill();g.lineWidth=4;g.strokeStyle='#fff';g.stroke();g.textBaseline='middle';g.textAlign='right';g.font='900 38px Disp';g.fillStyle=ac;g.fillText(elo,x+w-20,Y+h/2+2);let z=38;do g.font=`900 ${z--}px Disp`;while(g.measureText(nm).width>w-180);g.textAlign='left';g.fillStyle='#fff';g.fillText(nm,x+64,Y+h/2+2)});g.restore()}}
 
-{const q0=window.setup;window.setup=s=>{if(s.segs&&s.duo){for(const k of['inaccuracy','mistake','miss'])RT[k].pal=1;delete RT.tricky.pal;delete RT.book.pal}return q0(s)}}

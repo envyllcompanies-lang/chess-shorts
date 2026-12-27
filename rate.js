@@ -1,28 +1,31 @@
 // ---- move ratings. Each kind of move has its own look AND its own size, so the big ones stay big.
 // n.rate in a game file: book best great brilliant tricky inaccuracy mistake miss blunder  (mate is automatic)
-const RT={book:{s:'book',w:'BOOK',pal:3},best:{s:'star',w:'BEST'},great:{s:'!',w:'GREAT'},brilliant:{s:'!!',w:'BRILLIANT'},tricky:{s:'!?',w:'TRICKY',pal:4},inaccuracy:{s:'?!',w:'INACCURACY',pal:5},mistake:{s:'?',w:'MISTAKE',pal:5},miss:{s:'x',w:'MISS',pal:5},blunder:{s:'??',w:'BLUNDER',pal:1},mate:{s:'#',w:'CHECKMATE',pal:2}};
+const RT={book:{s:'book',w:'BOOK'},best:{s:'star',w:'BEST'},excellent:{s:'thumb',w:'EXCELLENT'},great:{s:'!',w:'GREAT'},brilliant:{s:'!!',w:'BRILLIANT'},tricky:{s:'!?',w:'TRICKY'},inaccuracy:{s:'?!',w:'INACCURACY'},mistake:{s:'?',w:'MISTAKE'},miss:{s:'x',w:'MISS'},blunder:{s:'??',w:'BLUNDER'},mate:{s:'#',w:'CHECKMATE',pal:2}};
+// chess.com's own colors
+const TONES={brilliant:'#26c2a3',great:'#749bbf',best:'#81b64c',excellent:'#81b64c',book:'#d5a47d',inaccuracy:'#f7c631',mistake:'#ffa459',miss:'#ff7769',blunder:'#fa412d',tricky:'#26c2a3'};
 const rated=t=>{if(CS)return null;return[...M].reverse().find(m=>m.rate&&t>=m[0]-(m.lvl==2?.85:m.rate=='tricky'?.35:.02))};
 // which color the "special color" is right now: 1 red, 2 gold, 3 parchment, 4 violet, 5 amber
 const palAt=t=>{if(MATE&&!MATE.lose&&t>MATE.t-.95)return 2;const m=rated(t),p=m&&RT[m.rate].pal;return p&&t<m[0]+m.hold+.2?p:1};
 const tinted=m=>m&&m.rate&&RT[m.rate].pal>2;
-function badgeR(t,mk){const m=[...M].reverse().find(m=>t>=m[0]+(m.lvl==2?PD+.12:.06));if(CS&&rewinding()||!m||!m.rate||t>m[0]+m.hold+.5)return;const R=RT[m.rate],o=posOf(m.p,t),b=pr(o[0],o[1],o[2]+HGT[ptype(m.p,t)]*.98);if(!b)return;const a=t-m[0]-(m.lvl==2?PD+.12:.06),k=out(a/.2),fa=k*clamp((m[0]+m.hold+.5-t)/.2),s=clamp(FL/b[2]*.25,34,74)*(1+.9*(1-k)),SC=CS&&CS.type=='scene',col=mk&&(SC?BAD(m)||isGold(m):tinted(m)||isRed(m)||isGold(m)||GS&&BAD(m)),ink=SC&&mk&&!col?'#000':'#fff';if(mk&&!col&&!SC)return;
+function badgeR(t,mk,TC_){const m=[...M].reverse().find(m=>t>=m[0]+(m.lvl==2?PD+.12:.06));if(CS&&rewinding()||!m||!m.rate||t>m[0]+m.hold+.5||!!tone(m)!=!!TC_)return;const R=RT[m.rate],o=posOf(m.p,t),b=pr(o[0],o[1],o[2]+HGT[ptype(m.p,t)]*.98);if(!b)return;const a=t-m[0]-(m.lvl==2?PD+.12:.06),k=out(a/.2),fa=k*clamp((m[0]+m.hold+.5-t)/.2),s=clamp(FL/b[2]*.25,34,74)*(1+.9*(1-k)),SC=CS&&CS.type=='scene',col=mk&&(SC?BAD(m)||isGold(m):tinted(m)||isRed(m)||isGold(m)||GS&&BAD(m)),ink=SC&&mk&&!col?'#000':'#fff';if(mk&&!col&&!SC)return;const tc=TC_&&tone(m);
  g.save();g.globalAlpha=fa;const x=clamp(b[0]+s*1.15,200,800),y=Math.max(b[1]-s*.2,600);g.translate(x,y);g.scale(1,1);
- const full=a<(m.rate=='mate'?2.3:1.5)&&m.rate!='book'&&m.rate!='best',ww=full?(()=>{g.font=`900 ${s*.72}px Disp`;return g.measureText(R.w).width+s*1.1})():0,fl=x+ww+s*1.2>890?-1:1,op=out((a-.12)/.2);
- if(full&&op>0){g.save();g.scale(op,1);g.fillStyle=mk?ink:'#080808e8';g.strokeStyle=mk?ink:'#fff';g.lineWidth=4;g.beginPath();g.roundRect(fl>0?0:-ww-s*.8,-s*.62,ww+s*.8,s*1.24,s*.3);g.fill();g.stroke();g.fillStyle=mk?ink:'#fff';g.textAlign='left';g.font=`900 ${s*.72}px Disp`;g.fillText(R.w,fl>0?s*1.2:-ww-s*.35,s*.26);g.restore()}
+ const full=a<(m.rate=='mate'?2.3:1.5),ww=full?(()=>{g.font=`900 ${s*.72}px Disp`;return g.measureText(R.w).width+s*1.1})():0,fl=x+ww+s*1.2>890?-1:1,op=out((a-.12)/.2);
+ if(full&&op>0){g.save();g.scale(op,1);g.fillStyle=mk?ink:'#080808e8';g.strokeStyle=mk?ink:tc||'#fff';g.lineWidth=tc?6:4;g.beginPath();g.roundRect(fl>0?0:-ww-s*.8,-s*.62,ww+s*.8,s*1.24,s*.3);g.fill();g.stroke();g.fillStyle=mk?ink:'#fff';g.textAlign='left';g.font=`900 ${s*.72}px Disp`;g.fillText(R.w,fl>0?s*1.2:-ww-s*.35,s*.26);g.restore()}
  if(!mk)bx_('rating',fl>0?-s:-ww-s*.8,-s,full?ww+s*1.8:s*2,s*2.2);
  // castle shield
  const sh=()=>{const e=s*1.0;g.beginPath();g.moveTo(-e,-e*.95);for(const[u,v]of[[-.6,-.95],[-.6,-.7],[-.25,-.7],[-.25,-.95],[.25,-.95],[.25,-.7],[.6,-.7],[.6,-.95],[1,-.95],[1,.2]])g.lineTo(u*e,v*e);g.quadraticCurveTo(e*.9,e*.95,0,e*1.25);g.quadraticCurveTo(-e*.9,e*.95,-e,e*.2);g.closePath()};
- sh();g.lineJoin='round';g.strokeStyle='#000';g.lineWidth=s*.3;g.stroke();g.fillStyle=mk?ink:SC&&!BAD(m)&&!isGold(m)?'#f2f2f2':tinted(m)||col||isRed(m)?'#b9b9b9':'#f2f2f2';sh();g.fill();
- if(!mk){const q=g.createLinearGradient(0,-s,0,s*1.2);q.addColorStop(0,'#ffffff66');q.addColorStop(.5,'#fff0');q.addColorStop(1,'#0004');g.fillStyle=q;sh();g.fill();g.fillStyle=g.strokeStyle='#000';g.lineCap='round';
+ sh();g.lineJoin='round';g.strokeStyle='#000';g.lineWidth=s*.3;g.stroke();g.fillStyle=tc?tc:mk?ink:SC&&!BAD(m)&&!isGold(m)?'#f2f2f2':tinted(m)||col||isRed(m)?'#b9b9b9':'#f2f2f2';sh();g.fill();
+ if(!mk){const q=g.createLinearGradient(0,-s,0,s*1.2);q.addColorStop(0,'#ffffff66');q.addColorStop(.5,'#fff0');q.addColorStop(1,'#0004');g.fillStyle=q;sh();g.fill();if(tc){sh();g.strokeStyle='#fff';g.lineWidth=s*.09;g.stroke()}g.fillStyle=g.strokeStyle=tc?'#fff':'#000';g.lineCap='round';
   if(R.s=='star'){g.beginPath();for(let i=0;i<10;i++){const A=i*.6283-1.5708,r=i%2?.27:.64;g.lineTo(Math.cos(A)*s*r,Math.sin(A)*s*r+s*.08)}g.fill()}
+  else if(R.s=='thumb'){g.save();g.translate(0,s*.06);g.beginPath();g.roundRect(-s*.62,-s*.1,s*.28,s*.62,s*.06);g.fill();g.beginPath();g.moveTo(-s*.26,-s*.08);g.lineTo(-s*.02,-s*.62);g.quadraticCurveTo(s*.24,-s*.64,s*.2,-s*.36);g.lineTo(s*.14,-s*.12);g.lineTo(s*.5,-s*.12);g.quadraticCurveTo(s*.68,-s*.08,s*.62,s*.12);g.lineTo(s*.52,s*.42);g.quadraticCurveTo(s*.46,s*.54,s*.32,s*.54);g.lineTo(-s*.26,s*.5);g.closePath();g.fill();g.restore()}
   else if(R.s=='book'){g.lineWidth=s*.13;g.beginPath();for(const d of[-1,1]){g.moveTo(0,-s*.3);g.quadraticCurveTo(d*s*.35,-s*.5,d*s*.66,-s*.34);g.lineTo(d*s*.66,s*.42);g.quadraticCurveTo(d*s*.35,s*.28,0,s*.5)}g.moveTo(0,-s*.3);g.lineTo(0,s*.5);g.stroke()}
   else if(R.s=='x'){g.lineWidth=s*.26;g.beginPath();g.moveTo(-s*.4,-s*.32);g.lineTo(s*.4,s*.48);g.moveTo(s*.4,-s*.32);g.lineTo(-s*.4,s*.48);g.stroke()}
   else{g.textAlign='center';g.font=`900 ${s*1.2}px Disp`;g.fillText(R.s,0,s*.5)}}
  g.restore()}
-function rateFx(t,layer){if(CS)return;for(const m of M){const R=m.rate,a=t-m[0];if(!R||a<-1||a>3)continue;const[x,y]=sq(m.to),b=pr(x,y,0);if(!b)continue;const S=FL/b[2],r=rng(m[0]*71|0);g.save();g.strokeStyle=g.fillStyle='#fff';g.lineCap=g.lineJoin='round';
+function rateFx(t,layer){if(CS&&(!FXO||FXO=='base'))return;for(const m of M){if(!fxo(m))continue;const R=m.rate,a=t-m[0];if(!R||a<-1||a>3)continue;const[x,y]=sq(m.to),b=pr(x,y,0);if(!b)continue;const S=FL/b[2],r=rng(m[0]*71|0);g.save();g.strokeStyle=g.fillStyle='#fff';g.lineCap=g.lineJoin='round';
  if(layer=='under'){
   if(R=='great'&&a>-.4&&a<1.2)circle(x,y,1.15*out((a+.4)/.3),t*1.6,a<0?1:clamp((1.2-a)/.6),.7);
-  if((R=='book'||R=='best')&&a>0&&a<1&&quad(x,y,.49,.02)){g.globalAlpha=.55*(1-a);g.fill()}
+  if(!tone(m)&&(R=='book'||R=='best')&&a>0&&a<1&&quad(x,y,.49,.02)){g.globalAlpha=.55*(1-a);g.fill()}
   if(R=='miss'&&a>0&&a<m.hold&&m.best){const[f,u]=[m.best.slice(0,2),m.best.slice(2)].map(sq),fd=out(a/.3)*clamp((m.hold-a)/.3);if(quad(u[0],u[1],.49,.02)){g.globalAlpha=fd*(.45+.3*Math.sin(t*7));g.fill()}g.setLineDash([18,18]);g.lineDashOffset=-t*90;const A=pr(...f,.05),B=pr(...u,.05);if(A&&B){g.globalAlpha=fd*.9;g.lineWidth=12;g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(mix(A[0],B[0],out(a/.5)),mix(A[1],B[1],out(a/.5)));g.stroke()}}
  }else{
   if(R=='book'&&a>0&&a<1.3)for(let i=0;i<9;i++){// pages lift off the square

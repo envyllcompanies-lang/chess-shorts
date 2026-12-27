@@ -42,7 +42,7 @@ function sprites(){const G={k:'\u265A',q:'\u265B',r:'\u265C',b:'\u265D',n:'\u265
   SP[c+t]={s,d,l}}}
 // ---- camera: t, tx, ty, dist, yaw, pitch
 let C;function cam(t){let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1],k=ease((t-a[0])/(b[0]-a[0]));const v=a.map((x,j)=>mix(x,b[j],k));
- let[,tx,ty,d,yaw,p]=v,sh=0;yaw+=Math.sin(t*.55)*.008;p+=Math.sin(t*.41)*.004;if(SG<0)yaw+=Math.PI;for(const[h,s]of HIT)if(t>=h&&t<h+.5)sh+=.4*s*Math.exp(-(t-h)*9);if(window.SHK&&CS)sh+=.22*SHK();
+ let[,tx,ty,d,yaw,p]=v,sh=0;yaw+=Math.sin(t*.55)*.008;p+=Math.sin(t*.41)*.004;if(SG<0)yaw+=Math.PI;for(const[h,s]of HIT)if(t>=h&&t<h+.5&&!M.some(m=>m[0]==h&&quiet(m)))sh+=.4*s*Math.exp(-(t-h)*9);if(window.SHK&&CS)sh+=.22*SHK();
  const o=[tx+d*Math.sin(yaw)*Math.cos(p),ty-d*Math.cos(yaw)*Math.cos(p),d*Math.sin(p)];
  const f=[tx-o[0],ty-o[1],.35-o[2]],n=Math.hypot(...f);f.forEach((_,j)=>f[j]/=n);const rn=Math.hypot(f[1],f[0]),r=[f[1]/rn,-f[0]/rn,0],u=[r[1]*f[2],-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
  C={o,f,r,u,tx,ty,sx:Math.sin(t*91)*sh*26,sy:Math.cos(t*77)*sh*26}}
@@ -80,7 +80,7 @@ function draw(t){cam(t);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(
  for(const[T,L,D]of CR){const a=t-T;if(a<0||a>D)continue;const k=out(a/.45),fade=clamp((D-a)/.6);for(const pass of[0,1])for(const c of L){const n=Math.max(2,c.p.length*k|0);g.beginPath();let on=0;for(let i=0;i<n;i++){const s=pr(...c.p[i],.01);if(!s){on=0;continue}on?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1]);on=1}
    g.globalAlpha=fade*(pass?1:.35);g.strokeStyle=pass?'#000':'#fff';g.lineWidth=(pass?7:20)/(1+c.d*.7);g.lineJoin='round';g.stroke();if(pass){g.strokeStyle='#fff';g.lineWidth=2.2/(1+c.d*.5);g.stroke()}}g.globalAlpha=1}
  // rings
- for(const[T,,s,lv]of HIT){const a=t-T;if(a<0||a>.7)continue;const[x,y]=sq(s),big=lv==2;g.beginPath();for(let i=0;i<=48;i++){const q=pr(x+Math.cos(i/48*6.283)*(.4+out(a/.7)*(big?2.6:.9)),y+Math.sin(i/48*6.283)*(.4+out(a/.7)*(big?2.6:.9)),.02);if(q)i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.strokeStyle='#fff';g.globalAlpha=1-a/.7;g.lineWidth=big?14:7;g.stroke();g.globalAlpha=1}
+ for(const[T,,s,lv]of HIT){const a=t-T;if(a<0||a>.7)continue;{const m=M.find(m=>m[0]==T);if(m&&(quiet(m)||tone(m)))continue}const[x,y]=sq(s),big=lv==2;g.beginPath();for(let i=0;i<=48;i++){const q=pr(x+Math.cos(i/48*6.283)*(.4+out(a/.7)*(big?2.6:.9)),y+Math.sin(i/48*6.283)*(.4+out(a/.7)*(big?2.6:.9)),.02);if(q)i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.strokeStyle='#fff';g.globalAlpha=1-a/.7;g.lineWidth=big?14:7;g.stroke();g.globalAlpha=1}
 
  under(t);rateFx(t,'under');
  // pieces
@@ -102,7 +102,7 @@ window.shot=t=>{draw(t);return cv.toDataURL('image/jpeg',.93).split(',')[1]};
 const TX=document.createElement('canvas');TX.width=W;TX.height=H;
 function mask(t){cam(t);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,W,H);
  const m=M.find(m=>m.v&&t>=m[0]-.28&&t<m[0]+2&&!M.some(n=>n.v&&n[0]>m[0]&&t>=n[0]-.28));if(!m)return;const T=m[0],a=t-T,v=m.v,[x,y]=sq(m.vs),b=pr(x,y,0);
- if(a>=0){const fade=clamp((1.7-a)/1.3);
+ const own=tone(m);if(a>=0&&!own){const fade=clamp((1.7-a)/1.3);
   g.save();if(quad(0,0,4.25)&&b){g.clip();const R=FL/b[2]*2.7*(.45+.55*out(a/.3));g.translate(b[0],b[1]);g.scale(1,.62);const q=g.createRadialGradient(0,0,0,0,0,R);q.addColorStop(0,`rgba(255,255,255,${.95*fade})`);q.addColorStop(.5,`rgba(255,255,255,${.6*fade})`);q.addColorStop(1,'#fff0');g.fillStyle=q;g.fillRect(-R,-R,2*R,2*R)}g.restore();
   g.globalAlpha=fade;if(quad(x,y,.503)){g.fillStyle='#fff';g.fill()}
   g.strokeStyle='#fff';g.lineJoin='round';for(const c of CR.find(c=>c[0]==T)?.[1]||[]){const n=Math.max(2,c.p.length*out(a/.45)|0);g.beginPath();let on=0;for(let i=0;i<n;i++){const s=pr(...c.p[i],.01);if(!s){on=0;continue}on?g.lineTo(s[0],s[1]):g.moveTo(s[0],s[1]);on=1}g.lineWidth=24/(1+c.d*.7);g.stroke()}
@@ -114,7 +114,7 @@ function mask(t){cam(t);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle=
   if(p===v)for(let i=4;i>=0;i--)sprite(S.l,q[0],q[1],q[2],h,{...o,dx:.014*i,a:ease((a+.28)/.2)})}
  if(a>=0&&a<1.7&&b){const img=SP[v.c+v.t].s,L=SH[T]??=shards(img,T*100|0),sc=FL/b[2],ph=HGT[v.t]*sc*.92,z=ph/img.height,pw=img.width*z;g.fillStyle=g.strokeStyle='#fff';
   for(const s of L){g.save();g.translate(b[0]-pw/2+s.m[0]*z+s.vx*a*sc*1.1,b[1]-ph+s.m[1]*z+(s.vy*a*1.5+2.5*a*a)*sc);g.rotate(s.w*a);g.scale(z,z);g.beginPath();s.T.forEach((q,i)=>i?g.lineTo(q[0]-s.m[0],q[1]-s.m[1]):g.moveTo(q[0]-s.m[0],q[1]-s.m[1]));g.closePath();g.lineWidth=7;g.fill();g.stroke();g.restore()}}
- if(m.flash&&a>=0&&a<.38){g.fillStyle=`rgba(255,255,255,${.95*(1-a/.38)})`;g.fillRect(0,0,W,H)}
+ if(m.flash&&!own&&a>=0&&a<.38){g.fillStyle=`rgba(255,255,255,${.95*(1-a/.38)})`;g.fillRect(0,0,W,H)}
 }
 function textLayer(t){const x=TX.getContext('2d');x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);const s=g0;s.setTransform(1,0,0,1,0,0);
  const keep=swap(x);TEXT(t);swap(keep);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-in';x.fillStyle='#000';x.fillRect(0,0,W,H);return TX}
