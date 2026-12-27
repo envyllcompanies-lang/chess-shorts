@@ -27,6 +27,6 @@ def build(n):
         elif p=='fork':r.update(a=q[1],b=q[2])
         else:r.update({'from':q[1],'to':q[2]},a=q[3],b=q[4])
         P.append(r)
-    N='gotham_'+n;o=dict(name=N,type='scene',char='coach',world='creator',side='w',segs=segs,lines=L,props=P,t=dict(stop=stop,end=1e6,rewind=1,right=0,wrong=[0,0]),eval=[list(x) for x in c['bar']],flashes=[],audio=f'voices/{N}.wav',music=dict(track='creator',sections=[[a,min(b,stop),k] for a,b,k in c['mus']]),cov=c['COV'],memes=c.get('memes',[]),sig=c.get('sig',[]),mute=[],T=[],fen=segs[0]['fen'],moves=segs[0]['moves'])
+    N='gotham_'+n;o=dict(name=N,type='scene',char='coach',world='coach',side='w',segs=segs,lines=L,props=P,t=dict(stop=stop,end=1e6,rewind=1,right=0,wrong=[0,0]),eval=[list(x) for x in c['bar']],flashes=[],audio=f'voices/{N}.wav',music=dict(track='creator',sections=[[a,min(b,stop),k] for a,b,k in c['mus']]),cov=c['COV'],memes=c.get('memes',[]),sig=c.get('sig',[]),mute=[],T=[],fen=segs[0]['fen'],moves=segs[0]['moves'])
     evalbar.put(o,N);json.dump(o,open(f'games/{N}.json','w'),indent=1);open(f'gsrc/{N}.txt','w').write(c['CAPTION']);print(N,stop,[(l[0],l[1][:30]) for l in L],o['eval'])
 if __name__=='__main__':build(sys.argv[1])
