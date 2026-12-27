@@ -7,6 +7,7 @@ from playwright.sync_api import sync_playwright
 C=dict(king=('DEAD IN|*4 MOVES?*','RED','rage',5,'f7'),knight=('FREE|*QUEEN?*','RED','rage',1,'d1'),bishop=("DON'T TAKE|*THIS PAWN*",'RED','rage',0,'c4'),london=('LEARN *ONE*|OPENING','MINT','calm',0,'f4'),
  opera=('HE GAVE UP|*HIS QUEEN*','GOLD','rage',1,'b8'),queen=('MATE IN|*4 MOVES*','GOLD','calm',0,'h8'),rook=('2 ROOKS|*CHECKMATE*','GOLD','rage',None,'d8'),pawn=('YOU MISSED|*CHECKMATE*','RED','rage',0,'e8'))
 SEG=dict(knight=0,queen=1)
+bold=lambda q:re.sub(r'[*]([^*]+)[*]',r'<b>\1</b>',q)
 def lut(k):
     o=[]
     for q in re.findall(r"[rgb]='([^']+)'",open(k+'.txt').read()):
@@ -34,7 +35,7 @@ def draw(names):
         br=p.chromium.launch(**make_CH());g=br.new_page(viewport=dict(width=1080,height=1920))
         for n in names:
             d,t,k,m,b,hi=spec(n);col=dict(RED='#ff2f3f',GOLD='#ffc23d',MINT='#6ff0e6')[k];dk=dict(RED='#2a0008',GOLD='#2a1700',MINT='#02181c')[k];md=dict(RED='#7d0012',GOLD='#8a5200',MINT='#0b5a63')[k]
-            T=''.join(f"<div class=l>{re.sub(r'[*]([^*]+)[*]',r'<b>\1</b>',q)}</div>" for q in t.split('|'));fs=min(230,int(1000/(max(len(q.replace('*','')) for q in t.split('|'))*.69)))
+            T=''.join(f"<div class=l>{bold(q)}</div>" for q in t.split('|'));fs=min(230,int(1000/(max(len(q.replace('*','')) for q in t.split('|'))*.69)))
             G=dict(p='\u265F',n='\u265E',b='\u265D',r='\u265C',q='\u265B',k='\u265A');sq=''
             for i in range(64):
                 r,f=divmod(i,8);s=chess.square(f,7-r) if d.get('side','w')=='w' else chess.square(7-f,r);q=b.piece_at(s);h=chess.square_name(s) in hi
