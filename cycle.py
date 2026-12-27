@@ -10,9 +10,11 @@ def build(have,start):
         miss=0;o.append(dict(at=t.isoformat(),kind=k,file=have[k].pop(0)));t+=dt.timedelta(minutes=EVERY)
     return o
 if __name__=='__main__':
-    V=sys.argv[1] if len(sys.argv)>1 else '.';G=sys.argv[2] if len(sys.argv)>2 else 'gotham';done=set(open('posted.txt').read().split('\n')) if os.path.exists('posted.txt') else set();have={k:[] for k in ORDER}
+    V=sys.argv[1] if len(sys.argv)>1 else '.';G=sys.argv[2] if len(sys.argv)>2 else 'gotham';done=set(open('posted.txt').read().split('\n')) if os.path.exists('posted.txt') else set();done|=set(open('hold.txt').read().split()) if os.path.exists('hold.txt') else set();have={k:[] for k in ORDER}
     for f in sorted(glob.glob(V+'/**/lesson_*.mp4',recursive=True)):
-        n=os.path.basename(f)[7:-4];c=json.load(open(f'games/teach_{n}.json')).get('char','pawn')
+        n=os.path.basename(f)[7:-4];
+        if not os.path.exists(f'games/teach_{n}.json'):continue
+        c=json.load(open(f'games/teach_{n}.json')).get('char','pawn')
         if os.path.basename(f) not in done:have[c].append(f)
     have['GOTHAM']=[f for f in sorted(glob.glob(G+'/*.mp4')) if os.path.basename(f) not in done]
     q=build(have,dt.datetime.now(dt.timezone.utc).replace(second=0,microsecond=0));

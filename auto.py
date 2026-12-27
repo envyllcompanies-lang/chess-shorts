@@ -63,7 +63,7 @@ def script(n,c,F,H):
         elif s['chk']:cs.append(say('CHECK.'))
         if j+1<len(S):
             q=S[j+1];last=L[-1]
-            t='He only has one move.' if q['only'] else 'He takes it.' if q['cap'] and q['to']==s['to'] else f"He grabs the {NM[q['cap']]}." if q['cap'] else ('The king runs.' if q['was'] else 'His king steps aside.') if q['p']==6 else 'He tries to block.' if q['was'] else f"He moves his {NM[q['p']]}."
+            t=f"His pawn becomes a {NM[q['promo']]}." if q['promo'] else 'He only has one move.' if q['only'] else 'He takes it.' if q['cap'] and q['to']==s['to'] else f"He grabs the {NM[q['cap']]}." if q['cap'] else ('The king runs.' if q['was'] else 'His king steps aside.') if q['p']==6 else 'He tries to block.' if q['was'] else f"He moves his {NM[q['p']]}."
             i=say(t);P[j+1]=[i,1]
     why=next((WHY[t] for t in WHY if t in F['themes'] and not(t=='sacrifice' and not F['sac'])),MATE_WHY if F['mate'] else WIN_WHY)
     w0=say(b['why'] if b['why'][-1] in '.?!' else b['why']+'.');w1=say(why)
