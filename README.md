@@ -74,6 +74,7 @@ Automatic: `python3 auto.py plan 96 puzzles.csv`, `python3 voice_api.py queen`, 
 - .github/workflows/render.yml renders and checks each one, then puts it in the "videos" release.
 - cycle.py sets the posting order: Pawn, Knight, Bishop, Gotham, Rook, Queen, King, Gotham, one every 15 minutes.
 - cover.py makes the first frame of every video its cover.
+- captions.py writes the post caption: the lesson, gambit or game name. Gotham: Name (Elo) vs Name (Elo), or names and a hook when a rating isn't real.
 - Posting is not connected yet.
 
 ## Outside pieces used as tools
