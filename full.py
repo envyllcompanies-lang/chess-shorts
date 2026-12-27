@@ -4,6 +4,19 @@ gsrc/PLAN.full.json: src, name, side, span [a,b] of his video, cuts [[a,b]..] (o
 import sys,os,json,re,subprocess,numpy as np,cv2,pickle
 sys.path.insert(0,'/home/claude/refs/python-chess');import chess,readboard as rb,gotham,beat
 CAP=178.0
+_l0=rb.link
+def _ep(a,b,n=1):
+    z=_l0(a,b,n)
+    if z:return z
+    for tn,r,q in(('w',4,5),('b',3,2)):
+        for f in range(8):
+            B=chess.Board(f'{a} {tn} KQkq - 0 1');B.ep_square=chess.square(f,q)
+            if B.piece_at(chess.square(f,r))!=chess.Piece(1,tn=='b'):continue
+            for m in list(B.generate_legal_ep()):
+                y=B.copy();s=y.san(m);y.push(m)
+                if y.board_fen()==b:return tn,[s]
+    return None
+rb.link=_ep
 def positions(v,a,b,flip_from,fps=30):
     c=f'gsrc/{os.path.basename(v)[:-4]}_{a:.1f}_{b:.1f}.pos.json'
     if os.path.exists(c):return json.load(open(c))
@@ -26,7 +39,9 @@ def clean(O):
     i=1
     while i<len(O)-1:
         a,b,c=O[i-1][1],O[i][1],O[i+1][1]
-        if (a==c or rb.link(a,c,1)) and pieces(b)==pieces(a)-1 and not rb.link(a,b,1):
+        x,y=(rb.link(a,b,1),rb.link(a,c,1)) if O[i+1][0]-O[i][0]<.22 else(0,0)
+        if x and y and x[0]==y[0] and x[1][0][0]==y[1][0][0] and x[1][0][0] in'QRBK':del O[i];continue # caught mid slide on the way to its square
+        if (a==c and O[i+1][0]-O[i][0]<.35 or (a==c or rb.link(a,c,1)) and pieces(b)==pieces(a)-1) and not rb.link(a,b,1):
             del O[i]
             if O[i][1]==O[i-1][1]:del O[i]
         else:i+=1
@@ -48,6 +63,30 @@ def link(a,b,turn):
                 if len(Q)>1400:
                     k=chess.Board(f'{b} w - - 0 1').piece_map();Q=sorted(Q,key=lambda q:sum(q[0].piece_map().get(s)!=k.get(s) for s in chess.SQUARES))[:260]
     return None
+def bridge(v,O,ff):
+    """he holds the arrow key and the moves fly by: where two resting positions do not connect, read every single frame between them and find the moves"""
+    T=None;R=[O[0]];seen={O[0][1]}
+    for (t0,a),(t1,b) in zip(O,O[1:]):
+        if t1-t0<1.6 and b not in seen and not link(a,b,None):
+            if T is None:T,G=pickle.load(open('gsrc/pieces.pkl','rb'))
+            Q=[];p=a
+            for t,f in rb.frames(v,max(0,t0-.02),t1+.05,30):
+                s=rb.fen(rb.read(f,G,T),ff is not None and t>=ff)
+                if s!=p and s.count('k')==1 and s.count('K')==1:Q.append((round(t,2),s));p=s
+            # longest legal chain from a to b through those frames
+            N=[(t0,a)]+Q+[(t1,b)];best={0:[]};
+            for i in range(len(N)):
+                if i not in best:continue
+                for j in range(i+1,min(len(N),i+9)):
+                    z=link(N[i][1],N[j][1],None)
+                    if not z or len(z[1])>2:continue
+                    o=best[i]+[j]
+                    if j not in best or len(o)>len(best[j]):best[j]=o
+            if len(N)-1 in best:
+                ch=[N[k] for k in best[len(N)-1][:-1]];print('bridged',t0,t1,len(ch));R+=[(t,s) for t,s in ch]
+            else:print('NOT BRIDGED',t0,t1)
+        R.append((t1,b));seen.add(b)
+    return [list(x) for x in R]
 def build(name):
     p=json.load(open(f'gsrc/{name}.full.json'));v=f"gsrc/{p['src']}.mp4";a,b=p['span'];n='gotham_'+p['name'];cuts=sorted(p.get('cuts',[]))
     keep=[];x=a
@@ -60,21 +99,31 @@ def build(name):
             if t<=d:return round(o+t-c,2)
             o+=d-c
         return round(tot,2)+(t-b if edge=='tail' else 0) if edge else None
-    O=clean([q for q in positions(v,p.get('read_from',a),b,p.get('flip_from')) if q[1].count('k')==1 and q[1].count('K')==1 and max(q[1].count('P'),q[1].count('p'))<9]);seq=[]
+    O=clean([q for q in positions(v,p.get('read_from',a),b,p.get('flip_from')) if q[1].count('k')==1 and q[1].count('K')==1 and max(q[1].count('P'),q[1].count('p'))<9]);O=bridge(v,O,p.get('flip_from'));seq=[]
     # every position he shows, on our clock; what changed inside a cut is there when we come back
+    # moves he played while a cut was running are still shown, quickly, right before the cut: the game stays whole
+    grp={}
     for t,f in O:
-        u=m(t,1)
+        if m(t) is None and a<=t:grp.setdefault(m(t,1),[]).append(t)
+    wh={}
+    for u,g in grp.items():
+        for i,t in enumerate(g):wh[t]=u-(len(g)-1-i)*.17
+    for t,f in O:
+        u=round(wh.get(t,m(t,1)),2)
+        if seq:u=max(u,round(seq[-1][0]+(.05 if t in wh else 0),2))
         if seq and u-seq[-1][0]<.02:seq[-1]=[u,f]
         elif not seq or f!=seq[-1][1]:seq.append([u,f])
-    segs=[];turn=None;cur=None
+    segs=[];turn=None;cur=None;last=None
     def new(t,f,tn):return dict(t0=t,fen0=f,turn=tn,moves=[],T=[])
     i=0;flip=lambda c:'b' if c=='w' else 'w';lk={}
     def l1(x,y,tn):
         k=(x,y,tn)
         if k not in lk:lk[k]=rb.link(x,y,1) if tn is None else next((z for z in [rb.link(x,y,1)] if z and z[0]==tn),None)
         return lk[k]
+    hist=[]
     while i<len(seq):
         t,f=seq[i]
+        if last and (not hist or hist[-1]!=last):hist.append(last)
         if cur is None:cur=new(0,f,None);segs.append(cur);last=f;i+=1;continue
         if f==last:i+=1;continue
         L=None;j=i
@@ -85,6 +134,7 @@ def build(name):
         if not L:
             for q in range(i,min(i+3,len(seq))):
                 if seq[q][0]-t>.5:break
+                if seq[q][1] in hist[-8:]:break # he took moves back: a jump, not new moves
                 z=link(last,seq[q][1],turn)
                 if z and not(len(z[1])==3 and z[1][0][-2:]==z[1][2][-2:]):L=z;j=q;break
         t,f=seq[j]
@@ -97,6 +147,10 @@ def build(name):
             j=i # where the board comes to rest
             while j+1<len(seq) and seq[j+1][0]-seq[j][0]<.12:j+=1
             f=seq[j][1];turn=None;cur=new(t,f,None);segs.append(cur);last=f;i=j+1
+    k=1
+    while k<len(segs)-1: # half a take back is not a position
+        if not segs[k]['moves'] and segs[k+1]['t0']-segs[k]['t0']<.4:segs[k+1]['t0']=segs[k]['t0'];del segs[k]
+        else:k+=1
     for s,t in p.get('extra',[]):cur['moves'].append(s);cur['T'].append(m(t,'tail'))
     N=p.get('notes',[]);used=0;S=[]
     for q in segs:
@@ -118,7 +172,7 @@ def build(name):
             g=(q['T'][i+1] if i+1<len(ms) else S[k+1]['t0'] if k+1<len(S) else stop)-t;nt=q['notes'].setdefault(str(i+1),{})
             if 'rate' not in nt and r and r!='mate':
                 if r in('blunder','brilliant') and g<.9:r=dict(blunder='mistake',brilliant='great')[r]
-                if g>=(.8 if r=='best' else .3) and not(r=='best' and i<8 and k==0):nt['rate']=r
+                if g>=(1.0 if r in('best','excellent') else .3) and not(r=='best' and i<8 and k==0):nt['rate']=r
             if nt.get('rate') in('blunder','brilliant') and g>=.9:nt['big']=1
             if not nt:del q['notes'][str(i+1)]
         print('ratings',' '.join(f"{ms[int(i)-1]}:{n['rate']}" for i,n in q['notes'].items() if n.get('rate')))
@@ -150,7 +204,7 @@ def build(name):
     # where the board rests, his face
     F=p.get('face')
     if not F:
-        ch=sorted({t for q in S for t in q['T']}|{q['t0'] for q in S}|{stop}|{x for q in A for x in(q['a'],q['b'])});F=[];le=-9;edges=[sum(d-c for c,d in keep[:i]) for i in range(len(keep)+1)]
+        ch=sorted({t for q in S for t in q['T']}|{q['t0'] for q in S}|{stop}|{x for q in A for x in(q['a'],q['b'])});F=[];le=-3.8;edges=[sum(d-c for c,d in keep[:i]) for i in range(len(keep)+1)]
         for x,y in zip(ch,ch[1:]):
             if any(q['a']<(x+y)/2<q['b'] for q in A):continue # never over something he is drawing
             s=max(x+(.35 if any(abs(q['b']-x)<.01 for q in A) else 1.1),le+8.0)
