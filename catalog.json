@@ -82,5 +82,41 @@
   "kind": "knight",
   "base": "How to Spot a Fork",
   "caption": "How to Spot a Fork"
+ },
+ {
+  "name": "bishop3",
+  "kind": "bishop",
+  "base": "How to Start Every Game",
+  "caption": "How to Start Every Game"
+ },
+ {
+  "name": "queen3",
+  "kind": "queen",
+  "base": "Queen and Bishop Checkmate",
+  "caption": "Queen and Bishop Checkmate"
+ },
+ {
+  "name": "king3",
+  "kind": "king",
+  "base": "Three Ways Out of Check",
+  "caption": "Three Ways Out of Check"
+ },
+ {
+  "name": "pawn3",
+  "kind": "pawn",
+  "base": "En Passant",
+  "caption": "En Passant"
+ },
+ {
+  "name": "knight3",
+  "kind": "knight",
+  "base": "The Pin",
+  "caption": "The Pin"
+ },
+ {
+  "name": "rook3",
+  "kind": "rook",
+  "base": "Rook on the Seventh",
+  "caption": "Rook on the Seventh"
  }
 ]
