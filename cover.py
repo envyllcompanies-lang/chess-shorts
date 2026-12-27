@@ -32,6 +32,9 @@ def spec(n):
         O+=[I[x] for x in F['themes'] if x in I and not(x=='promotion' and not any(q['promo']==5 for q in F['S']))]*2
         import zlib;t=O[zlib.crc32(('b'+n).encode())%len(O)]
     return d,t,k,m,b,hi.split()
+# Profile grids cut a cover to 3:4, so only y 240 to 1680 is seen, with a play icon in the top right corner. Everything that matters stays inside, with air around it
+TOP=286
+FIT="""()=>{const L=[...document.querySelectorAll('.l')];let y=0;L.forEach((e,i)=>{e.style.display='table';e.style.margin='0 auto';e.style.whiteSpace='nowrap';e.style.fontSize='100px';const w=e.getBoundingClientRect().width+17;e.style.fontSize=Math.min(i?212:158,100*(i?930:690)/w)+'px'});return document.querySelector('.t').getBoundingClientRect().bottom}"""
 def draw(names):
     with sync_playwright() as p:
         br=p.chromium.launch(**make_CH());g=br.new_page(viewport=dict(width=1080,height=1920))
@@ -45,13 +48,13 @@ def draw(names):
             g.set_content(f"""<!doctype html><meta charset=utf8><style>@font-face{{font-family:D;src:url(data:font/ttf;base64,{F64['disp.ttf']});font-weight:100 900}}@font-face{{font-family:P;src:url(data:font/ttf;base64,{F64['pieces.ttf']})}}
 *{{box-sizing:border-box;margin:0}}body{{width:1080px;height:1920px;overflow:hidden;background:#000;position:relative;font-family:D}}
 .r{{position:absolute;inset:-700px;background:repeating-conic-gradient(from 4deg at 50% 49%,{md} 0 7deg,{dk} 7deg 15deg)}}.v{{position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,{col}88 0,{col}22 34%,#0000 55%),linear-gradient(#000c 0,#0000 26%,#0000 62%,#000d 92%)}}
-.t{{position:absolute;top:205px;width:1080px;text-align:center;z-index:5}}.l{{font-weight:900;font-size:{fs}px;line-height:.98;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:{fs*.17:.0f}px #050505;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #000)}}.l b{{color:{col}}}
-.k{{position:absolute;left:0;top:0;width:1080px;height:1318px;overflow:hidden;z-index:2}}.c{{position:absolute;left:50%;top:{205+fs*1.98:.0f}px;height:{(1262-205-fs*1.98)/H[d.get('char','pawn')]:.0f}px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 42px {col})}}
-.w{{position:absolute;left:0;top:1190px;width:1080px;height:560px;perspective:1300px;z-index:3}}.g{{position:absolute;left:90px;top:-150px;width:900px;height:900px;transform:scale(.84) rotateX(50deg);display:grid;grid-template-columns:repeat(8,1fr);border:12px solid #35d6d6;box-shadow:0 0 60px #35d6d6aa,0 26px 0 #127f86;transform-style:preserve-3d}}
+.t{{position:absolute;top:{TOP}px;width:1080px;text-align:center;z-index:5}}.l{{font-weight:900;font-size:{fs}px;line-height:.98;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:.17em #050505;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #000)}}.l b{{color:{col}}}
+.k{{position:absolute;left:0;top:0;width:1080px;height:1268px;overflow:hidden;z-index:2}}.c{{position:absolute;left:50%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 42px {col})}}
+.w{{position:absolute;left:0;top:1118px;width:1080px;height:560px;perspective:1300px;z-index:3}}.g{{position:absolute;left:90px;top:-150px;width:900px;height:900px;transform:scale(.77) rotateX(54deg);display:grid;grid-template-columns:repeat(8,1fr);border:12px solid #35d6d6;box-shadow:0 0 60px #35d6d6aa,0 26px 0 #127f86;transform-style:preserve-3d}}
 i{{transform-style:preserve-3d;position:relative;font-style:normal;height:109.5px}}.a{{background:#b9bec4}}.z{{background:#14171b}}.h{{background:{col};box-shadow:0 0 50px {col},inset 0 0 0 7px #fff;z-index:2}}
 u{{position:absolute;left:-30px;bottom:14px;width:calc(100% + 60px);text-align:center;text-decoration:none;font:150px/150px P;transform-origin:50% 100%;transform:rotateX(-46deg);paint-order:stroke fill}}.pw{{color:#fff;-webkit-text-stroke:9px #101418;filter:drop-shadow(0 0 3px #5ff)}}.pb{{color:#0c0e11;-webkit-text-stroke:9px #e9fbff;filter:drop-shadow(0 0 3px #5ff)}}.x{{filter:drop-shadow(0 0 16px {col}) drop-shadow(0 0 34px {col})}}</style>
 <div class=r></div><div class=v></div><div class=t>{T}</div><div class=k><img class=c src="{art(d.get('char','pawn'),m,k)}"></div><div class=w><div class=g>{sq}</div></div>""")
-            g.evaluate('document.fonts.ready');g.wait_for_timeout(350);g.screenshot(path=f'out/cover_{n}.jpg',type='jpeg',quality=95)
+            g.evaluate('document.fonts.ready');g.wait_for_timeout(200);y=g.evaluate(FIT)-6;g.evaluate(f"document.querySelector('.c').style.cssText='top:{y:.0f}px;height:{(1212-y)/H[d.get('char','pawn')]:.0f}px'");g.wait_for_timeout(200);g.screenshot(path=f'out/cover_{n}.jpg',type='jpeg',quality=95)
         br.close()
 def still(n,s):
     """creator videos: our own best frame, darkened, with the hook on top"""
@@ -61,10 +64,10 @@ def still(n,s):
         b,g,i=make.page(p,s);g.evaluate('window.NOPLATE=1');im=g.evaluate(f"frame({q['t']})");b.close()
         b=p.chromium.launch(**make_CH());g=b.new_page(viewport=dict(width=1080,height=1920));T=''.join('<div class=l>'+re.sub(r'[*]([^*]+)[*]',r'<b>\1</b>',w)+'</div>' for w in q['text'].split('|'));fs=min(250,int(1000/(max(len(w.replace('*','')) for w in q['text'].split('|'))*.69)))
         g.set_content(f'''<!doctype html><meta charset=utf8><style>@font-face{{font-family:D;src:url(data:font/ttf;base64,{F64['disp.ttf']});font-weight:100 900}}*{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:D;background:#000}}
-img{{position:absolute;inset:0;width:1080px;height:1920px;transform:scale(1.12);transform-origin:62% 48%;filter:contrast(1.12) saturate(1.25)}}.v{{position:absolute;inset:0;background:linear-gradient(#000e 0,#000a 26%,#0000 46%,#0000 70%,#000d)}}.t{{position:absolute;top:210px;width:1080px;text-align:center}}
-.l{{font-weight:900;font-size:{fs}px;line-height:.98;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:{fs*.16:.0f}px #050505;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #000)}}.l b{{color:#6ff0e6}}.s{{display:inline-block;margin-top:26px;background:#fff;color:#070707;font-weight:900;font-size:50px;padding:10px 30px;border-radius:14px}}</style>
+img{{position:absolute;inset:0;width:1080px;height:1920px;transform:scale(1.02);transform-origin:50% 48%;filter:contrast(1.12) saturate(1.25)}}.v{{position:absolute;inset:0;background:linear-gradient(#000e 0,#000a 26%,#0000 46%,#0000 70%,#000d)}}.t{{position:absolute;top:{TOP}px;width:1080px;text-align:center}}
+.l{{font-weight:900;font-size:{fs}px;line-height:.98;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:.16em #050505;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #000)}}.l b{{color:#6ff0e6}}.s{{display:inline-block;margin-top:26px;background:#fff;color:#070707;font-weight:900;font-size:44px;padding:10px 26px;border-radius:14px}}</style>
 <img src="data:image/jpeg;base64,{im}"><div class=v></div><div class=t>{T}<div class=s>{q['small']}</div></div>''')
-        g.evaluate('document.fonts.ready');g.wait_for_timeout(300);g.screenshot(path=f'out/cover_{n}.jpg',type='jpeg',quality=95);b.close()
+        g.evaluate('document.fonts.ready');g.wait_for_timeout(200);g.evaluate(FIT);g.wait_for_timeout(150);g.screenshot(path=f'out/cover_{n}.jpg',type='jpeg',quality=95);b.close()
 def finish(n):
     src=f'out/teach_{n}.mp4' if os.path.exists(f'out/teach_{n}.mp4') else f'out/{n}.mp4'
     if not os.path.exists(f'out/cover_{n}.jpg'):draw([n])

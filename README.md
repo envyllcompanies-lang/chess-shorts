@@ -106,3 +106,7 @@ ENVYCHESS is cut into the front edge of the board (`engrave` in fx.js), in every
 
 Win: the winner lands the last blow, the loser's giant and name plate blow into pieces, the winner steps to the middle and turns gold with a big gold name plate. `side` is the winner's color, `fall` is the second it happens (leave it out for checkmate). Leave at least 3 s after it and never put a face cut over it.
 Draw: `"result":"draw"`. Both giants turn silver, two torn etched white banners rise behind them, and both name plates drop to their chests in silver. No handshake.
+
+## Covers
+
+Profile grids cut a cover to 3:4: only y 240 to 1680 of the 1920 is seen, with a play icon in the top right corner. `cover.py` keeps the title, the character and the board inside that and sizes each title line to fit beside the icon. `stamp_now.json` restamps finished videos without a full render.

@@ -1,0 +1,22 @@
+name: stamp covers
+# puts a freshly drawn cover on videos that are already finished, no full render. Edit stamp_now.json (a list of names) to start it
+on:
+  workflow_dispatch: {}
+  push: {paths: [stamp_now.json]}
+permissions: {contents: write}
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: bash gh/setup.sh
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p out
+          for n in $(jq -r '.[]' stamp_now.json); do
+            gh release download videos -p "lesson_$n.mp4" -O "out/$n.mp4" --clobber
+            python3 cover.py "$n" && python3 cover.py finish "$n" && python3 gate.py "lesson_$n.mp4" && gh release upload videos "lesson_$n.mp4" --clobber
+          done
