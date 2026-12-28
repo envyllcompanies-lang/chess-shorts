@@ -118,5 +118,41 @@
   "kind": "rook",
   "base": "Rook on the Seventh",
   "caption": "Rook on the Seventh"
+ },
+ {
+  "name": "bishop4",
+  "kind": "bishop",
+  "base": "Good Bishop, Bad Bishop",
+  "caption": "Good Bishop, Bad Bishop"
+ },
+ {
+  "name": "queen4",
+  "kind": "queen",
+  "base": "The Overloaded Piece",
+  "caption": "The Overloaded Piece"
+ },
+ {
+  "name": "king4",
+  "kind": "king",
+  "base": "Castling: All the Rules",
+  "caption": "Castling: All the Rules"
+ },
+ {
+  "name": "pawn4",
+  "kind": "pawn",
+  "base": "The Pawn Breakthrough",
+  "caption": "The Pawn Breakthrough"
+ },
+ {
+  "name": "knight4",
+  "kind": "knight",
+  "base": "The Skewer",
+  "caption": "The Skewer"
+ },
+ {
+  "name": "rook4",
+  "kind": "rook",
+  "base": "Rooks Behind Passed Pawns",
+  "caption": "Rooks Behind Passed Pawns"
  }
 ]
