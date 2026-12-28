@@ -8,6 +8,7 @@ FIX=dict(knight={23:(26.36,26.93),24:(27.68,28.62)},king={0:(0,1.28),1:(1.62,3.4
 FIX.update(knight2={26:(38.68,40.87),27:(41.27,42.45)},rook2={0:(.05,2.01),1:(2.53,4.64),31:(54.41,58.08),32:(58.88,59.38),33:(59.94,60.32),34:(60.85,61.22),35:(61.72,62.1)},
  bishop2={1:(5.79,6.35),2:(7.28,7.89),3:(8.31,9.01)},queen2={1:(3.81,6.08),2:(6.36,7.39),7:(16.23,16.93),8:(17.19,17.98),31:[(7,56.92,58.24),(5,58.6,59.83)],32:(60.49,61.06)},king2={0:(.01,2.25),1:(2.66,5.0)})
 FIX.update(king3={0:(.01,.41),1:(1.02,2.5),24:(34.97,37.01),25:(37.52,37.74),26:(38.34,39.48)},pawn3={11:(14.89,16.4),12:(16.78,17.47)},queen3={28:(58.79,61.76),29:[(4,62.8,63.62),(3,64.24,65.02)]})
+FIX.update(queen4={12:(26.06,26.65),13:(27.36,28.77)},king4={0:(.05,2.36),3:(5.81,7.35),5:(11.61,13.93),6:(14.21,14.84),10:(20.01,21.26),16:(28.68,30.55),18:(32.27,33.73),26:(45.35,46.95),29:(49.98,51.14),36:(61.08,62.24)},knight4={29:(38.4,38.96),30:(39.36,41.33)},rook4={20:(40.24,42.63),21:(43.5,44.15),22:(44.55,45.13)})
 def sents(t):return re.findall(r'[^.?!]+[.?!]+',t.replace(' ... ',' '))
 def take(n):
     x,sr=align.load(f'voices/raw/teach_{n}.wav');W,_=align.align(x,sr,takes.T[n]);S=[s.strip() for s in sents(takes.T[n])];o=[];k=0
@@ -54,7 +55,7 @@ def build(n):
     import evalbar;evalbar.put(d,'teach_'+n);json.dump(d,open(f'games/teach_{n}.json','w'),indent=1);print(n,stop,'s,',len(o),'lines, moves at',[s['T'] for s in segs]);return d
 ST='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
 fen=lambda s,f=ST:sf.play(s,f).fen()
-if sys.argv[1:]!=["list"]:from lessons import LS;L=dict(LS);import new_lessons;L.update(new_lessons.LS);import new_lessons3;L.update(new_lessons3.LS)
+if sys.argv[1:]!=["list"]:from lessons import LS;L=dict(LS);import new_lessons;L.update(new_lessons.LS);import new_lessons3;L.update(new_lessons3.LS);import new_lessons4;L.update(new_lessons4.LS)
 def pawn():
     """The blunder episode keeps its own shape: trust, blunder, rage, loss, rewind, right move."""
     S,x=take('pawn');V=np.zeros(SR*120);o=[];st={'t':.05};r=lambda v:round(float(v),2)

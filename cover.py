@@ -20,6 +20,8 @@ def art(ch,mood,k):
 C.update(bishop3=('DO THIS|*FIRST*','MINT','calm',7,'c4 f7 g1'),queen3=('NEVER GO|*ALONE*','GOLD','calm',None,'h7'),king3=('LOOK|*AGAIN*','RED','rage',1,'b6 a4'),
  pawn3=('IS THIS|*CHEATING?*','RED','rage',1,'d6 d5'),knight3=("HE CAN'T|*MOVE*",'MINT','calm',1,'c6 e8'),rook3=('SEVENTH|*ROW*','MINT','calm',3,'d7 c7'))
 SEG.update(queen3=1)
+C.update(bishop4=('GOOD|*OR BAD?*','MINT','calm',0,'e2 d4'),queen4=('2 JOBS|*FIRED*','GOLD','calm',None,'e8 d5'),king4=("I CAN'T|*DO THIS*",'RED','rage',0,'f1 a6'),pawn4=('LET ME|*THROUGH!*','RED','rage',0,'b5'),knight4=('BEHIND|*HIM*','MINT','calm',1,'d5 d8'),rook4=('GET|*BEHIND IT*','MINT','calm',1,'a1 a4'))
+SEG.update(king4=4,rook4=1)
 def spec(n):
     d=json.load(open(f'games/teach_{n}.json' if os.path.exists(f'games/teach_{n}.json') else f'games/{n}.json'))
     if 'cov' in d:C[n]=tuple(d['cov'][:5]);SEG[n]=d['cov'][5]

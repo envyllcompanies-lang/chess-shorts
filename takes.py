@@ -10,3 +10,4 @@ T['opera']="He gave away his queen. And won. ... Paris, 1858. Paul Morphy, playi
 
 import new_scripts;T.update(new_scripts.T)
 import new_scripts3;T.update(new_scripts3.T)
+import new_scripts4;T.update(new_scripts4.T)
