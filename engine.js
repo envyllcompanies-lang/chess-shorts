@@ -41,13 +41,11 @@ function sprites(){const G={k:'\u265A',q:'\u265B',r:'\u265C',b:'\u265D',n:'\u265
   const O=document.createElement('canvas'),pd=30;O.width=s.width+2*pd;O.height=s.height+2*pd;const w=O.getContext('2d');for(let i=0;i<24;i++){const A=i/24*6.2832;w.drawImage(s,pd+Math.cos(A)*15,pd+Math.sin(A)*15)}w.globalCompositeOperation='source-in';w.fillStyle='#2ce4de';w.fillRect(0,0,O.width,O.height);s.o=O;s.pd=pd;
   SP[c+t]={s,d,l}}}
 // ---- camera: t, tx, ty, dist, yaw, pitch
-// the apps lay their buttons over x>925 below y 900 and the caption over y>1595: the board and its lettering stay clear (owner 2026-12-27)
-const SAFE={k:1.11,x:-55};
 let C;function cam(t){let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1],k=ease((t-a[0])/(b[0]-a[0]));const v=a.map((x,j)=>mix(x,b[j],k));
- let[,tx,ty,d,yaw,p]=v,sh=0;d*=1+(SAFE.k-1)*clamp((d-12)/5,0,1);yaw+=Math.sin(t*.55)*.008;p+=Math.sin(t*.41)*.004;if(SG<0)yaw+=Math.PI;for(const[h,s]of HIT)if(t>=h&&t<h+.5&&!M.some(m=>m[0]==h&&quiet(m)))sh+=.4*s*Math.exp(-(t-h)*9);if(window.SHK&&CS)sh+=.22*SHK();if(SPEC?.duo&&window.finAt&&SPEC.result!='draw'){const d=t-finAt();if(d>=0&&d<.8)sh+=.75*Math.exp(-d*5.5)}
+ let[,tx,ty,d,yaw,p]=v,sh=0;yaw+=Math.sin(t*.55)*.008;p+=Math.sin(t*.41)*.004;if(SG<0)yaw+=Math.PI;for(const[h,s]of HIT)if(t>=h&&t<h+.5&&!M.some(m=>m[0]==h&&quiet(m)))sh+=.4*s*Math.exp(-(t-h)*9);if(window.SHK&&CS)sh+=.22*SHK();if(SPEC?.duo&&window.finAt&&SPEC.result!='draw'){const d=t-finAt();if(d>=0&&d<.8)sh+=.75*Math.exp(-d*5.5)}
  const o=[tx+d*Math.sin(yaw)*Math.cos(p),ty-d*Math.cos(yaw)*Math.cos(p),d*Math.sin(p)];
  const f=[tx-o[0],ty-o[1],.35-o[2]],n=Math.hypot(...f);f.forEach((_,j)=>f[j]/=n);const rn=Math.hypot(f[1],f[0]),r=[f[1]/rn,-f[0]/rn,0],u=[r[1]*f[2],-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
- C={o,f,r,u,tx,ty,sx:SAFE.x+Math.sin(t*91)*sh*26,sy:Math.cos(t*77)*sh*26}}
+ C={o,f,r,u,tx,ty,sx:Math.sin(t*91)*sh*26,sy:Math.cos(t*77)*sh*26}}
 let BACK=null,CY=.49,TEXT=t=>text(t);const FL=1500,cs=(x,y,z)=>{const q=[x-C.o[0],y-C.o[1],z-C.o[2]],D=v=>q[0]*v[0]+q[1]*v[1]+q[2]*v[2];return[D(C.r),D(C.u),D(C.f)]};
 const pj=c=>[W/2+C.sx+c[0]/c[2]*FL,H*CY+C.sy-c[1]/c[2]*FL,c[2]];
 const pr=(x,y,z=0)=>{const c=cs(x,y,z);return c[2]<.25?null:pj(c)};
