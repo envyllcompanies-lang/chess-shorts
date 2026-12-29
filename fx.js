@@ -100,7 +100,7 @@ function winbar(T){const Q=CS||SPEC,E=Q.eval;if(!E||!E.length||T<E[0][0])return;
  if(E[i][3]){g.font='900 30px Disp';bx_('bar number',x-4,y+h+10,g.measureText(E[i][3]).width,30);g.strokeStyle='#000';g.lineWidth=7;g.lineJoin='round';g.strokeText(E[i][3],x-4,y+h+38);g.fillText(E[i][3],x-4,y+h+38)}
  if(E[i][2]){g.font='900 34px Disp';bx_('bar label',x-4,y-44,g.measureText(E[i][2]).width,32);g.fillText(E[i][2],x-4,y-16)}g.restore()}
 // ---- light on the key move: the rest of the board goes dim and a pool of light rides along with the piece (owner's Pinterest board, 2026-12-28)
-function lightMove(t){let m=null,k=0;for(const q of M){if(!(q.lit||!CS&&q.lvl==2)||RW)continue;const T=q[0],h=Math.min(1.5,Math.max(.7,(q.hold||1)*.9)),v=ease((t-T+.62)/.34)*(1-ease((t-T-h)/.45));if(v>k){k=v;m=q}}if(!m||k<.01)return;
+function lightMove(t){let m=null,k=0;for(const q of M){if(!(q.lit||!CS&&(q.lvl==2||q.mate||/brilliant|great|blunder/.test(q.rate||'')))||RW)continue;const T=q[0],h=Math.min(1.5,Math.max(.7,(q.hold||1)*.9)),v=ease((t-T+.62)/.34)*(1-ease((t-T-h)/.45));if(v>k){k=v;m=q}}if(!m||k<.01)return;
  const p=m.p,q=p?posOf(p,Math.min(t,m[0]+.02)):null,to=sq(m.to),x=q?q[0]:to[0],y=q?q[1]:to[1],c=pr(x,y,.02),e=pr(x+.5,y,.02),n=pr(x,y+.5,.02);if(!c||!e||!n)return;
  const rx=Math.abs(e[0]-c[0])*3.1+34,ry=Math.max(rx*.44,Math.abs(n[1]-c[1])*3.4+20),D=.60*k*(t>m[0]&&t<m[0]+.55?.72:1);
  g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;const z=ry/rx,R=3400;{const X=4.62,F=-4.62*SG,B=4.62*SG;if(!poly([[-X,B,.02],[X,B,.02],[X,F,.02],[X,F,-.62],[-X,F,-.62],[-X,F,.02]])){g.restore();return}g.clip()}
