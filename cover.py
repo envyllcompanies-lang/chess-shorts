@@ -22,6 +22,13 @@ C.update(bishop3=('DO THIS|*FIRST*','MINT','calm',7,'c4 f7 g1'),queen3=('NEVER G
 SEG.update(queen3=1)
 C.update(bishop4=('GOOD|*OR BAD?*','MINT','calm',0,'e2 d4'),queen4=('2 JOBS|*FIRED*','GOLD','calm',None,'e8 d5'),king4=("I CAN'T|*DO THIS*",'RED','rage',0,'f1 a6'),pawn4=('LET ME|*THROUGH!*','RED','rage',0,'b5'),knight4=('BEHIND|*HIM*','MINT','calm',1,'d5 d8'),rook4=('GET|*BEHIND IT*','MINT','calm',1,'a1 a4'))
 SEG.update(king4=4,rook4=1)
+# one against everyone: the hero small and bright, the other five as dark giants behind him (owner's Pinterest board, 2026-12-28). Only where the lesson is about being outnumbered
+VS={'pawn4'}
+ALL=['bishop','knight','rook','queen','king','pawn']
+def army(me,k,y):
+    P=[c for c in ALL if c!=me][:5];o=''
+    for c,x,h,z in zip(P,(12,88,27,73,50),(560,560,640,660,720),(1,1,2,2,3)):o+=f"<img class=y style='left:{x}%;top:{1130-h+(0 if z<3 else 0)}px;height:{h}px;z-index:{z}' src='{art(c,'rage',k)}'>"
+    return o
 def spec(n):
     d=json.load(open(f'games/teach_{n}.json' if os.path.exists(f'games/teach_{n}.json') else f'games/{n}.json'))
     if 'cov' in d:C[n]=tuple(d['cov'][:5]);SEG[n]=d['cov'][5]
@@ -54,12 +61,12 @@ def draw(names):
 *{{box-sizing:border-box;margin:0}}body{{width:1080px;height:1920px;overflow:hidden;background:#000;position:relative;font-family:D}}
 .r{{position:absolute;inset:-700px;background:repeating-conic-gradient(from 4deg at 50% 49%,{md} 0 7deg,{dk} 7deg 15deg)}}.v{{position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,{col}88 0,{col}22 34%,#0000 55%),linear-gradient(#000c 0,#0000 26%,#0000 62%,#000d 92%)}}
 .t{{position:absolute;top:{TOP}px;width:1080px;text-align:center;z-index:5}}.l{{font-weight:900;font-size:{fs}px;line-height:.98;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:.17em #050505;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #000)}}.l b{{color:{col}}}
-.k{{position:absolute;left:0;top:0;width:1080px;height:1268px;overflow:hidden;z-index:2}}.c{{position:absolute;left:50%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 42px {col})}}
+.q{{position:absolute;inset:0;z-index:1;filter:brightness(.36) saturate(1.3)}}.y{{position:absolute;transform:translateX(-50%)}}.b{{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 330px 420px at 50% 52%,#dffffa66 0,#7ff5ea33 45%,#0000 75%)}}.k{{position:absolute;left:0;top:0;width:1080px;height:1268px;overflow:hidden;z-index:2}}.c{{position:absolute;left:50%;transform:translateX(-50%);z-index:4;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 42px {col})}}
 .w{{position:absolute;left:0;top:1118px;width:1080px;height:560px;perspective:1300px;z-index:3}}.g{{position:absolute;left:90px;top:-150px;width:900px;height:900px;transform:scale(.77) rotateX(54deg);display:grid;grid-template-columns:repeat(8,1fr);border:12px solid #35d6d6;box-shadow:0 0 60px #35d6d6aa,0 26px 0 #127f86;transform-style:preserve-3d}}
 i{{transform-style:preserve-3d;position:relative;font-style:normal;height:109.5px}}.a{{background:#b9bec4}}.z{{background:#14171b}}.h{{background:{col};box-shadow:0 0 50px {col},inset 0 0 0 7px #fff;z-index:2}}
 u{{position:absolute;left:-30px;bottom:14px;width:calc(100% + 60px);text-align:center;text-decoration:none;font:150px/150px P;transform-origin:50% 100%;transform:rotateX(-46deg);paint-order:stroke fill}}.pw{{color:#fff;-webkit-text-stroke:9px #101418;filter:drop-shadow(0 0 3px #5ff)}}.pb{{color:#0c0e11;-webkit-text-stroke:9px #e9fbff;filter:drop-shadow(0 0 3px #5ff)}}.x{{filter:drop-shadow(0 0 16px {col}) drop-shadow(0 0 34px {col})}}</style>
-<div class=r></div><div class=v></div><div class=t>{T}</div><div class=k><img class=c src="{art(d.get('char','pawn'),m,k)}"></div><div class=w><div class=g>{sq}</div></div>""")
-            g.evaluate('document.fonts.ready');g.wait_for_timeout(200);y=g.evaluate(FIT)-6;g.evaluate(f"document.querySelector('.c').style.cssText='top:{y:.0f}px;height:{(1212-y)/H[d.get('char','pawn')]:.0f}px'");g.wait_for_timeout(200);g.screenshot(path=f'out/cover_{n}.jpg',type='jpeg',quality=95)
+<div class=r style="{'filter:brightness(.42)' if n in VS else ''}"></div><div class=v></div>{'<div class=q>'+army(d.get('char','pawn'),k,0)+'</div><div class=b></div>' if n in VS else ''}<div class=t>{T}</div><div class=k><img class=c src="{art(d.get('char','pawn'),m,'MINT' if n in VS else k)}"></div><div class=w><div class=g>{sq}</div></div>""")
+            g.evaluate('document.fonts.ready');g.wait_for_timeout(200);y=g.evaluate(FIT)-6;(g.evaluate("document.querySelector('.c').style.cssText='top:812px;height:470px'") if n in VS else g.evaluate(f"document.querySelector('.c').style.cssText='top:{y:.0f}px;height:{(1212-y)/H[d.get('char','pawn')]:.0f}px'"));g.wait_for_timeout(200);g.screenshot(path=f'out/cover_{n}.jpg',type='jpeg',quality=95)
         br.close()
 def still(n,s):
     """creator videos: our own best frame, darkened, with the hook on top"""
