@@ -192,7 +192,45 @@ def mix(nm,kind,L):
     else:x=D+B*.85+M*1.7
     x=x+flt(x,260,'high')*(.9 if nm!='creator' else .5);x=np.tanh(x*.8);x=x[:int(L*SR)].copy();f=min(len(x),int(.012*SR));x[-f:]*=np.linspace(1,0,f);r=np.sqrt((x**2).mean())+1e-9
     return x/r*{'calm':.8,'soft':.8,'build':.7,'drop':1.1,'bright':1.05}[kind]
+# ---- the edit track (owner 2026-12-30): slow, hard, cowbell and a distorted low end that keeps falling away and slamming back. All original.
+EDIT=False
+@once
+def boom8(m,d):t=T(d);f=hz(m);return np.tanh(3.4*np.sin(2*np.pi*(f*t+2.6*(1-np.exp(-t*26))))*np.exp(-t*2.1)+.35*np.sin(2*np.pi*2*f*t)*np.exp(-t*4))*adsr(t,.002,.05)*.95
+@once
+def bellc(m,d=.34):t=T(d);f=hz(m);x=np.sign(np.sin(2*np.pi*f*t))+.8*np.sign(np.sin(2*np.pi*f*1.504*t));return flt(np.tanh(1.4*x),[420,5200],'band')*(np.exp(-t*13)+.18*np.exp(-t*4))*np.clip((d-t)*40,0,1)*.42
+def editsec(k,L):
+    q=60/102/4;N=int(L*SR)+SR;D=np.zeros(N);M=np.zeros(N)
+    def put(o,s,a,v=1):
+        i=int(s*q*SR);n=min(len(a),N-i)
+        if n>0 and s*q<L:o[i:i+n]+=a[:n]*v
+    R=(33,33,29,31);MEL=((0,69),(3,72),(6,71),(8,69),(11,64),(14,67)),((0,69),(3,72),(6,76),(8,74),(10,72),(12,71),(14,68)),((0,65),(3,69),(6,72),(8,71),(11,69),(14,64)),((0,67),(3,71),(6,74),(8,72),(11,71),(13,68),(15,71))
+    for b in range(int(L/(16*q))+1):
+        o=b*16
+        for s,m in MEL[b%4]:put(M,o+s,bellc(m),(.55 if k=='drop' else .34));put(M,o+s,bellc(m-12),.22 if k=='drop' else .1)
+        if k!='drop':
+            put(M,o,pad(R[b%4]+24,q*16),.35)
+            for s in range(0,16,2):put(D,o+s,hat(),.18)
+            continue
+        gone=b%4==3 # the floor drops out for half a bar, then everything lands again
+        for s in((0,3,6,10,13) if b%2==0 else (0,3,6,8,11,14)):
+            if not(gone and s>=6):put(D,o+s,kick(1.05,.30),1.)
+        for s,u in(((0,0),(6,0),(10,3)) if b%2==0 else ((0,0),(6,0),(8,-2),(11,3),(14,5))):
+            if not(gone and s>=6):put(D,o+s,boom8(R[b%4]+u,round(q*4.2,4)),.95)
+        for s in(4,12):put(D,o+s,clap(),.8);put(D,o+s,snare(),.35)
+        for s in range(16):put(D,o+s,hat(),(.5 if s%2==0 else .26));
+        for s in(3,7,11,15):put(D,o+s,grit(),.5)
+        if b%4==3:[put(D,o+s,snare(),.25+.1*(s-12)) for s in(12,13,14,15)]
+    x=np.tanh(1.15*(D+M*.9));n=int(L*SR);x=x[:n]
+    if k=='thin':
+        t=np.arange(n)/SR;x=x*(1-.45*t/max(L,.1));z=min(n,int(1.1*SR));r=rs('r').standard_normal(z);u=np.linspace(0,1,z);x[-z:]+=flt(r,[900,9000],'band')*u**2*.5
+    f=min(480,n//4);x[:f//4]*=np.linspace(0,1,f//4);x[-f:]*=np.linspace(1,0,f);return x
 def score(nm,secs,N):
+    global EDIT;EDIT=nm=='edit'
+    if EDIT:
+        x=np.zeros(N)
+        for a,z,k in secs:
+            i=int(a*SR);y=editsec(k,z-a)[:max(0,N-i)];x[i:i+len(y)]+=y
+        return x
     x=np.zeros(N)
     for a,z,k in secs:
         i=int(a*SR);y=mix(nm,k,z-a)[:max(0,N-i)];x[i:i+len(y)]+=y
