@@ -40,5 +40,173 @@
   "character": "wolf warrior",
   "white": "maksimovic_white.png",
   "black": "maksimovic_black.png"
+ },
+ "caruana": {
+  "name": "Fabiano Caruana",
+  "character": "lion centurion",
+  "white": "caruana_white.png",
+  "black": "caruana_black.png"
+ },
+ "xiao": {
+  "name": "Tong Xiao",
+  "character": "clay dragon general",
+  "white": "xiao_white.png",
+  "black": "xiao_black.png"
+ },
+ "dubov": {
+  "name": "Daniil Dubov",
+  "character": "owl knight",
+  "white": "dubov_white.png",
+  "black": "dubov_black.png"
+ },
+ "niemann": {
+  "name": "Hans Niemann",
+  "character": "skull outlaw",
+  "white": "niemann_white.png",
+  "black": "niemann_black.png"
+ },
+ "jobava": {
+  "name": "Baadur Jobava",
+  "character": "bear warlord",
+  "white": "jobava_white.png",
+  "black": "jobava_black.png"
+ },
+ "erdogmus": {
+  "name": "Yagiz Kaan Erdogmus",
+  "character": "desert falcon",
+  "white": "erdogmus_white.png",
+  "black": "erdogmus_black.png"
+ },
+ "sarana": {
+  "name": "Alexey Sarana",
+  "character": "bat duke",
+  "white": "sarana_white.png",
+  "black": "sarana_black.png"
+ },
+ "karthikeyan": {
+  "name": "Karthikeyan Murali",
+  "character": "tiger monk",
+  "white": "karthikeyan_white.png",
+  "black": "karthikeyan_black.png"
+ },
+ "ansat": {
+  "name": "Aldiyar Ansat",
+  "character": "cobra prince",
+  "white": "ansat_white.png",
+  "black": "ansat_black.png"
+ },
+ "stockfish": {
+  "name": "Stockfish",
+  "character": "deep sea diver",
+  "white": "diver_white.png",
+  "black": "diver_black.png"
+ },
+ "leela": {
+  "name": "Leela",
+  "character": "silk moth oracle",
+  "white": "leela_white.png",
+  "black": "leela_black.png"
+ },
+ "chatgpt": {
+  "name": "ChatGPT",
+  "character": "clockwork jester",
+  "white": "chatgpt_white.png",
+  "black": "chatgpt_black.png"
+ },
+ "deepseek": {
+  "name": "DeepSeek",
+  "character": "anglerfish hunter",
+  "white": "deepseek_white.png",
+  "black": "deepseek_black.png"
+ },
+ "grok": {
+  "name": "Grok",
+  "character": "chained gargoyle",
+  "white": "grok_white.png",
+  "black": "grok_black.png"
+ },
+ "claude": {
+  "name": "Claude",
+  "character": "lighthouse keeper golem",
+  "white": "claude_white.png",
+  "black": "claude_black.png"
+ },
+ "alphazero": {
+  "name": "AlphaZero",
+  "character": "eclipse titan",
+  "white": "alphazero_white.png",
+  "black": "alphazero_black.png"
+ },
+ "komodo": {
+  "name": "Komodo",
+  "character": "monitor lizard gladiator",
+  "white": "komodo_white.png",
+  "black": "komodo_black.png"
+ },
+ "mittens": {
+  "name": "Mittens",
+  "character": "cat reaper",
+  "white": "mittens_white.png",
+  "black": "mittens_black.png"
+ },
+ "torch": {
+  "name": "Torch",
+  "character": "burning lantern knight",
+  "white": "torch_white.png",
+  "black": "torch_black.png"
+ },
+ "nakamura": {
+  "name": "Hikaru Nakamura",
+  "character": "mantis blademaster",
+  "white": "nakamura_white.png",
+  "black": "nakamura_black.png"
+ },
+ "gukesh": {
+  "name": "Gukesh Dommaraju",
+  "character": "rhino paladin",
+  "white": "gukesh_white.png",
+  "black": "gukesh_black.png"
+ },
+ "praggnanandhaa": {
+  "name": "Praggnanandhaa Rameshbabu",
+  "character": "porcupine spearmaster",
+  "white": "praggnanandhaa_white.png",
+  "black": "praggnanandhaa_black.png"
+ },
+ "firouzja": {
+  "name": "Alireza Firouzja",
+  "character": "wild stallion lancer",
+  "white": "firouzja_white.png",
+  "black": "firouzja_black.png"
+ },
+ "kasparov": {
+  "name": "Garry Kasparov",
+  "character": "volcanic boar warlord",
+  "white": "kasparov_white.png",
+  "black": "kasparov_black.png"
+ },
+ "topalov": {
+  "name": "Veselin Topalov",
+  "character": "vulture executioner",
+  "white": "topalov_white.png",
+  "black": "topalov_black.png"
+ },
+ "fischer": {
+  "name": "Bobby Fischer",
+  "character": "wolverine berserker",
+  "white": "fischer_white.png",
+  "black": "fischer_black.png"
+ },
+ "tal": {
+  "name": "Mikhail Tal",
+  "character": "plague doctor magician",
+  "white": "tal_white.png",
+  "black": "tal_black.png"
+ },
+ "ding": {
+  "name": "Ding Liren",
+  "character": "tortoise guardian",
+  "white": "ding_white.png",
+  "black": "ding_black.png"
  }
 }

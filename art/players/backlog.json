@@ -1,0 +1,86 @@
+[
+ {
+  "left": "martin",
+  "left_name": "Martin",
+  "right": "gemini",
+  "right_name": "Gemini / Bard",
+  "prompt": "New image, exact same style, layout, pure black background and wide empty gap in the middle. LEFT: a colossal clumsy scarecrow, stitched burlap sack face, crooked straw hat, straw bursting out of a patched farm coat, holding a bent pitchfork upside down. RIGHT: a colossal twin masked bard, face hidden behind a split mask half smiling and half weeping, long star patterned cloak, holding a broken lute. Black and white engraving only, no text."
+ },
+ {
+  "left": "so",
+  "left_name": "Wesley So",
+  "right": "abdusattorov",
+  "right_name": "Nodirbek Abdusattorov",
+  "prompt": "New image, exact same style, layout, pure black background and wide empty gap in the middle. LEFT: a colossal beetle knight, stag beetle helmet with huge pincers, glossy shell plate armor, holding a heavy mace. RIGHT: a colossal mountain ram champion, great curled horns, thick fur and iron armor, holding a stone hammer. Black and white engraving only, no text."
+ },
+ {
+  "left": "erigaisi",
+  "left_name": "Arjun Erigaisi",
+  "right": "keymer",
+  "right_name": "Vincent Keymer",
+  "prompt": "New image, exact same style, layout, pure black background and wide empty gap in the middle. LEFT: a colossal crocodile raider, armored crocodile head with an open jaw, studded leather, holding a serrated cutlass. RIGHT: a colossal gearwork hound, mechanical wolfhound head with glowing eyes, brass pipes and pistons for muscles, holding a giant key like a sword. Black and white engraving only, no text."
+ },
+ {
+  "left": "giri",
+  "left_name": "Anish Giri",
+  "right": "aronian",
+  "right_name": "Levon Aronian",
+  "prompt": "New image, exact same style, layout, pure black background and wide empty gap in the middle. LEFT: a colossal fortress crab, armored crab warrior with one enormous claw and castle towers growing from the shell, holding a stone gate as a shield. RIGHT: a colossal peacock swordsman, elegant peacock head, fan of eye feathers behind the back, long coat, holding a thin rapier. Black and white engraving only, no text."
+ },
+ {
+  "left": "kramnik",
+  "left_name": "Vladimir Kramnik",
+  "right": "rapport",
+  "right_name": "Richard Rapport",
+  "prompt": "New image, exact same style, layout, pure black background and wide empty gap in the middle. LEFT: a colossal glacier mammoth warrior, woolly mammoth head with long tusks, ice growing on heavy furs, holding an ice club. RIGHT: a colossal masked raccoon trickster thief, striped raccoon head, hooded cloak full of pockets, throwing playing cards and daggers. Black and white engraving only, no text."
+ },
+ {
+  "left": "anand",
+  "left_name": "Viswanathan Anand",
+  "right": "vachier_lagrave",
+  "right_name": "Maxime Vachier-Lagrave",
+  "prompt": "New image, exact same style, layout, pure black background and wide empty gap in the middle. LEFT: a colossal scorpion grandmaster, segmented scorpion armor, huge curved stinger tail over the shoulder, two pincer gauntlets. RIGHT: a colossal hammerhead shark pirate captain, long coat, holding an anchor chain. Black and white engraving only, no text."
+ },
+ {
+  "left": "morphy",
+  "left_name": "Paul Morphy",
+  "right": "capablanca",
+  "right_name": "Jose Raul Capablanca",
+  "prompt": "New image, exact same style, layout, pure black background and wide empty gap in the middle. LEFT: a colossal phantom gentleman fox, ghostly fox head, tall collar and opera cape, holding a cane sword. RIGHT: a colossal swan duelist, elegant long necked swan head, white feather cape, holding a slim saber. Black and white engraving only, no text."
+ },
+ {
+  "left": "polgar",
+  "left_name": "Judit Polgar",
+  "right": "hou_yifan",
+  "right_name": "Hou Yifan",
+  "prompt": "New image, exact same style, layout, pure black background and wide empty gap in the middle. LEFT: a colossal lynx huntress, tufted ears, leather hunting armor, drawing a huge bow. RIGHT: a colossal jellyfish empress, glowing jellyfish crown, long flowing tentacle robes, holding a glass orb. Black and white engraving only, no text."
+ },
+ {
+  "left": "hambleton",
+  "left_name": "Aman Hambleton",
+  "right": "rosen",
+  "right_name": "Eric Rosen",
+  "prompt": "New image, exact same style, layout, pure black background and wide empty gap in the middle. LEFT: a colossal moose woodsman, wide antlers, plaid coat over armor, holding a giant axe. RIGHT: a colossal rose thorn knight, helmet shaped like a closed rose, vines wrapped around the armor, holding a thorned sword. Black and white engraving only, no text."
+ },
+ {
+  "left": "wittyalien",
+  "left_name": "Witty Alien",
+  "right": "sindarov",
+  "right_name": "Javokhir Sindarov",
+  "prompt": "New image, exact same style, layout, pure black background and wide empty gap in the middle. LEFT: a colossal three eyed alien warlord, smooth long skull, living bone armor, holding a strange energy blade. RIGHT: a colossal hornet assassin, hornet head with large eyes, thin wings, striped armor, holding two stinger daggers. Black and white engraving only, no text."
+ },
+ {
+  "left": "spare1",
+  "left_name": "spare",
+  "right": "spare2",
+  "right_name": "spare",
+  "prompt": "New image, exact same style, layout, pure black background and wide empty gap in the middle. LEFT: a colossal octopus pirate, octopus head, long coat, a weapon in every tentacle. RIGHT: a colossal bull gladiator, great horns with a nose ring, bronze armor, holding a chained flail. Black and white engraving only, no text."
+ },
+ {
+  "left": "spare3",
+  "left_name": "spare",
+  "right": "spare4",
+  "right_name": "spare",
+  "prompt": "New image, exact same style, layout, pure black background and wide empty gap in the middle. LEFT: a colossal hyena raider, grinning hyena head, spiked collar, holding a jagged cleaver. RIGHT: a colossal stone gate guardian, a castle gate for a face, mossy brick body, holding a battering ram. Black and white engraving only, no text."
+ }
+]
