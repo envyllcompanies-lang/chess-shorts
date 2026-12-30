@@ -57,7 +57,12 @@ def ab(q):
 notes={};
 for i,nt in G.get('notes',{}).items():notes[i]=nt
 fc=[ab(q) for q in G['faces']]
-E=dict(caps=caps,faces=fc,stamps=[ab(q) for q in G['stamps']],jail=[[round(t_(a)+(d or 0),3),*r] for a,d,*r in G['jail']],fx=[ab(q) for q in G.get('fx',[])],shots=[ab(q) for q in G.get('shots',[])],bar=[[0,*ev[0]]]+[[a,*e] for a,e in zip(A,ev[1:])],plates=G['plates'],sig=G.get('sig','ENVYCHESS'),outro=[ab(q) for q in G.get('outro',[])])
+E=dict(caps=caps,faces=fc,stamps=[ab(q) for q in G['stamps']],jail=[[round(t_(a)+(d or 0),3),*r] for a,d,*r in G['jail']],fx=[ab(q) for q in G.get('fx',[])],shots=[ab(q) for q in G.get('shots',[])],bar=[[0,*ev[0]]]+[[a,*e] for a,e in zip(A,ev[1:])],plates=G['plates'],sig=G.get('sig','ENVYCHESS'),cover=G.get('front'),outro=[ab(q) for q in G.get('outro',[])])
+if G.get('art'):
+    import base64,cv2 as _c
+    E['art']={}
+    for a,f in G['art'].items():
+        z=_c.imread(f'art/players/{f}.png',-1);z=(z[...,:3]*(z[...,3:]/255.)).astype('uint8') if z.shape[2]==4 else z;h=1300/z.shape[0];z=_c.resize(z,None,fx=h,fy=h,interpolation=_c.INTER_AREA);E['art'][a]='data:image/jpeg;base64,'+base64.b64encode(_c.imencode('.jpg',z,[1,90])[1]).decode()
 sec=[];sl=sorted([(t_(a)+(d or 0),kd) for a,d,kd in G['music']],key=lambda q:q[0]);sl=[q for i,q in enumerate(sl) if i+1==len(sl) or sl[i+1][0]-q[0]>.3]
 for i,(a,kd) in enumerate(sl):
     b=sl[i+1][0] if i+1<len(sl) else stop
@@ -69,6 +74,7 @@ faces=[[q['a'],q['b']] for q in fc]
 d=dict(name=N,side='w',hud='',kicker='',title='',hook=[],segs=[seg],stop=stop,caps=[[0,'']],flashes=[],props=[ab(q) for q in G.get('props',[])],zooms=[],audio=f'voices/{N}.wav',credit='',cover=G['cover'],world=G.get('world','creator'),dragon=False,face=faces,T=[0],moves='',calls=[],edit=E,music=dict(track='edit',sections=sec))
 d['env']=beat.envelope(d['audio']);json.dump(d,open(f'games/{N}.json','w'));open(f'gsrc/{N}.txt','w').write(G['caption'])
 # his camera, cut and sped up with his words
+if os.environ.get('NO_FACES'):print(N,'length',stop);sys.exit()
 os.makedirs(f'out/face_{N}',exist_ok=True);[os.remove(f'out/face_{N}/{f}') for f in os.listdir(f'out/face_{N}')]
 def inv(u):
     for c in reversed(O):
