@@ -28,6 +28,7 @@ def look(f):
     L=np.diff([0]+cut+[N])/30;ev=sorted(set(cut+[x for x,_ in B]));e=[0]
     for x in ev:
         if x-e[-1]>9:e.append(x)
+    g_=np.diff(e+[N])/30;look.gap=[(round(e[i]/30,1),round(float(g_[i]),1)) for i in np.argsort(-g_)[:4]];look.push=[(round(x/30,1),round((y-x)/30,2)) for x,y in B]
     return dict(still=float((d<1.2).mean()*100),push=float(np.median([(y-x)/30 for x,y in B])),short=float((L<.5).sum()),events=len(e)/N*1800,quiet=float(np.diff(e+[N]).max()/30))
 def hear(f,sr=22050):
     x=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(sr),'-f','f32le','-'],capture_output=True).stdout,'f4').astype(float);k=int(sr*.02)
