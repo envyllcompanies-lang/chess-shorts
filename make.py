@@ -25,10 +25,11 @@ def part(a):
         b,g,_=page(p,spec);f=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate',str(FPS),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-crf','18','-preset','veryfast',f'{D}/out/_{spec["name"]}{k}.mp4'],stdin=subprocess.PIPE)
         n=i;again=0
         while n<j:
+            if FPS==60 and n%2 and n>i and not g.evaluate(f'window.BUSY?BUSY({n/FPS}):true'):f.stdin.write(last);n+=1;continue
             d,lost=g.evaluate(f'[frame({n/FPS}),gl.isContextLost()]')
             if lost: # the graphics chip let go of the page: open it again and redo this frame, never write black
                 again+=1;note('GRAPHICS LOST at',round(n/FPS,2),again);assert again<9,'graphics lost too often';b.close();time.sleep(3);b,g,_=page(p,spec);continue
-            f.stdin.write(base64.b64decode(d));n+=1
+            last=base64.b64decode(d);f.stdin.write(last);n+=1
         f.stdin.close();assert f.wait()==0;b.close()
 if __name__=='__main__':
     spec=json.load(open(sys.argv[1]));nm=spec['name'];spec=pace.game(spec) if 'script' in spec else spec;AU=spec.get('audio')
