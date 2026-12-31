@@ -72,6 +72,11 @@ N=f'gotham_{n}'
 seg=dict(t0=0,fen=G['fen'],moves=' '.join(S),T=A,notes=notes,hero=chess.square_name(hero))
 faces=[[q['a'],q['b']] for q in fc]
 d=dict(name=N,side='w',hud='',kicker='',title='',hook=[],segs=[seg],stop=stop,caps=[[0,'']],flashes=[],props=[ab(q) for q in G.get('props',[])],zooms=[],audio=f'voices/{N}.wav',credit='',cover=G['cover'],world=G.get('world','creator'),dragon=False,face=faces,T=[0],moves='',calls=[],edit=E,music=dict(track='edit',sections=sec))
+st=sorted(E['stamps'],key=lambda q:q['a']) # a sign is up long enough to read, and never two at once
+for i,q in enumerate(st):
+    lim=st[i+1]['a']-.05 if i+1<len(st) else stop
+    q['b']=round(min(lim,max(q['b'],q['a']+1.25)),3)
+if G['fen'].split()[0]!='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR':assert any(q['a']<=A[0] and q['b']>=A[0]-.1 and q['b']-q['a']>=2.5 for q in st),'unusual starting position: put a sign up until the first move, at least 2.5 s'
 cd=[f for f in E['fx'] if f['k']=='card'] # every card is up long enough to be read
 for p,q in zip(cd,cd[1:]):
     if q['a']-p['b']<1.5:q['a']=round(max(q['a'],p['a']+.72),3);p['b']=q['a']
