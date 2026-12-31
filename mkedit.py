@@ -72,6 +72,9 @@ N=f'gotham_{n}'
 seg=dict(t0=0,fen=G['fen'],moves=' '.join(S),T=A,notes=notes,hero=chess.square_name(hero))
 faces=[[q['a'],q['b']] for q in fc]
 d=dict(name=N,side='w',hud='',kicker='',title='',hook=[],segs=[seg],stop=stop,caps=[[0,'']],flashes=[],props=[ab(q) for q in G.get('props',[])],zooms=[],audio=f'voices/{N}.wav',credit='',cover=G['cover'],world=G.get('world','creator'),dragon=False,face=faces,T=[0],moves='',calls=[],edit=E,music=dict(track='edit',sections=sec))
+cd=[f for f in E['fx'] if f['k']=='card'] # every card is up long enough to be read
+for p,q in zip(cd,cd[1:]):
+    if q['a']-p['b']<1.5:q['a']=round(max(q['a'],p['a']+.72),3);p['b']=q['a']
 if G.get('duo'):d['duo']=G['duo'];d['plates']=[[p[0],p[1],p[2]] for p in sorted(G['plates'],key=lambda p:p[2],reverse=True)]
 if G.get('win'):d['fall']=E['fall']=round(t_(G['fall']),3);E['win']=G['win']
 d['env']=beat.envelope(d['audio']);json.dump(d,open(f'games/{N}.json','w'));open(f'gsrc/{N}.txt','w').write(G['caption'])

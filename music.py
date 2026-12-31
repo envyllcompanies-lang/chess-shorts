@@ -192,44 +192,61 @@ def mix(nm,kind,L):
     else:x=D+B*.85+M*1.7
     x=x+flt(x,260,'high')*(.9 if nm!='creator' else .5);x=np.tanh(x*.8);x=x[:int(L*SR)].copy();f=min(len(x),int(.012*SR));x[-f:]*=np.linspace(1,0,f);r=np.sqrt((x**2).mean())+1e-9
     return x/r*{'calm':.8,'soft':.8,'build':.7,'drop':1.1,'bright':1.05}[kind]
-# ---- the edit track (owner 2026-12-30): slow, hard, cowbell and a distorted low end that keeps falling away and slamming back. All original.
-EDIT=False
+# ---- the edit track, second version (owner 2026-12-31: same approach as the big edits, never the same sound). Ours is a chess clock.
+# 124 BPM house: a ticking clock, a four on the floor kick, a rolling round bass, muted piano and low strings. No cowbell, no distorted 808, no phonk.
+# Before a big line the floor stops for one beat and only the clock is heard. Then someone slaps the clock and everything lands.
+EDIT=False;BP=60/124
 @once
-def boom8(m,d):t=T(d);f=hz(m);return np.tanh(3.4*np.sin(2*np.pi*(f*t+2.6*(1-np.exp(-t*26))))*np.exp(-t*2.1)+.35*np.sin(2*np.pi*2*f*t)*np.exp(-t*4))*adsr(t,.002,.05)*.95
+def tick(hi=0):t=T(.09);f=2350 if hi else 1780;return (np.sin(2*np.pi*f*t)*np.exp(-t*95)+.6*np.sin(2*np.pi*f*2.41*t)*np.exp(-t*160)+.35*np.sin(2*np.pi*310*t)*np.exp(-t*70)+flt(rs('t').standard_normal(len(t)),[3000,9000],'band')*np.exp(-t*420)*.8)*.8
 @once
-def bellc(m,d=.34):t=T(d);f=hz(m);x=np.sign(np.sin(2*np.pi*f*t))+.8*np.sign(np.sin(2*np.pi*f*1.504*t));return flt(np.tanh(1.4*x),[420,5200],'band')*(np.exp(-t*13)+.18*np.exp(-t*4))*np.clip((d-t)*40,0,1)*.42
-def editsec(k,L):
-    q=60/102/4;N=int(L*SR)+SR;D=np.zeros(N);M=np.zeros(N)
+def slap():# the clock button, hit hard: wood, a click, and a low thump under it
+    t=T(.7);n=rs('q').standard_normal(len(t));return np.tanh(1.8*(flt(n,[500,3800],'band')*np.exp(-t*55)*1.3+np.sin(2*np.pi*185*t)*np.exp(-t*30)*.8+np.sin(2*np.pi*(44*t+3.2*(1-np.exp(-t*22))))*np.exp(-t*5.5)*1.2))
+@once
+def roll(m,d):t=T(d);f=hz(m);return np.tanh(1.5*(np.sin(2*np.pi*f*t)+.42*np.sin(4*np.pi*f*t)*np.exp(-t*7)+.18*flt(saw(f*2,t,12),700)*np.exp(-t*10)))*adsr(t,.006,.035)
+@once
+def strg(m,d):t=T(d);f=hz(m);v=1+.004*np.sin(2*np.pi*5.2*t);x=saw(f,t)+saw(f*1.005,t)+saw(f*.994,t);return flt(x,[180,2400],'band')*adsr(t,.05,.12)*.34
+def editsec(k,L,o0=0.):
+    """one section. o0 = where we are in the track, so the groove keeps counting instead of starting over at every section"""
+    q=BP/4;N=int(L*SR)+2*SR;D=np.zeros(N);B=np.zeros(N);M=np.zeros(N);K=np.zeros(N)
     def put(o,s,a,v=1):
-        i=int(s*q*SR);n=min(len(a),N-i)
-        if n>0 and s*q<L:o[i:i+n]+=a[:n]*v
-    R=(33,33,29,31);MEL=((0,69),(3,72),(6,71),(8,69),(11,64),(14,67)),((0,69),(3,72),(6,76),(8,74),(10,72),(12,71),(14,68)),((0,65),(3,69),(6,72),(8,71),(11,69),(14,64)),((0,67),(3,71),(6,74),(8,72),(11,71),(13,68),(15,71))
-    for b in range(int(L/(16*q))+1):
-        o=b*16
-        for s,m in MEL[b%4]:put(M,o+s,bellc(m),(.55 if k=='drop' else .34));put(M,o+s,bellc(m-12),.22 if k=='drop' else .1)
-        if k!='drop':
-            put(M,o,pad(R[b%4]+24,q*16),.35)
-            for s in range(0,16,2):put(D,o+s,hat(),.18)
-            continue
-        gone=b%4==3 # the floor drops out for half a bar, then everything lands again
-        for s in((0,3,6,10,13) if b%2==0 else (0,3,6,8,11,14)):
-            if not(gone and s>=6):put(D,o+s,kick(1.05,.30),1.)
-        for s,u in(((0,0),(6,0),(10,3)) if b%2==0 else ((0,0),(6,0),(8,-2),(11,3),(14,5))):
-            if not(gone and s>=6):put(D,o+s,boom8(R[b%4]+u,round(q*4.2,4)),.95)
-        for s in(4,12):put(D,o+s,clap(),.8);put(D,o+s,snare(),.35)
-        for s in range(16):put(D,o+s,hat(),(.5 if s%2==0 else .26));
-        for s in(3,7,11,15):put(D,o+s,grit(),.5)
-        if b%4==3:[put(D,o+s,snare(),.25+.1*(s-12)) for s in(12,13,14,15)]
-    x=np.tanh(1.15*(D+M*.9));n=int(L*SR);x=x[:n]
-    if k=='thin':
-        t=np.arange(n)/SR;x=x*(1-.45*t/max(L,.1));z=min(n,int(1.1*SR));r=rs('r').standard_normal(z);u=np.linspace(0,1,z);x[-z:]+=flt(r,[900,9000],'band')*u**2*.5
-    f=min(480,n//4);x[:f//4]*=np.linspace(0,1,f//4);x[-f:]*=np.linspace(1,0,f);return x
+        i=int(round((s*q-o0)*SR));c=0
+        if i<0:c=-i;i=0
+        n=min(len(a)-c,N-i)
+        if n>0 and s*q-o0<L:o[i:i+n]+=a[c:c+n]*v
+    R=(38,34,31,33) # D, Bb, G, A minor side of D
+    MEL=((0,74),(3,77),(6,76),(10,69)),((0,74),(3,77),(6,81),(12,79)),((0,70),(3,74),(6,77),(10,76)),((0,69),(3,73),(6,76),(8,79),(12,77))
+    for b in range(int(o0/(16*q)),int((o0+L)/(16*q))+1):
+        o=b*16;r=R[b%4]
+        for s in range(0,16,2):put(K,o+s,tick((s//2)%2),.42 if s%4==0 else .30)
+        put(M,o,pad(r+24,q*16.6),.62)
+        for m,n in MEL[(b)%4]:put(M,o+m,piano(n-12,q*3.4),.50);put(M,o+m,pluck(n,.2,14.),.13)
+        for s in(0,10):put(M,o+s,strg(r+12,q*5),.55);put(M,o+s,strg(r+19,q*5),.32)
+        fill=k=='drop' and b%2==1 # every second bar the floor steps back for one beat: the clock keeps going, then the slap
+        for s,u in((2,0),(3,0),(6,0),(7,12),(10,0),(11,0),(14,0),(15,7 if b%2 else 0)):None if fill and s>=12 else put(B,o+s,roll(r+u,round(q*1.5,4)),.95 if s%4==2 else .62)
+        for s in(0,4,8,12):
+            if not(fill and s==12):put(D,o+s,kick(1.0,.30),1. if k=='drop' else .72)
+        if fill:
+            for s in range(12,16):put(K,o+s,tick(s%2),.8)
+        if k=='drop' and b%2==0:put(D,o,slap(),.42)
+        put(B,o,roll(r,round(q*1.2,4)),.5);put(B,o+8,roll(r,round(q*1.2,4)),.5)
+        if k=='drop':
+            for s in(4,12):
+                if not(fill and s==12):put(D,o+s,clap(),.62)
+            for s in(2,6,10,14):put(D,o+s,hat(1),.42)
+            for s in range(16):put(D,o+s,shaker(),.34 if s%2 else .2)
+    n=int(L*SR);x=D+B*(1. if k=='drop' else .82)+M*(.80 if k=='drop' else 1.0)+K
+    if k=='thin':# lighter, not empty. The last beat before the next hit is only the clock and the room of the pad
+        z=min(n,int(BP*SR));w=np.ones(len(x));w[n-z:]=0;w=np.convolve(w,np.ones(480)/480,'same');u=np.linspace(0,1,z)
+        x=(D+B*.82)*w+M*(.45+.55*w)+K*(1+1.1*(1-w));sw=flt(rs('r').standard_normal(z),[700,6500],'band')*u**2.4*.34;x[n-z:n]+=sw
+    x=np.tanh(.92*x)
+    if k=='drop' and o0>.2:a=slap();c=min(len(a),n);x[:c]+=a[:c]*.95
+    x=x[:n].copy();f=min(288,n//4);x[:f]*=np.linspace(.3,1,f);x[-f:]*=np.linspace(1,.3,f);return x
 def score(nm,secs,N):
     global EDIT;EDIT=nm=='edit'
     if EDIT:
         x=np.zeros(N)
         for a,z,k in secs:
-            i=int(a*SR);y=editsec(k,z-a)[:max(0,N-i)];x[i:i+len(y)]+=y
+            i=int(a*SR);y=editsec(k,z-a,a-secs[0][0])[:max(0,N-i)];x[i:i+len(y)]+=y
         return x
     x=np.zeros(N)
     for a,z,k in secs:

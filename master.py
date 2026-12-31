@@ -19,10 +19,10 @@ def master(mus,sfx,voice,path,quiet=()):
     talk=np.clip(env(v,.012,.22)/1.2,0,1);talk=np.maximum(talk,np.roll(talk,-int(.03*SR)))
     import music;ED=getattr(music,'EDIT',False)
     m=eq(np.tanh(mus*.8),lambda f:hp(f,42)+bell(f,60,.8,-3)+bell(f,2600,.9,-5)+bell(f,7000,.8,-2));m/=np.sqrt((m**2).mean())+1e-9
-    if ED:m=eq(m,lambda f:bell(f,60,.8,-1.0)+bell(f,2600,.9,2)+7/(1+(4200/np.maximum(f,1))**4)) # brighter and fuller, like the edits people replay
+    if ED:m=eq(m,lambda f:bell(f,58,1.,3.5)+bell(f,480,1.,2)+bell(f,2600,.9,2.5)+8/(1+(4200/np.maximum(f,1))**4)) # brighter and fuller, like the edits people replay
     s=eq(sfx,lambda f:hp(f,38)+bell(f,55,.7,-3));
     if ED:s=eq(s,lambda f:6/(1+(4500/np.maximum(f,1))**4))
-    m*=(.25 if ED else .27)*(1-(.50 if ED else .66)*talk)
+    m*=(.238 if ED else .27)*(1-(.52 if ED else .66)*talk)
     # a hit keeps its first 0.13 s, then drops under the words
     e=env(s,.0008,.03);sl=env(s,.12,.5);crack=np.clip(env(np.maximum(0,e-1.9*sl-.25),.0005,.05)*4,0,1);s*=1-talk*.80*(1-crack)
     for a,z in quiet:

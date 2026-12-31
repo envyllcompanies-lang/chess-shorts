@@ -3,6 +3,7 @@
 import time,sys,json,base64,subprocess,os,multiprocessing as mp
 from playwright.sync_api import sync_playwright
 import beat,pace
+FPS=int(os.environ.get('CHESS_FPS',30))
 D=os.path.dirname(os.path.abspath(__file__));ARGS=['--allow-file-access-from-files','--ignore-gpu-blocklist']+(['--use-angle=metal','--enable-gpu'] if sys.platform=='darwin' else ['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
 CH=dict(channel='chrome') if sys.platform=='darwin' else {}
 def note(*a):
@@ -19,14 +20,14 @@ def page(p,spec):
     info=g.evaluate('s=>setup(s)',spec);assert not err,err;return b,g,info
 def part(a):
     spec,i,j,k=a
-    spec=dict(spec,_r=(i/30-.1,j/30+.1))
+    spec=dict(spec,_r=(i/FPS-.1,j/FPS+.1))
     with sync_playwright() as p:
-        b,g,_=page(p,spec);f=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-crf','18','-preset','veryfast',f'{D}/out/_{spec["name"]}{k}.mp4'],stdin=subprocess.PIPE)
+        b,g,_=page(p,spec);f=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate',str(FPS),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-crf','18','-preset','veryfast',f'{D}/out/_{spec["name"]}{k}.mp4'],stdin=subprocess.PIPE)
         n=i;again=0
         while n<j:
-            d,lost=g.evaluate(f'[frame({n/30}),gl.isContextLost()]')
+            d,lost=g.evaluate(f'[frame({n/FPS}),gl.isContextLost()]')
             if lost: # the graphics chip let go of the page: open it again and redo this frame, never write black
-                again+=1;note('GRAPHICS LOST at',round(n/30,2),again);assert again<9,'graphics lost too often';b.close();time.sleep(3);b,g,_=page(p,spec);continue
+                again+=1;note('GRAPHICS LOST at',round(n/FPS,2),again);assert again<9,'graphics lost too often';b.close();time.sleep(3);b,g,_=page(p,spec);continue
             f.stdin.write(base64.b64decode(d));n+=1
         f.stdin.close();assert f.wait()==0;b.close()
 if __name__=='__main__':
@@ -40,9 +41,9 @@ if __name__=='__main__':
             s=time.time();d=base64.b64decode(g.evaluate(f'frame({t})'));print(t,round(time.time()-s,2),'s');open(f'{D}/out/still_{float(t):06.2f}.jpg','wb').write(d)
         b.close()
     if len(sys.argv)>2:sys.exit()
-    n=int(info['END']*30);fx=info.get('fx') or {};fx.setdefault('mate',[h[0] for h in info['hits'][-1:]] if '#' in spec.get('moves','') else []);fx.update(blips=[]) if AU else None;fx['rates']=info.get('rates') or [];fx['bolts']=spec.get('flashes',[]);fx['music']=spec.get('music') or dict(track=spec['world'] if spec.get('world') in ('pawn','knight','bishop','rook','queen','king') else 'creator');fx['memes']=spec.get('memes',[]);None if SIL else beat.make(info['END'],info['hits'],f'{D}/out/_b.wav',fx,voice=AU)
+    n=int(info['END']*FPS);fx=info.get('fx') or {};fx.setdefault('mate',[h[0] for h in info['hits'][-1:]] if '#' in spec.get('moves','') else []);fx.update(blips=[]) if AU else None;fx['rates']=info.get('rates') or [];fx['bolts']=spec.get('flashes',[]);fx['music']=spec.get('music') or dict(track=spec['world'] if spec.get('world') in ('pawn','knight','bishop','rook','queen','king') else 'creator');fx['memes']=spec.get('memes',[]);None if SIL else beat.make(info['END'],info['hits'],f'{D}/out/_b.wav',fx,voice=AU)
     if SO:subprocess.run(['ffmpeg','-y','-loglevel','error','-i',SO,'-i',f'{D}/out/_b.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',f'{D}/out/{nm}.mp4'],check=True);sys.exit()
-    W=min(3,int(os.environ['CHESS_W'])) if os.environ.get('CHESS_W') else int( max(2,os.cpu_count() or 2));Z=W if n<1800 else max(W,round(n/240));c=[n*i//Z for i in range(Z+1)] # long games go in 8 second pieces, so no page has to hold every face shot
+    W=min(3,int(os.environ['CHESS_W'])) if os.environ.get('CHESS_W') else int( max(2,os.cpu_count() or 2));Z=W if n<60*FPS else max(W,round(n/(8*FPS)));c=[n*i//Z for i in range(Z+1)] # long games go in 8 second pieces, so no page has to hold every face shot
     with mp.Pool(W) as q:q.map(part,[(spec,c[i],c[i+1],i) for i in range(Z)],chunksize=1)
     open(f'{D}/out/_l.txt','w').write(''.join(f'file _{nm}{i}.mp4\n' for i in range(Z)))
     subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-i',f'{D}/out/_l.txt',*([] if SIL else ['-i',f'{D}/out/_b.wav','-map','1:a','-c:a','aac','-b:a','192k']),'-map','0:v','-c:v','copy','-movflags','+faststart',f'{D}/out/{nm}.mp4'],check=True)

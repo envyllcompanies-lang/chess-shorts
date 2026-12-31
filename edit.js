@@ -1,17 +1,25 @@
 // The edit style (owner 2026-12-30, from the study of the biggest chess edits), in our own colors: black and white with mint, red for losses, gold for the win. The board fills the screen and never stops moving,
 // what he says is what you see, a tally that fills up, and only his best lines. Used when a game file has "edit".
-{const OUT=document.createElement('canvas');OUT.width=W;OUT.height=H;const O=OUT.getContext('2d');let ED=null,EK=[];const MINT='#4ff0e0',UP=-40;
+{const OUT=document.createElement('canvas');OUT.width=W;OUT.height=H;const O=OUT.getContext('2d');let ED=null,EK=[];window.KEYSDBG=()=>EK;const MINT='#4ff0e0',UP=-40;
 const s0=window.setup;window.setup=s=>{ED=null;const r=s0(s);if(!s.edit)return r;ED=s.edit;ED.stop=s.stop;window.NOPLATE=1;keys(s);return Promise.all(Object.entries(ED.art||{}).map(async([k,u])=>{const i=new Image();i.src=u;await i.decode();ART2[k]=i})).then(()=>r)};const ART2={};
 // ---- camera: a new angle for every move, always drifting
-function keys(s){EK=[];const T=s.stop,put=(t,x,y,d,w,p)=>{const L=EK[EK.length-1];if(L&&t<=L[0]+.03)t=L[0]+.03;EK.push([t,x,y,d,w,p])};put(0,0,-.2,15.5,.25,.95);let sd=1;
- const sh=ED.shots,inS=t=>sh.find(q=>t>=q.a-.05&&t<q.b);
- M.forEach((m,i)=>{const t=m[0],n=M[i+1]?M[i+1][0]:T,g=n-t,big=m.mate||/brilliant/.test(m.rate||''),[x,y]=sq(m.mate?m.K:m.to);if(inS(t))return;
-  if(g<.36&&!m.mate){if(!(i%4))put(t,x*.18,y*.12-.2,13.4,sd*.12,.9);return}sd=-sd;const near=m.mate?7.6:m.vt?9.2:10.4,k=near<10?.72:.5;
-  put(t-Math.min(.2,g*.3),x*.3,y*.25,12.6,sd*.05,.86);put(t+.05,x*k,y*k-.1,near,sd*.16,m.mate?.62:.72);const e=Math.min(n-.24,t+Math.max(.5,Math.min(g*.62,2)));put(e,x*k*.9,y*k*.85,near*.93,sd*.27,.68);
-  if(n-e>.7)put(n-.25,x*.15,y*.1-.2,12.8,sd*.08+.06,.92)});
- for(const q of sh){const[x,y]=sq(q.on),[x2,y2]=sq(q.to||q.on),w=x>0?-1:1;for(let i=EK.length-1;i>=0;i--)if(EK[i][0]>q.a-.25&&EK[i][0]<q.b+.05)EK.splice(i,1);q.w0!=null?EK.push([Math.max(0,q.a),x,y,q.d0,q.w0,q.p0],[q.b,x2,y2,q.d1,q.w1,q.p1]):EK.push([q.a-.2,x*.4,y*.4,12.5,w*.05,.86],[q.a+.12,x*.8,y*.8,q.d0,w*.16,.72],[q.b,x2*.88,y2*.86,q.d1,w*.34,.58])}
- EK.sort((a,b)=>a[0]-b[0]);const L=EK[EK.length-1];put(T+1,L[1]*.7,L[2]*.7,L[3]*1.1,L[4]*1.4,L[5])}
-const c0=cam;cam=t=>{if(!ED)return c0(t);const k=K.splice(0),s=SAFE.k;SAFE.k=1;for(const q of EK)K.push(q);const A=Math.sin(t*.9)*.035;for(const q of K)q[4]+=A;c0(Math.max(0,t));for(const q of K)q[4]-=A;K.length=0;K.push(...k);SAFE.k=s};
+// the camera moves in one smooth push of about half a second, then rests while people look. Never a constant drift (owner 2026-12-31).
+function keys(s){EK=[];const T=s.stop,Q=[],D=.56;let sd=1;const home=()=>[0,-.15,13.2,sd*.06,.88];
+ const sh=ED.shots,inS=t=>sh.find(q=>t>=q.a-.35&&t<q.b+.1);
+ for(const q of sh){const[x,y]=sq(q.on),[x2,y2]=sq(q.to||q.on),w=x>0?-1:1;q.w0!=null?Q.push({t:Math.max(0,q.a),v:[x,y,q.d0,q.w0,q.p0],e:q.b,v2:[x2,y2,q.d1,q.w1,q.p1],cut:1,r:3}):Q.push({t:q.a-.3,v:[x*.8,y*.8,q.d0,w*.16,.72],e:q.b,v2:[x2*.84,y2*.82,mix(q.d0,q.d1,.6),w*.24,.66],r:3})}
+ M.forEach((m,i)=>{const t=m[0],g=(M[i+1]?M[i+1][0]:T)-t;if(inS(t))return;const[x,y]=sq(m.mate?m.K:m.to),big=m.mate||m.vt||/brilliant|great|blunder/.test(m.rate||'');
+  if(big&&g>.8)Q.push({t:t-.34,v:[x*.7,y*.68-.1,m.mate?8:9.8,0,.74],e:t+Math.min(g-.35,2.3),near:1,r:2});
+  else if(g>1.5)Q.push({t:t-.34,v:[x*.20,y*.22-.12,12.2,0,.83],e:t+Math.min(g-.3,2.6),r:1});
+  else Q.push({t:t-.34,home:1,e:t,r:0})});
+ Q.sort((a,b)=>a.t-b.t);let cur=[0,-.2,14.6,.2,.93],end=0;EK.push([0,...cur]);const L=[];
+ // too close together: the more important one wins
+ for(const q of Q){const p=L[L.length-1];if(p&&!q.cut&&q.t<p.t+(p.home?.9:1.35)){if(q.r<=p.r)continue;if(p.cut)continue;L.pop()}if(p&&p.home&&q.home)continue;L.push(q)}
+ const go=(t,v,cut)=>{const l=EK[EK.length-1];if(cut){const a=Math.max(l[0]+.02,t-.01);EK.push([a,...cur],[a+.01,...v]);cur=v;return}const a=Math.max(l[0]+.01,t);if(a>l[0]+.02){const h=a-l[0],k=Math.min(1,h/2.4);cur=[cur[0],cur[1],cur[2]*(1-.012*k),cur[3]+.012*k*sd,cur[4]]}EK.push([a,...cur],[a+D,...v]);cur=v};
+ L.forEach((q,i)=>{const n=L[i+1],nt=n?n.t:T;if(!q.cut)sd=-sd;const v=q.home?home():q.v.slice();if(!q.home&&q.v[3]===0)v[3]=sd*(q.near?.17:.11);go(q.t,v,q.cut);
+  if(q.v2){const e=Math.max(EK[EK.length-1][0]+.05,Math.min(q.e,nt));EK.push([e,...q.v2]);cur=q.v2}
+  if(!q.home&&nt-q.e>1.15)go(q.e,home())});
+ const l=EK[EK.length-1];EK.push([Math.max(T+1,l[0]+1),cur[0],cur[1],cur[2]*1.02,cur[3],cur[4]])}
+const c0=cam;cam=t=>{if(!ED)return c0(t);const k=K.splice(0),s=SAFE.k;SAFE.k=1;for(const q of EK)K.push(q);const A=Math.sin(t*.7)*.006;for(const q of K)q[4]+=A;c0(Math.max(0,t));for(const q of K)q[4]-=A;K.length=0;K.push(...k);SAFE.k=s};
 const at=(k,T)=>ED.fx.find(f=>f.k==k&&T>=f.a&&T<f.b),env=(f,T,i=.25,o=.25)=>f?ease((T-f.a)/i)*ease((f.b-T)/o):0;
 let NOW=0;const sp0=sprite;sprite=(img,x,y,z,h,o)=>{if(ED){const v=env(at('size',NOW),NOW,.4,.4);if(v){const c=img===SP.wp.s?0:0;let w=null;for(const k in SP)if(SP[k].s===img||SP[k].d===img||SP[k].l===img||SP[k].k===img||SP[k].blk===img){w=k[0];break}h*=w=='w'?1+.42*v:1-.42*v}}return sp0(img,x,y,z,h,o)};
 const oldText=TEXT;TEXT=t=>{if(!ED)oldText(t)};const wb=winbar;winbar=T=>{if(!ED)wb(T)};const eg=engrave;engrave=d=>eg(d);
