@@ -72,7 +72,7 @@ Automatic: `python3 auto.py plan 96 puzzles.csv`, `python3 voice_api.py queen`, 
 - auto_lines.py is the line bank. Least used lines go first.
 - .github/workflows/daily.yml makes 72 lessons a day on GitHub, 12 per character. Needs a GEMINI_API_KEY secret.
 - .github/workflows/render.yml renders and checks each one, then puts it in the "videos" release.
-- cycle.py sets the posting order: Pawn, Knight, Rook, Gotham, Bishop, Queen, King, Gotham, one every 15 minutes.
+- cycle.py sets the posting order: Pawn, Gotham, Knight, Gotham, Rook, Gotham, Bishop, Gotham, Queen, Gotham, King, Gotham, one every 15 minutes.
 - cover.py makes the first frame of every video its cover.
 - captions.py writes the post caption: the lesson, gambit or game name. Gotham: Name (Elo) vs Name (Elo), or names and a hook when a rating isn't real.
 - Posting is not connected yet.
@@ -96,7 +96,7 @@ A creator's own lesson, spoken by the teacher rook: his whole recording at its o
 
 ## Posting order, how it is kept (clipping/browserpost/chess.py on the Mac)
 
-Pawn, Knight, Rook, creator, Bishop, Queen, King, creator. Each platform keeps its own place. A spot with nothing ready waits. An upload that ends unclear holds its spot until the page itself shows whether the video is up. Full games and teacher rook lessons take turns in the creator spot: games are `gotham_NN_name`, lessons are `gotham_NNb_name`. `var/chess/kit/order_test.py` runs it 60 times with random failures.
+Pawn, creator, Knight, creator, Rook, creator, Bishop, creator, Queen, creator, King, creator: one creator video after every piece video (since Dec 30, 2026). Each platform keeps its own place. A spot with nothing ready waits. An upload that ends unclear holds its spot until the page itself shows whether the video is up. Full games and teacher rook lessons take turns in the creator spot: games are `gotham_NN_name`, lessons are `gotham_NNb_name`. `var/chess/kit/order_test.py` runs it 60 times with random failures.
 
 Creator material that can't be public is backed up in `~/clipping/var/chess/kit/creator_kit.tgz`: unpack it into the working folder to build or change any creator video. Its art, `art.js` and the player characters are in `~/clipping/var/chess/render/`.
 
@@ -110,3 +110,11 @@ Draw: `"result":"draw"`. Both giants turn silver, two torn etched white banners 
 ## Covers
 
 Profile grids cut a cover to 3:4: only y 240 to 1680 of the 1920 is seen, with a play icon in the top right corner. `cover.py` keeps the title, the character and the board inside that and sizes each title line to fit beside the icon. `stamp_now.json` restamps finished videos without a full render.
+
+## Edit style for creator games (edit.js)
+
+Fast cuts, a moving camera and the creator's best lines, in our own colors: mint, red for captures and losses, gold for the win. On when a game file has `edit`. `gsrc/NAME.edit.json` holds the voice cuts, `gsrc/NAME.game.json` the moves, stamps, props, shots, faces and music (both stay off GitHub). `python3 mkedit.py NAME` builds the game file, `sh.sh OUT.jpg t t t` prints test frames, `redo.py NAME 0 17` renders only those pieces again. Whole real phrases only, never a sentence he didn't say.
+
+## Character archive (art/players)
+
+`players.json` lists every player and bot with their character, white and black version. `backlog.json` lists who is next with the image prompt. A player always keeps the same character, and no two share one.
