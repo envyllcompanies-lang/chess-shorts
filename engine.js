@@ -36,6 +36,7 @@ function sprites(){const G={k:'\u265A',q:'\u265B',r:'\u265C',b:'\u265D',n:'\u265
   x.strokeStyle=c=='w'?'#0a0a0a':'#d8d8d8';x.lineWidth=c=='w'?46:40;x.strokeText(G[t],X,Y);
   if(c=='b'){x.strokeStyle='#0c0c0c';x.lineWidth=24;x.strokeText(G[t],X,Y)}
   x.fillStyle=gr;x.fillText(G[t],X,Y);
+  const gl0=document.createElement('canvas');gl0.width=s.width;gl0.height=s.height;const gx=gl0.getContext('2d');gx.font='560px Pc';gx.fillText(G[t],X,Y);relief(s,gl0,c=='w');
   const d=document.createElement('canvas');d.width=s.width;d.height=s.height;const y=d.getContext('2d');y.drawImage(s,0,0);y.globalCompositeOperation='source-in';y.fillStyle=c=='w'?'#5a5a5a':'#777';y.fillRect(0,0,d.width,d.height);
   const l=document.createElement('canvas');l.width=s.width;l.height=s.height;const z=l.getContext('2d');z.drawImage(s,0,0);z.globalCompositeOperation='source-in';z.fillStyle='#fff';z.fillRect(0,0,l.width,l.height);
   const O=document.createElement('canvas'),pd=30;O.width=s.width+2*pd;O.height=s.height+2*pd;const w=O.getContext('2d');for(let i=0;i<24;i++){const A=i/24*6.2832;w.drawImage(s,pd+Math.cos(A)*15,pd+Math.sin(A)*15)}w.globalCompositeOperation='source-in';w.fillStyle='#2ce4de';w.fillRect(0,0,O.width,O.height);s.o=O;s.pd=pd;
