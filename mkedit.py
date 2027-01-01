@@ -67,6 +67,8 @@ if G.get('art'):
     E['art']={}
     for a,f in G['art'].items():
         z=_c.imread(f'art/players/{f}.png',-1);z=(z[...,:3]*(z[...,3:]/255.)).astype('uint8') if z.shape[2]==4 else z;h=1300/z.shape[0];z=_c.resize(z,None,fx=h,fy=h,interpolation=_c.INTER_AREA);E['art'][a]='data:image/jpeg;base64,'+base64.b64encode(_c.imencode('.jpg',z,[1,90])[1]).decode()
+for a in G.get('items',[]):
+    import base64;E.setdefault('art',{})[a]='data:image/png;base64,'+base64.b64encode(open(f'art/items/{a}.png','rb').read()).decode()
 sec=[];sl=sorted([(t_(a)+(d or 0),kd) for a,d,kd in G['music']],key=lambda q:q[0]);sl=[q for i,q in enumerate(sl) if i+1==len(sl) or sl[i+1][0]-q[0]>.3]
 for i,(a,kd) in enumerate(sl):
     b=sl[i+1][0] if i+1<len(sl) else stop
