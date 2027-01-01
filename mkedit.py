@@ -57,7 +57,11 @@ def ab(q):
 notes={};
 for i,nt in G.get('notes',{}).items():notes[i]=nt
 fc=[ab(q) for q in G['faces']]
-E=dict(caps=caps,faces=fc,stamps=[ab(q) for q in G['stamps']],jail=[[round(t_(a)+(d or 0),3),*r] for a,d,*r in G['jail']],fx=[ab(q) for q in G.get('fx',[])],shots=[ab(q) for q in G.get('shots',[])],bar=[[0,*ev[0]]]+[[a,*e] for a,e in zip(A,ev[1:])],plates=G['plates'],sig=G.get('sig','ENVYCHESS'),cover=G.get('front'),outro=[ab(q) for q in G.get('outro',[])])
+E=dict(caps=caps,faces=fc,stamps=[ab(q) for q in G['stamps']],jail=[[round(t_(a)+(d or 0),3),*r] for a,d,*r in G.get('jail',[])],fx=[ab(q) for q in G.get('fx',[])],shots=[ab(q) for q in G.get('shots',[])],bar=[[0,*ev[0]]]+[[a,*e] for a,e in zip(A,ev[1:])],plates=G['plates'],sig=G.get('sig','ENVYCHESS'),cover=G.get('front'),outro=[ab(q) for q in G.get('outro',[])])
+if G.get('tally'):E['tally']=dict(t=G['tally']['t'],at=[a for a,z,i in zip(A,S,range(999)) if i>=G['tally']['from'] and i%2==G['tally']['side'] and '+' in z])
+for q in E['fx']:
+    for kk in('g','coffee','shoes'):
+        if kk in q:q[kk]=round(t_(q[kk]),3)
 if G.get('art'):
     import base64,cv2 as _c
     E['art']={}

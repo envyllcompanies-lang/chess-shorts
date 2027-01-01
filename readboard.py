@@ -4,7 +4,8 @@ import sys,subprocess,numpy as np,cv2,os,pickle
 sys.path.insert(0,'/home/claude/refs/python-chess');import chess
 D=os.path.dirname(os.path.abspath(__file__));N=40
 def frames(v,a,b,fps):
-    p=subprocess.Popen(['ffmpeg','-v','error','-c:v','libdav1d','-ss',str(a),'-to',str(b),'-i',v,'-vf',f'fps={fps},crop=720:720:46:0','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE);k=0
+    q=subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=codec_name','-of','csv=p=0',v],capture_output=True,text=True).stdout.strip()
+    p=subprocess.Popen(['ffmpeg','-v','error']+(['-c:v','libdav1d'] if q=='av1' else [])+['-ss',str(a),'-to',str(b),'-i',v,'-vf',f'fps={fps},scale=1280:720,crop=720:720:46:0','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE);k=0
     while 1:
         r=p.stdout.read(720*720*3)
         if len(r)<720*720*3:break
