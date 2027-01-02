@@ -22,7 +22,9 @@ def master(mus,sfx,voice,path,quiet=()):
     if ED:m=eq(m,lambda f:bell(f,58,1.,3.5)+bell(f,480,1.,2)+bell(f,2600,.9,2.5)+8/(1+(4200/np.maximum(f,1))**4)) # brighter and fuller, like the edits people replay
     s=eq(sfx,lambda f:hp(f,38)+bell(f,55,.7,-3));
     if ED:s=eq(s,lambda f:6/(1+(4500/np.maximum(f,1))**4))
-    m*=(.238 if ED else .27)*(1-(.52 if ED else .66)*talk)
+    # owner 2027-01-01: music must never distract. Lower overall, lower again under words, and the lead instruments step out of the voice's own range while someone talks
+    lead=eq(m,lambda f:np.where((f>380)&(f<4200),0,-90.));m-=lead*.5*talk
+    m*=(.215 if ED else .245)*(1-(.62 if ED else .70)*talk)
     # a hit keeps its first 0.13 s, then drops under the words
     e=env(s,.0008,.03);sl=env(s,.12,.5);crack=np.clip(env(np.maximum(0,e-1.9*sl-.25),.0005,.05)*4,0,1);s*=1-talk*.80*(1-crack)
     for a,z in quiet:
