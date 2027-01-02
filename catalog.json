@@ -154,5 +154,17 @@
   "kind": "rook",
   "base": "Rooks Behind Passed Pawns",
   "caption": "Rooks Behind Passed Pawns"
+ },
+ {
+  "name": "bishop5",
+  "kind": "bishop",
+  "base": "The Greek Gift",
+  "caption": "The Greek Gift"
+ },
+ {
+  "name": "pawn5",
+  "kind": "pawn",
+  "base": "Fool's Mate",
+  "caption": "Fool's Mate"
  }
 ]
