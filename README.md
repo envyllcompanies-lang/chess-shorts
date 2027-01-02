@@ -122,3 +122,5 @@ Fast cuts, a moving camera and the creator's best lines, in our own colors: mint
 ## Checks before a video counts as done
 
 `python3 view.py NAME` looks through the camera before a render: whole starting position, unusual starts labeled, no pieces cut off, every move on screen, signs up long enough. `python3 flow.py VIDEO.mp4` measures how a creator game flows: rests, pushes, bass drops, holes in the sound. `gate.py` checks size, length, loudness and flashing.
+
+**Soundtracks:** every piece has its own track (`TR` in `music.py`) and every creator has one too (`CREATORS`): gotham = the chess clock, anna, witty, rosen, botez, hikaru. Put `"creator":"anna"` in `gsrc/NAME.game.json` and `mkedit.py` picks it. Never use one person's track on another.

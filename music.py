@@ -241,12 +241,140 @@ def editsec(k,L,o0=0.):
     x=np.tanh(.92*x)
     if k=='drop' and o0>.2:a=slap();c=min(len(a),n);x[:c]+=a[:c]*.95
     x=x[:n].copy();f=min(288,n//4);x[:f]*=np.linspace(.3,1,f);x[-f:]*=np.linspace(1,.3,f);return x
+# ---- one soundtrack per creator (owner 2027-01-01). GothamChess keeps the chess clock above ('edit'). Each has its own tempo, key, bass, lead,
+# its own little clock (the sound that keeps going when the floor stops) and its own hit. All written from scratch, instrumental, no samples.
+CREATORS=dict(gotham='edit',anna='anna',witty='witty',rosen='rosen',botez='botez',hikaru='hikaru')
+@once
+def bell(m,d):t=T(d);f=hz(m);return sum(a*np.sin(2*np.pi*f*h*t)*np.exp(-t*k) for h,a,k in((1,1,3.2),(2.76,.45,6),(5.4,.22,11),(8.9,.1,20)))*np.minimum(1,t*600)*np.clip((d-t)*30,0,1)*.6
+@once
+def clink():t=T(.12);return sum(np.sin(2*np.pi*f*t)*np.exp(-t*k) for f,k in((3150,60),(4720,80),(6890,110)))*.3
+@once
+def crack():t=T(.8);n=rs('ice').standard_normal(len(t));g=sum(np.where(t>=o,np.exp(-(t-o)*q),0)*a for o,q,a in((0,130,1),(.019,190,.7),(.045,90,.6),(.09,40,.3)));return np.tanh(1.7*(flt(n,[1500,9000],'band')*g*1.3+np.sin(2*np.pi*(42*t+3*(1-np.exp(-t*20))))*np.exp(-t*5)*1.2+clinkpad(t)))
+def clinkpad(t):return sum(np.sin(2*np.pi*f*t)*np.exp(-t*7) for f in(2210,3370,4930))*.14
+@once
+def horn(m,d):t=T(d);f=hz(m);x=saw(f,t,14)+saw(f*1.003,t,14);return flt(x,520+f)*adsr(t,min(.16,d/3),min(.3,d/3))*.42
+@once
+def acid(m,d,cut):
+    t=T(d);x=saw(hz(m),t);N=6;k=len(x)//N+1;y=np.zeros(len(x)) # a filter that closes as the note rings
+    for i in range(N):
+        fc=180+cut*np.exp(-i*.75);w=np.clip(1-np.abs((np.arange(len(x))-(i+.5)*k)/k),0,1);y+=(flt(x,fc,o=3)+1.6*flt(x,[fc*.85,fc*1.15],'band'))*w
+    return np.tanh(1.5*y)*adsr(t,.003,.02)*.75
+@once
+def ufo(m,m2,d):t=T(d);g=np.clip(t/(d*.3),0,1);f=hz(m)*(hz(m2)/hz(m))**(g*g*(3-2*g))*(1+.012*np.sin(2*np.pi*6.1*t)*np.clip(t*3,0,1));p=2*np.pi*np.cumsum(f)/SR;return (np.sin(p)+.22*np.sin(2*p)+.08*np.sin(3*p))*adsr(t,.04,.12)*.5
+@once
+def radar():t=T(.14);return (np.sin(2*np.pi*(1250*t))+.4*np.sin(2*np.pi*2500*t))*np.exp(-t*32)*.45
+@once
+def zap():t=T(.8);p=2*np.pi*(70*t+ (2600/17)*(1-np.exp(-t*17)));return np.tanh(1.5*(np.sin(p)*np.exp(-t*9)+.5*np.sin(1.5*p)*np.exp(-t*14)+np.sin(2*np.pi*(40*t+4*(1-np.exp(-t*18))))*np.exp(-t*4.5)))
+@once
+def kali(m,d=.6):t=T(d);f=hz(m);return (np.sin(2*np.pi*f*t)*np.exp(-t*6)+.3*np.sin(2*np.pi*f*5.9*t)*np.exp(-t*38)+.12*np.sin(2*np.pi*f*2*t)*np.exp(-t*9))*np.minimum(1,t*900)*np.clip((d-t)*20,0,1)*.9
+@once
+def wood(f=640.):t=T(.1);return (np.sin(2*np.pi*f*t)+.5*np.sin(2*np.pi*f*2.63*t)*np.exp(-t*40))*np.exp(-t*62)*.7
+@once
+def snaptrap():t=T(.7);n=rs('trap').standard_normal(len(t));return np.tanh(1.9*(flt(n,[900,7000],'band')*np.exp(-t*90)*1.2+np.sin(2*np.pi*410*t)*np.exp(-t*38)+np.sin(2*np.pi*(45*t+2.6*(1-np.exp(-t*24))))*np.exp(-t*6)*1.2+.5*flt(n,[300,1100],'band')*np.exp(-np.maximum(0,t-.05)*26)*(t>.05)))
+@once
+def upright(m,d):t=T(d);f=hz(m);return np.tanh(1.3*(np.sin(2*np.pi*f*t)+.55*np.sin(4*np.pi*f*t)*np.exp(-t*6)+.3*np.sin(6*np.pi*f*t)*np.exp(-t*10)+flt(rs('ub').standard_normal(len(t)),[500,2200],'band')*np.exp(-t*120)*.4))*np.exp(-t*2.6)*adsr(t,.004,.04)
+@once
+def snap():t=T(.13);return flt(rs('fs').standard_normal(len(t)),[1700,4200],'band')*(np.exp(-t*75)+.6*np.where(t>.012,np.exp(-(t-.012)*60),0))*1.3
+@once
+def ride():t=T(.35);return (flt(rs('rd').standard_normal(len(t)),[5500,13000],'band')*np.exp(-t*12)*.35+np.sin(2*np.pi*3900*t)*np.exp(-t*20)*.06)
+@once
+def vibes(m,d):t=T(d);f=hz(m);return (np.sin(2*np.pi*f*t)+.28*np.sin(2*np.pi*f*4*t)*np.exp(-t*14))*np.exp(-t*2.4)*(1+.22*np.sin(2*np.pi*5.5*t))*adsr(t,.003,.08)*.62
+@once
+def mute(m,d):t=T(d);f=hz(m)*(1-.03*np.exp(-t*30));p=2*np.pi*np.cumsum(f)/SR;x=sum(np.sin(h*p)/h**.6 for h in range(1,13));return flt(x,[700,2300],'band')*adsr(t,.02,.05)*.42
+@once
+def ball():t=T(.05);return np.sin(2*np.pi*2950*t)*np.exp(-t*150)*.55+np.sin(2*np.pi*1400*t)*np.exp(-t*120)*.3
+@once
+def jackpot():t=T(.9);y=sum(np.where(t>=o,np.sin(2*np.pi*f*(t-o))*np.exp(-np.maximum(0,t-o)*9),0) for o,f in((0,1568),(.055,2093),(.11,2637),(.165,3136)));return np.tanh(1.4*(y*.38+np.sin(2*np.pi*(44*t+3.2*(1-np.exp(-t*22))))*np.exp(-t*5.5)*1.2+flt(rs('jp').standard_normal(len(t)),[700,5000],'band')*np.exp(-t*70)))
+@once
+def tom(f):t=T(.55);return np.tanh(1.6*(np.sin(2*np.pi*(f*t+2.4*(1-np.exp(-t*26))))*np.exp(-t*7.5)+flt(rs('tm').standard_normal(len(t)),[300,2600],'band')*np.exp(-t*60)*.35))
+@once
+def lead(m,d):t=T(d);f=hz(m);x=sum(saw(f*q,t) for q in(.991,1,1.009));return flt(x,3400)*adsr(t,.004,.03)*np.exp(-t*3)*.26
+@once
+def rain():t=T(.07);return flt(rs('rn').standard_normal(len(t)),[2600,7800],'band')*np.exp(-t*70)*.5+np.sin(2*np.pi*980*t)*np.exp(-t*110)*.3
+@once
+def thunder():t=T(1.5);n=rs('th').standard_normal(len(t));return np.tanh(2*(flt(n,[1200,8000],'band')*np.exp(-t*45)*1.2+flt(n,[40,260],'band',1)*np.exp(-t*3.2)*1.5+np.sin(2*np.pi*(41*t+4*(1-np.exp(-t*20))))*np.exp(-t*4.5)))
+CT=dict(
+ anna=dict(bpm=122,why='Ice bells and far off horns in a frozen fortress.',R=(30,38,33,28),hit=crack),
+ witty=dict(bpm=128,why='Squelching bass and a flying saucer lead.',R=(28,29,28,31),hit=zap),
+ rosen=dict(bpm=118,why='Quiet wooden forest groove. Something is waiting in there.',R=(33,31,29,31),hit=snaptrap),
+ botez=dict(bpm=126,why='Casino swing with an upright bass and finger snaps.',R=(36,32,29,31),hit=jackpot),
+ hikaru=dict(bpm=132,why='Storm arena. Stadium toms and a racing lead.',R=(27,35,30,34),hit=thunder))
+def creatorsec(nm,k,L,o0=0.):
+    S=CT[nm];BQ=60/S['bpm'];q=BQ/4;N=int(L*SR)+2*SR;D=np.zeros(N);B=np.zeros(N);M=np.zeros(N);K=np.zeros(N);drop=k=='drop';SW=dict(botez=.3,rosen=.18,anna=.1).get(nm,0)
+    def put(o,s,a,v=1,sw=0):
+        i=int(round(((s+(sw if int(s)%2 else 0))*q-o0)*SR));c=0
+        if i<0:c=-i;i=0
+        n=min(len(a)-c,N-i)
+        if n>0 and s*q-o0<L:o[i:i+n]+=a[c:c+n]*v
+    for b in range(int(o0/(16*q)),int((o0+L)/(16*q))+1):
+        o=b*16;j=b%4;r=S['R'][j];odd=b%2==1;fill=drop and odd;ok=lambda s:not(fill and s>=12)
+        for s in(0,4,8,12):
+            if ok(s):put(D,o+s,kick(dict(hikaru=1.06,rosen=.92).get(nm,1.),.3),(1. if drop else .68)*(.85 if nm=='rosen' else 1))
+        if nm=='anna':
+            for s in range(0,16,2):put(K,o+s,clink(),.34 if s%4 else .2)
+            mn=3 if j==0 else 4;c=(r+24,r+24+mn,r+31)
+            for n in c:put(M,o,pad(n,q*16.6),.42)
+            put(M,o,horn(r+24,q*9),.5);put(M,o+10,horn(r+31,q*5),.36)
+            for s,n in(((0,90),(3,88),(6,85),(11,81)),((0,86),(3,90),(6,93),(12,90)),((0,88),(3,85),(6,81),(10,85)),((0,83),(4,88),(7,92),(12,95)))[j]:put(M,o+s,bell(n-12,.9),.46,SW)
+            for s,u in((2,0),(3,0),(6,0),(10,0),(11,7),(14,12 if odd else 0)):ok(s) and put(B,o+s,roll(r+u,round(q*1.6,4)),.9 if s%4==2 else .6,SW)
+        elif nm=='witty':
+            for s in(0,6,12):put(K,o+s,radar(),(.5,.3,.2)[s//6])
+            for s,u in enumerate((0,0,12,0,0,13,0,12,0,0,15,0,12,1,0,12)):
+                if s not in(4,9) and ok(s):put(B,o+s,acid(r+12+u,round(q*.95,4),(2300 if drop else 750)*(1+.3*np.sin(b*1.3))),.5 if s%4 else .32)
+            for s in(2,6,10,14):ok(s) and put(B,o+s,sub(r,round(q*1.7,4)),.72)
+            put(M,o,pad(r+24,q*16.6),.45);put(M,o,pad(r+31,q*16.6),.3)
+            for s,a_,z_,d in(((0,64,71,10),),((2,71,72,6),(9,72,67,6)),((0,67,76,10),),((0,76,77,5),(6,77,71,9)))[j]:put(M,o+s,ufo(a_,z_,round(q*d,4)),.34)
+        elif nm=='rosen':
+            for s in(0,3,6,8,11,14):put(K,o+s,wood((640.,760.,540.)[s%3]),.34 if s%8 else .24,SW)
+            mn=3 if j==0 else 4;put(M,o,pad(r+24,q*16.6),.4);put(M,o,pad(r+24+mn,q*16.6),.28)
+            for s,n in(((0,69),(3,72),(5,76),(8,74),(11,72),(14,67)),((0,71),(3,74),(6,79),(10,76)),((0,69),(3,72),(5,77),(8,76),(11,72),(14,69)),((0,67),(3,71),(6,74),(8,79),(12,76)))[j]:put(M,o+s,kali(n),.55,SW);put(M,o+s+3,kali(n+12),.12,SW)
+            for s,u in((0,0),(3,0),(6,7),(10,0),(13,-2 if odd else 5)):ok(s) and put(B,o+s,log(r+u,.5),.85,SW)
+            for s,f,op in((2,300.,0),(5,360.,1),(7,300.,0),(10,240.,1),(13,360.,0)):put(D,o+s,conga(f,op),.34 if drop else .2,SW)
+        elif nm=='botez':
+            for s in range(0,16):put(K,o+s,ball(),.3 if s%4==0 else .15 if s%2==0 else .09,SW)
+            W=((0,3,7,10),(12,11,7,4),(0,3,7,8),(0,4,7,10))[j]
+            for i,u in enumerate(W):ok(i*4) and put(B,o+i*4,upright(r+u,round(q*3.6,4)),.95)
+            for s,u in((7,W[1]),(14,W[3]-1)):ok(s) and put(B,o+s,upright(r+u,round(q*1.4,4)),.5,SW)
+            mn=4 if j==3 else 3 if j!=1 else 4;ch=(r+36,r+36+mn,r+43,r+36+(10 if j!=1 else 11))
+            for s in((3,10) if not odd else (0,6,11)):[put(M,o+s,vibes(n-12 if n>76 else n,round(q*3.5,4)),.26,SW) for n in ch]
+            for s,n,d in(((6,75,1.5),(8,79,1.5),(10,78,1.2),(11,75,3)),(),((4,72,1.5),(6,75,1.5),(8,77,1.3),(9,78,1.2),(10,79,4)),((3,77,1.5),(5,74,1.3),(6,71,4)))[j]:put(M,o+s,mute(n,round(q*d,4)),.5,SW)
+            for s in(4,12):put(D,o+s,snap(),.75)
+            for s in(0,4,7,8,12,15):put(D,o+s,ride(),.5 if drop else .28,SW)
+        elif nm=='hikaru':
+            for s in range(0,16,2):put(K,o+s,rain(),.42 if s%4==0 else .28)
+            mn=3 if j==0 else 4;c=(r+36,r+36+mn,r+43,r+48)
+            put(M,o,pad(r+24,q*16.6),.5);put(M,o,pad(r+31,q*16.6),.35)
+            for s,i in enumerate((0,1,2,3,2,1,2,0,1,2,3,2,3,2,1,2)):
+                if drop or s%2==0:put(M,o+s,lead(c[i]+(12 if j==3 and s>7 else 0),round(q*1.2,4)),.62 if drop else .36)
+            for s,u in((1,0),(2,0),(3,0),(5,0),(6,0),(7,12),(9,0),(10,0),(11,0),(13,0),(14,7),(15,0)):ok(s) and put(B,o+s,roll(r+12+u if r<30 else r+u,round(q*.95,4)),.74 if s%4==2 else .5)
+            for s,f in(((3,92.),(6,92.),(11,70.)) if not odd else ((10,110.),(12,110.),(13,92.),(14,80.),(15,66.))):put(D,o+s,tom(f),.6 if drop else .34)
+        if fill:
+            tk=dict(anna=clink(),witty=radar(),rosen=wood(700.),botez=ball(),hikaru=rain())[nm]
+            for s in range(12,16):put(K,o+s,tk,.7)
+        if drop:
+            if nm!='botez':
+                for s in(4,12):ok(s) and put(D,o+s,clap(),dict(anna=.42,rosen=.34).get(nm,.62))
+            if nm not in('rosen','botez'):
+                for s in(2,6,10,14):put(D,o+s,hat(1),.36)
+            for s in range(16):put(D,o+s,shaker(),.3 if s%2 else .18,SW)
+            if b%4==0:put(D,o,S['hit'](),.36)
+    n=int(L*SR);x=D+B*(1. if drop else .82)+M*(.8 if drop else 1.)+K
+    if k=='build':
+        t=np.arange(n)/SR;u=t/max(L,.1);x[:n]+=flt(rs('b').standard_normal(n),[600,5000],'band')*u**2*.4
+        for s in range(int(L/q)):
+            if s/(L/q)>.5 or s%2==0:put(D*0,0,snare()) if 0 else None;i=int(s*q*SR);a=snare()*(.1+.4*(s*q/L)**2);c=min(len(a),n-i);x[i:i+c]+=a[:c]
+    if k=='thin':
+        z=min(n,int(BQ*SR));w=np.ones(len(x));w[n-z:]=0;w=np.convolve(w,np.ones(480)/480,'same');u=np.linspace(0,1,z)
+        x=(D+B*.82)*w+M*(.45+.55*w)+K*(1+1.1*(1-w));x[n-z:n]+=flt(rs('r').standard_normal(z),[700,6500],'band')*u**2.4*.34
+    x=np.tanh(.92*x)*dict(anna=1.06,witty=1.17,rosen=1.25,botez=1.19,hikaru=1.1)[nm] # same weight as the clock track under a voice
+    if drop and o0>.2:a=S['hit']();c=min(len(a),n);x[:c]+=a[:c]*.85
+    x=x[:n].copy();f=min(288,n//4);x[:f]*=np.linspace(.3,1,f);x[-f:]*=np.linspace(1,.3,f);return x
 def score(nm,secs,N):
-    global EDIT;EDIT=nm=='edit'
+    global EDIT;EDIT=nm=='edit' or nm in CT
     if EDIT:
         x=np.zeros(N)
         for a,z,k in secs:
-            i=int(a*SR);y=editsec(k,z-a,a-secs[0][0])[:max(0,N-i)];x[i:i+len(y)]+=y
+            i=int(a*SR);y=(creatorsec(nm,k,z-a,a-secs[0][0]) if nm in CT else editsec(k,z-a,a-secs[0][0]))[:max(0,N-i)];x[i:i+len(y)]+=y
         return x
     x=np.zeros(N)
     for a,z,k in secs:

@@ -77,7 +77,7 @@ hero=[s for s,p in chess.Board(F[0]).piece_map().items() if p.symbol()=='K'][0]
 N=f'gotham_{n}'
 seg=dict(t0=0,fen=G['fen'],moves=' '.join(S),T=A,notes=notes,hero=chess.square_name(hero))
 faces=[[q['a'],q['b']] for q in fc]
-d=dict(name=N,side='w',hud='',kicker='',title='',hook=[],segs=[seg],stop=stop,caps=[[0,'']],flashes=[],props=[ab(q) for q in G.get('props',[])],zooms=[],audio=f'voices/{N}.wav',credit='',cover=G['cover'],world=G.get('world','creator'),dragon=False,face=faces,T=[0],moves='',calls=[],edit=E,music=dict(track='edit',sections=sec))
+d=dict(name=N,side='w',hud='',kicker='',title='',hook=[],segs=[seg],stop=stop,caps=[[0,'']],flashes=[],props=[ab(q) for q in G.get('props',[])],zooms=[],audio=f'voices/{N}.wav',credit='',cover=G['cover'],world=G.get('world','creator'),dragon=False,face=faces,T=[0],moves='',calls=[],edit=E,music=dict(track=__import__('music').CREATORS[G.get('creator','gotham')],sections=sec))
 st=sorted(E['stamps'],key=lambda q:q['a']) # a sign is up long enough to read, and never two at once
 for i,q in enumerate(st):
     lim=st[i+1]['a']-.05 if i+1<len(st) else stop
